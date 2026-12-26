@@ -30,13 +30,13 @@ for i in range(1,n):
 fast = [v[-1]]
 for i in range(n-2,-1,-1):
     if v[i][1] < fast[-1][1]:
-        while len(fast) >= 3 and intersect(v[i],fast[-2]) <= intersect(fast[-1], fast[-2]):
+        while len(fast) >= 2 and intersect(v[i],fast[-2]) <= intersect(fast[-1], fast[-2]):
             fast.pop()
         fast += [v[i]]
 
 # Default answer - take the photo at the start
 answer_fast = 1e60
-answer_slow = 0
+answer_slow = -1e60
 for i in fast:
     answer_fast = min(answer_fast, interpolate(i,0))
 for i in slow:

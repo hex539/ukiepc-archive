@@ -17,8 +17,8 @@ struct vec2{
     bool res=false;
 
     for (int i=0,j=v.size()-1; i<v.size(); j=i++){
-      if ( (v[i].y<y and v[j].y>=y)
-        || (v[j].y<y and v[i].y>=y)
+      if ( ((v[i].y<y and v[j].y>=y)
+        || (v[j].y<y and v[i].y>=y))
         && (v[i].x<=x || v[j].x<=x)){
         if (v[i].x+(y-v[i].y)/(v[j].y-v[i].y)*(v[j].x-v[i].x)<x){
           res=not res;

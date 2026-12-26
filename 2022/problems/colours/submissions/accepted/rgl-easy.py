@@ -19,6 +19,6 @@ for i in w:
     elif i == 'blue':
         b += 1
     common = gcd(gcd(r, g), b)
-    have.add((r/common, g/common, b/common))
+    have.add((r//common, g//common, b//common))
 
 print(len(set(have)))

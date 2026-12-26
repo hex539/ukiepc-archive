@@ -97,7 +97,7 @@ int main(){
 
 
   int res=0;
-  for (int i=1,j=0; i<n; i++){
+  for (int i=0,j=0; i<n; i++){
     if (i==n-1 or holds[i].colour!=holds[i+1].colour){
       auto old=res;
       res+=solve(holds.begin()+j,holds.begin()+(i+1));
