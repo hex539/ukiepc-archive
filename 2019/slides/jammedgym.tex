@@ -1,0 +1,29 @@
+\begin{frame}{Jammed Gym}
+  \begin{itemize}
+    \item 45 correct • solved at: 00:25 by
+    \item Kvalitní Slovenskí Programátori
+    \item University of Cambridge
+    \item Author: Robin Lee
+    \item Overview
+    \item Find a shortest path where each node has multiple locations.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/jammedgym-s21-1.png}\end{center}
+\end{frame}
+\begin{frame}{Jammed Gym - Solution}
+  \begin{itemize}
+    \item Dijkstra's algorithm
+    \item Dynamic programming
+    \item Techniques
+    \item Algorithm
+    \item Really, nodes of the same kind are not the same, we just need to go to any of them at some time T.
+    \item So we can make a table of cost\_to\_visit[T][NodeId] and only fill it in for the relevant kinds of node at time T.
+    \begin{itemize}
+        \item Iterate through T in increasing order and do an all-pairs comparison to find if:
+        \begin{itemize}
+            \item Station at T is valid to leave from
+            \item Station at T+1 is valid to go to.
+        \end{itemize}
+    \end{itemize}
+    \item Read off the minimum number in row T of the matrix at the end.
+  \end{itemize}
+\end{frame}

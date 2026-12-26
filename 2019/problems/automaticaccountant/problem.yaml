@@ -1,0 +1,9 @@
+name: Automatic Accountant
+author: Robin Lee
+license: cc by-sa
+source: UKIEPC 2019
+source_url: http://ukiepc.info/2019
+limits:
+  time_multiplier: 2
+type: pass-fail
+uuid: c2c44347-0ab0-5f44-87c6-d121d259f00d

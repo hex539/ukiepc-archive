@@ -1,0 +1,28 @@
+# One line containing the integers n and m (1 <= n <= m <= 10^4),
+# the number of departments...
+INT(1,5000,n)
+SPACE
+
+# ...and buildings respectively.
+INT(n,5000,m)
+NEWLINE
+
+# One line containing n integers s_i (1 <= s_i <= 1000), the number of students in department i.
+REP(n, SPACE)
+    INT(1,1000)
+END
+NEWLINE
+
+# One line containing m integers p_i (1 <= p_i <= 1000), the capacity of building i.
+REP(m, SPACE)
+    INT(1,1000)
+END
+NEWLINE
+
+# One line containing m integers r_i (1 <= r_i <= 1000), the yearly lease cost of building i.
+REP(m, SPACE)
+    INT(1,1000)
+END
+NEWLINE
+
+EOF

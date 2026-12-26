@@ -1,0 +1,10 @@
+INT(3, 100, n) NEWLINE
+INT(3, n, m) NEWLINE
+
+SET(x = 0)
+REP(n, SPACE)
+  FLOATP(x, 359.999, 0, 9, x)
+END
+NEWLINE
+
+EOF

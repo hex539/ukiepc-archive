@@ -1,0 +1,49 @@
+\problemname{Assessment Disruption}
+
+It is finally time to submit your essays on economics for assessment!
+
+Each essay is characterised by its word count $w$ and its quality $q$.
+The required word count is $W$, so the closer $w$ to $W$ is in your essay, the better mark you may expect.
+And, surely, the higher the quality, the better. However, one essay can have a better quality and a bigger deviation from $W$ than another,
+so it is not clear which one is better.
+
+As an economics student, you may know that this kind of situation is captured by \emph{Pareto dominance}. Formally, essay $A$ is said to \emph{dominate} essay $B$ \emph{in the Pareto sense}
+if $|w_A - W| \le |w_B - W|$, $q_A \ge q_B$, and at least one of these inequalities is strict.
+
+The professor is known to use this relation to mark the essays. First, she finds all the best essays: those that are not dominated by any other essay. These essays receive the same mark, which is the highest among this year's students (but still can fall below their expectations!).
+Then she removes the marked essays and repeats the procedure, but the mark will be lower this time, and so on. More precisely, she uses the following algorithm:
+\begin{itemize}
+    \item All the essays are numbered from 1 to $N$.
+    \item Each essay can be either \emph{in work}, \emph{postponed}, or \emph{marked}. Initially, all essays are \emph{in work}.
+    \item A variable $r$ captures the \emph{rank} of an essay, the lower, the better. Initially, $r \gets 1$.
+    \item While there are any essays that are \emph{in work}:
+    \begin{itemize}
+        \item Iterate over all essay numbers from 1 to $N$. If the $i$-th essay is \emph{in work}:
+        \begin{itemize}
+            \item Iterate over all essay numbers from $i+1$ to $N$. If the $j$-th essay is \emph{in work}, \textbf{compare} essays $i$ and $j$ for dominance:
+            \begin{itemize}
+                \item If $i$ dominates $j$, turn $j$ into \emph{postponed}.
+                \item If $j$ dominates $i$, turn $i$ into \emph{postponed} and break the loop.
+            \end{itemize}
+            \item If the $i$-th essay is still \emph{in work}, it receives rank $r$ and turns into \emph{marked}.
+        \end{itemize}
+        \item All \emph{postponed} essays become \emph{in work} again.
+        \item The rank is increased: $r \gets r + 1$.
+    \end{itemize}
+\end{itemize}
+
+You are afraid that you, and everyone else, will get low marks, but someone told you that if it took the professor too long to perform the entire assessment,
+the department would take it over, and the final marks would be based on a simple multiple-choice quiz.
+By rigorous computations you found out that the number of essay \textbf{comparisons} should be at least $N^3 / 20$ for this to happen.
+Find the way to disrupt the assessment procedure.
+
+\section*{Input}
+
+The first and only line of the input file contains two numbers, $N$~$(2 \le N \le 10^3)$ and $W$~$(0 \le W \le 10^4)$, separated by a whitespace.
+
+\section*{Output}
+
+Output $N$ lines.
+The $i$-th line, $1 \le i \le N$, should contain the word count $w_i$ and the quality $q_i$ of the $i$-th essay.
+They should be integers that satisfy $0 \le w_i \le 10^4$ and $0 \le q_i \le 10^3$.
+No two essays should be described by the same pair of numbers, because this counts as collusion, which you would want to avoid at all costs.

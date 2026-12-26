@@ -1,0 +1,48 @@
+\begin{frame}{G - Gondola}
+  \begin{itemize}
+    \item Not solved
+    \item Author: Robin
+    \item Overview
+    \item People arrive at a mountain foot at certain times
+    \begin{itemize}
+        \item They would like to get on their gondolas quickly
+    \end{itemize}
+    \item You have a limited number of gondolas and must place them on the rotating track
+    \item Minimise the sum of all waiting times
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/gondola-s18-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Gondola - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Modular arithmetic
+    \item Dynamic programming
+    \item Convex hull trick
+    \item Algorithm
+    \item First observations:
+    \begin{itemize}
+        \item Arriving at time X is equivalent to arriving at time X+2×T
+        \item Gondolas should always coincide with someone arriving
+    \end{itemize}
+    \item Assume we put the first gondola at X=2xT so cost=sum(arrivals)
+    \begin{itemize}
+        \item We can add another gondola at time Y<X
+        \begin{itemize}
+            \item This saves (X-Y) × count(arrival[i] <= Y)
+            \item And now we have a smaller instance
+            \item Dynamic programming takes O(N\textasciicircum{}3)
+            \item Or O(N2) by using convexity properties
+        \end{itemize}
+    \end{itemize}
+    \item One wrinkle: 2xT may not be the best place to put a gondola
+    \begin{itemize}
+        \item So wrap the array around and try other end times
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/gondola-s19-1.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/gondola-s19-2.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/gondola-s19-3.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/gondola-s19-4.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/gondola-s19-5.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/gondola-s19-6.png}\end{center}
+\end{frame}

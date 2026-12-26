@@ -1,0 +1,33 @@
+\begin{frame}{Last Word}
+  \begin{itemize}
+    \item 145 correct • solved at: 00:07 by
+    \item AKSLOP-7991 (Cambridge)
+    \item Author: Robin Lee
+    \item Overview
+    \item Substring is called a large number of times on the same string. Print the final string.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lastword-s26-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Last Word - Solution}
+  \begin{itemize}
+    \item Two pointers
+    \item Techniques
+    \item Algorithm
+    \item Instead of copying the whole string every time, advance some pointers from both ends.
+    \begin{itemize}
+        \item The start can be the sum of the start indices.
+        \item The end can be that plus the last length used.
+    \end{itemize}
+    \item Then call substring() just once instead of N times.
+  \end{itemize}
+\end{frame}
+\begin{frame}{Last Word}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lastword-s28-1.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lastword-s28-2.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lastword-s28-3.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lastword-s28-4.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lastword-s28-5.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lastword-s28-6.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lastword-s28-7.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lastword-s28-8.png}\end{center}
+\end{frame}

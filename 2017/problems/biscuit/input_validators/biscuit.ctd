@@ -1,0 +1,10 @@
+# The number of vertices belonging to the biscuit.
+INT(3,100,n) NEWLINE
+
+# X and Y coordinates.
+REP(n)
+  INT(-10^5, 10^5) SPACE
+  INT(-10^5, 10^5) NEWLINE
+END
+
+EOF

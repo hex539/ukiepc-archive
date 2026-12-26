@@ -1,0 +1,25 @@
+\problemname{Eager Packing}
+
+As CTO (Chief Transport Officer) at your new logistics company, one of your
+duties is to bring the packages of various sizes to the loading area to
+supply the delivery vehicles for the day.
+
+The vehicles load up one-by-one. Each vehicle is loaded automatically by a
+machine that finds the largest package that can fit in the vehicle without
+over-weighting, and loading it on. This repeats until no more packages can
+fit and the next vehicle approaches.
+
+Knowing the number of vehicles, and the sizes of packages you have available,
+what is the smallest weight limit per vehicle that you can set while ensuring
+you distribute all of the packages?
+
+\section*{Input}
+	\begin{itemize}
+    \item One line containing the number of packages, $n$ ($1 \le n \le 10^5$),
+          and the number of vehicles, $v$ ($1 \le 10^5$).
+    \item One line containing $n$ integers: the size of each package $s_{1 \ldots n}$ ($1 \le s \le 10^5$).
+  \end{itemize}
+
+\section*{Output}
+  Output the smallest weight limit per vehicle that you can set in order to still
+  distribute all of the packages to vehicles without over-weighting.

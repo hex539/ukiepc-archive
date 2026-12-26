@@ -1,0 +1,32 @@
+\begin{frame}{Grand Central Station}
+  \begin{itemize}
+    \item 7 correct • solved at: 02:19 by
+    \item Treeniceratops
+    \item University of Cambridge
+    \item Author: Robin Lee
+    \item Overview
+    \item We have an unrooted tree.
+    \item We have some anonymous nodes in the tree connected to each other.
+    \item How many of the nodes are functionally the same (isomorphic)?
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/grandcentral-s15-1.png}\end{center}
+\end{frame}
+\begin{frame}{Grand Central Station - Solution}
+  \begin{itemize}
+    \item Tree centroids
+    \item Isomorphism
+    \item Hashing
+    \item Techniques
+    \item Algorithm
+    \item We need a canonical label for each node of the tree.
+    \begin{itemize}
+        \item One way is to make a hash for a node, by taking the hashes of all the other nodes around it and hashing them into one super-hash
+        \item Sounds impossible but can be done by excluding one neighbour node at a time.
+    \end{itemize}
+    \item Another way is to root the tree at its centroid- found by taking the longest path in the tree and looking for the middle node(s) in this path.
+    \begin{itemize}
+        \item Then each node can have a label, and nodes with the same list of child labels can have the same label.
+        \item If a node has two child labels, merge them together and count them. Time O(N).
+    \end{itemize}
+  \end{itemize}
+\end{frame}

@@ -1,0 +1,27 @@
+\begin{frame}{Dome}
+  \begin{itemize}
+    \item 122 correct • solved at: 00:11 by
+    \item BigBoggerBoys2:ElectricBoogaloo
+    \item Dublin City University
+    \item Author: Jim Grimmett
+    \item Overview
+    \item There are some points in 3D space
+    \item We have a dome sited at the origin
+    \item How big do we have to make the dome to capture K or more of the points?
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/dome-s9-1.png}\end{center}
+\end{frame}
+\begin{frame}{Dome Construction- Solution}
+  \begin{itemize}
+    \item Sorting
+    \item Geometry
+    \item Techniques
+    \item Algorithm
+    \item The actual positions of the points don't matter, just how far they are from the origin. Map the points to hypot(x,y,z) or hypot(hypot(x,y),z) if your programming language doesn't take 3 arguments.
+    \item Now sort them. This will put the closest K distances as the first K elements of the array!
+    \begin{itemize}
+        \item So now you can just print the Kth element.
+    \end{itemize}
+    \item Or: binary search on the answer (a very versatile algorithm) and count how many points match to decide to go lower/higher.
+  \end{itemize}
+\end{frame}

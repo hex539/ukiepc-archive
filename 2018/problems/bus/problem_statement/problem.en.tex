@@ -1,0 +1,35 @@
+\problemname{Bus Logic}
+
+A core part of the decision of where to live in a city like Nottingham is the
+availability of transport links to interesting places. This is particularly
+intersting to Max, who enlivens his stressful life as organiser of UKIEPC by
+making frequent sightseeing travels around town in a bright orange bus.
+
+Max's idea of a good time is a visit to a spot that takes exactly one bus
+journey to get to. He is considering moving house to be near to one specific
+spot along his favourite bus route---how many such other scenic spots can he
+reach from there (assuming that on a given trip he can choose a new bus route
+each time)?
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.3\textwidth]{fig}
+  \caption{A bus route map illustrating Sample Input 1. Max, as usual, is drawn
+           as a white dot in the centre of each bus stop he can start from.}
+  \label{fig:timetable}
+\end{figure}
+
+\section*{Input}
+\begin{itemize}
+\item The first line of input contains three integers:
+    Max's starting stop, $m$ ($1 \le m \le s$).
+    the number of buses, $b$ ($1 \le b \le 50$), and
+	  the number of stops, $s$ ($1 \le s \le 50$).
+\item The next $b$ lines contain the bus routes, each written as a string of $s$
+      characters where having the $i$th character as '\texttt{1}' denotes that
+      this bus route has a stop at $i$, and '\texttt{0}' denotes that it does
+      not.
+\end{itemize}
+\section*{Output}
+Output the maximum number of other stops Max can reach from the starting stop
+by taking exactly one bus.

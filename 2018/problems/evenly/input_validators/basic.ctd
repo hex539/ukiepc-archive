@@ -1,0 +1,6 @@
+INT(1,10^5,n)
+NEWLINE
+
+REP(n)
+  INT(0,1) SPACE INT(1,n) NEWLINE
+END

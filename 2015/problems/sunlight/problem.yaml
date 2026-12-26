@@ -1,0 +1,7 @@
+name: Sunlight
+validator_flags: "float_absolute_tolerance 1e-4"
+type: pass-fail
+uuid: eb7f8c1e-3897-57a6-a7fb-39f3d42a74ef
+source: UKIEPC 2015
+source_url: ukiepc.info/2015
+license: cc by-sa

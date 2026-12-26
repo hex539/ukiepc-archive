@@ -1,0 +1,9 @@
+INT(1, 16, k) SPACE
+INT(1, 10^6, n) NEWLINE
+
+REP(n, SPACE)
+  REGEX("[a-z]{1,10}", s)
+END
+
+NEWLINE
+EOF

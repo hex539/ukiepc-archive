@@ -1,0 +1,16 @@
+INT(1,700,nc) NEWLINE
+
+REP(nc)
+  REGEX("[a-z]", a)
+  SPACE
+  REGEX("<|>")
+  SPACE
+  REGEX("[a-z]", b)
+  ASSERT(a != b)
+  NEWLINE
+END
+
+REGEX("[a-z]+", s)
+  ASSERT(STRLEN(s) >= 1)
+  ASSERT(STRLEN(s) <= 100000)
+NEWLINE

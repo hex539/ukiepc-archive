@@ -1,0 +1,33 @@
+\problemname{Alpine Pass}
+
+You are planning an expedition across the Pennines. You need to plan your
+route carefully to keep your team's strength up and avoid any unnecessary
+effort travelling high into the atmosphere. As such, you've obtained a survey
+map with geographical data showing the height profile of nearby terrain.
+
+The terrain is represented by closed contour polygons which give you your
+altitude at the exact time you cross their boundary. If you are not currently
+on the boundary of a contour line, you can assume your altitude is equal
+to the smallest containing contour line.
+
+To reach from point A to point B, what's the highest altitude you need to
+visit?
+
+\section*{Input}
+	\begin{itemize}
+    \item One line containing your integer start coordinates $x y$ ($-10^6 \le x, y \le 10^6$).
+    \item One line containing your integer end coordinates $u v$ ($-10^6 \le u, v \le 10^6$).
+    \item One line containing the number of contours $n$ ($1 \le n \le 10^4$).
+    \item $n$ further lines, each containing the number of vertices in a contour
+          $v_i$ ($3 \le v_i \le 10^4$)
+          and its height $h$ ($0 \le h_i \le 10^6$)
+          followed by $v_i$ pairs of integers $x_{ij} y_{ij}$ giving a contour polygon ($-10^6 \le x, y \le 10^6$).
+	\end{itemize}
+
+  Contours do not overlap or touch each other or  the endpoints. However, the largest contour
+  line contains both of the endpoints. The total number of vertices in all contours
+  does not exceed $10^4$.
+
+\section*{Output}
+  Output the maximum altitude you will reach, if taking a route that keeps this maximum
+  altitude as small as possible.

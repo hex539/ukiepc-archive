@@ -1,0 +1,36 @@
+\begin{frame}{I - Nimionese}
+  \begin{itemize}
+    \item 69 correct • solved at: 00:33 by
+    \item Exception: teamName not found.
+    \item (University of Warwick)
+    \item Author: Max
+    \item Overview
+    \item We have a string made of words, each composed of several syllables.
+    \item Three rules to apply:
+    \begin{itemize}
+        \item First letter must be ``hard'' ie. member of a certain subset of consonants.
+        \item For the subsequent syllables all ``hard'' consonants must match the first letter
+        \item Each word must end in ``ah'', ``oh'', or ``uh''.
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/nimionese-s22-1.png}\end{center}
+\end{frame}
+\begin{frame}{Nimionese - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Regular expressions
+    \item String chopping
+    \item Algorithm
+    \item Read in each word separately
+    \item Use your language's split() function to get an array of syllables
+    \item Three regexes:
+    \begin{itemize}
+        \item let hard = ``bcdgknpt''let soft = ``aou''syll[    0].sub(``\textasciicircum{}[\textasciicircum{}\$hard]'', [x] ⟶ closest(x, hard))syll[1...\$].sub(``[\$hard]'',   [x] ⟶ syll[0][0])syll[  \$-1].sub(``[\$hard]\textbackslash\{\}\$'', [x] ⟶ x + closest(x, soft) + `h')
+    \end{itemize}
+    \item For the security-minded:
+    \begin{itemize}
+        \item [...] .sub(``\textasciicircum{}[\textasciicircum{}\$hard]'',,) [...]
+        \item Please don't do this in real life!
+    \end{itemize}
+  \end{itemize}
+\end{frame}

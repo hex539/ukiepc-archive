@@ -1,0 +1,73 @@
+generators:
+  random_test:
+    random_test.cc
+  all_only_start:
+    all_only_start.cc
+  fully_random_test:
+    fully_random_test.cc
+  all_double_tap:
+    all_double_tap.cc
+  one_double_tap:
+    one_double_tap.cc
+  one_travel_max:
+    one_travel_max.cc
+
+solution:
+    ../submissions/accepted/boat_ft.cc
+
+data:
+  secret:
+    type: directory
+    data:
+      "01": random_test 50 10 100000 239
+      "02": random_test 50 100000 100000 240
+      "03": all_only_start 2 1000 241
+      "04": all_only_start 2 10000 242
+      "05": all_only_start 2 100000 243
+      "06": all_only_start 10 1000 244
+      "07": all_only_start 10 10000 245
+      "08": all_only_start 10 100000 246
+      "09": all_only_start 50 1000 247
+      "10": all_only_start 50 10000 248
+      "11": all_only_start 50 100000 249
+      "12": fully_random_test 250
+      "13": fully_random_test 251
+      "14": fully_random_test 252
+      "15": fully_random_test 253
+      "16": fully_random_test 254
+      "17": fully_random_test 255
+      "18": fully_random_test 256
+      "19": fully_random_test 257
+      "20": fully_random_test 258
+      "21": fully_random_test 259
+      "22": fully_random_test 260
+      "23": fully_random_test 261
+      "24": fully_random_test 262
+      "25": fully_random_test 263
+      "26": fully_random_test 264
+      "27": fully_random_test 265
+      "28": fully_random_test 266
+      "29": fully_random_test 267
+      "30": fully_random_test 268
+      "31": all_double_tap 2 1000 269
+      "32": all_double_tap 2 10000 269
+      "33": all_double_tap 2 50000 270
+      "34": all_double_tap 11 1000 271
+      "35": all_double_tap 11 10000 272
+      "36": all_double_tap 11 50000 273
+      "37": all_double_tap 50 1000 274
+      "38": all_double_tap 50 10000 275
+      "39": all_double_tap 50 50000 276
+      "40": random_test 2 1 1 277
+      "41": one_double_tap 50 100000 50000 278
+      "42": one_travel_max 50 100000 50000 279
+      "43": random_test 3 1 1 280
+      "44": random_test 10 10 10 281
+      "45": random_test 5 1 100000 282
+      "46": random_test 7 2 1000 283
+      "47": random_test 13 543 1343 284
+      "48": random_test 50 1 1 285
+      "49": random_test 2 1 100000 286
+      "50": random_test 2 100000 1 287
+
+

@@ -1,0 +1,8 @@
+name: Boat Building
+author: Robin Lee
+license: cc by-sa
+validator_flags: "float_tolerance 1e-6"
+source: UKIEPC 2016
+source_url: http://ukiepc.info/2016/
+type: pass-fail
+uuid: 7d5e3de2-561c-5fc8-ac9e-fb0aaea7d9e9

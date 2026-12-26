@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+
+n = int(input())
+w = input().split()
+
+have = set()
+r, g, b = (0, 0, 0)
+for i in w:
+    if i == 'red':
+        r += 1
+    elif i == 'green':
+        g += 1
+    elif i == 'blue':
+        b += 1
+    base = float(max(max(r, g), b))
+    have.add((r/base, g/base, b/base))
+
+print(len(set(have)))

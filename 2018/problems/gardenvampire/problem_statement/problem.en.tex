@@ -1,0 +1,42 @@
+\problemname{Garden Variety Vampire}
+
+Count Dracula is a voracious (as well as carnivorous) gardener. He keeps a
+small garden within easy walking distance of his eponymous mansion, and
+naturally also near to his eponymous potting shed.
+
+Recently, the Count has had to cut back his gardening time sharply on account
+of adversely excellent weather conditions. His prize Deadly Nightshades are
+starting to feel neglected.
+
+He would like to pave a shaded path between the garden, the mansion, and the
+shed using an ensemble of variously-sized trees he's obtained from Harker
+Nurseries at suspiciously low prices. Each tree casts a circle-shaped shadow
+that Dracula can walk across.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.5\textwidth]{sample2}
+  \caption{Illustration of a solution to the second sample input. Dots mark the garden, mansion and
+    shed.}
+\end{figure}
+
+Is it possible for him to re-plant his trees in such a way that they cast a
+continuous shadow on the ground connecting the three given locations? You may
+assume shadows are directly beneath the trees and do not move throughout the
+day.
+
+\section*{Input}
+
+The input consists of:
+\begin{itemize}
+\item three lines each containing the integer co-ordinates of $x_i$ and $y_i$, each the planar coordinates
+      of one gardening location where ($-10^6 \le x_i, y_i \le 10^6$ for each $i$).
+\item one line with an integer $n$, ($1 \le n \le 12$): the number of trees the Count has acquired.
+\item one line containing $n$ integers $s_1 \ldots s_n$ ($1 \le s_i \le 10^6$ for each $i$), the
+      individual radii of the shadows cast by the Count's tree collection.
+\end{itemize}
+
+\section*{Output}
+
+If the Count can place the trees in such a way as to connect all of the sites, output
+``\texttt{possible}''. Otherwise, output ``\texttt{impossible}''.

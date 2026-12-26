@@ -1,0 +1,27 @@
+\begin{frame}{Brickwork}
+Verify whether the union of a given set of rectangles itself forms a "wall" in the shape of
+a rectangle, with no overlaps (no point covered by two rectangles, except on borders).
+\end{frame}
+\begin{frame}{Solution}
+  \begin{itemize}
+    \item The wall needs to fulfil two conditions:
+    \pause
+    \item \textbf{Area condition:} combined area must be equal to the area of the wall.
+      \pause
+      \begin{itemize}
+        \item Check this by adding together all of the invidual areas and comparing to the area of the bounding box of all rectangles.
+      \end{itemize}
+    \pause
+    \item \textbf{Overlap condition:} None of the rectangles can overlap.
+      \begin{itemize}
+        \pause
+        \item Just checking $n^2$ pair-wise intersections is too slow. Instead, use something like a sweep-line algorithm:
+        \pause
+        \item Go left-to-right and every time a rectangle \emph{starts} or \emph{ends}, add or remove its $(y, y+h)$ to a sorted set.
+        \pause
+        \item The set should never contain overlapping elements. You can check this by looking only at neighbours.
+      \end{itemize}
+    \pause
+    \item Keywords: \emph{Sweepline}, \emph{Bounding box}
+  \end{itemize}
+\end{frame}

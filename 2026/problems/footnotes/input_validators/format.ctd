@@ -1,0 +1,7 @@
+REGEX("[a-z()]+", s)
+
+ASSERT(1 <= STRLEN(s))
+ASSERT(STRLEN(s) <= 10^6)
+
+NEWLINE
+EOF

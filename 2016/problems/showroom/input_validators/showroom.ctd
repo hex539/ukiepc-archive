@@ -1,0 +1,20 @@
+# checker for showroom.
+#
+# start off with the length and width of the showroom.
+INT(3,400,l) SPACE INT(3,400,w) NEWLINE
+# first line is a wall with doors in, no cars.
+REGEX("[#D]{3,400}") NEWLINE
+REP(l-2)
+# first character will always be a door or wall.
+	REGEX("[#D]{1}")
+	REP(w-2)
+# now we have a mixture of walls, doors and cars.
+    	REGEX("[#Dc]{1}")
+    END
+# last character is a wall or door.
+    REGEX("[#D]{1}") NEWLINE
+END
+# last line is a wall with doors in, no cars.
+REGEX("[#D]{3,400}") NEWLINE
+INT(2, w-1) SPACE INT (2,l-1) NEWLINE
+EOF

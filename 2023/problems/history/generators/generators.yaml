@@ -1,0 +1,74 @@
+generators:
+  random_test_no_updates:
+    random_test_no_updates.cc
+  random_test_no_updates_long_requests:
+    random_test_no_updates_long_requests.cc
+  random_test_structured:
+    random_test_structured.cc
+  random_test_equal:
+    random_test_equal.cc
+  random_test:
+    random_test.cc
+  all_equal:
+    all_equal.cc
+
+
+solution:
+    ../submissions/accepted/history_iz.cpp
+
+data:
+  secret:
+    type: directory
+    data:
+      "01": random_test_no_updates 300000 300000 57
+      "02": random_test_no_updates_long_requests 300000 300000 58
+      "03": random_test_structured 300000 300000 59
+      "04": random_test_structured 1000 1000 60
+      "05": random_test_structured 10000 10000 61
+      "06": random_test_structured 100000 100000 62
+      "07": random_test_equal 2 10 20 50 25 63
+      "08": random_test_equal 2 149000 149000 300000 150000 64
+      "09": random_test_equal 2 149000 149000 300000 1000 65
+      "10": random_test_equal 99999 2 2 300000 150000 66
+      "11": random_test_equal 99999 2 2 300000 1000 67
+      "12": all_equal 300000 300000 100000000 100000000 68
+      "13": all_equal 300000 300000 -100000000 -100000000 69
+      "14": all_equal 300000 300000 0 0 70
+      "15": all_equal 300000 300000 0 -1 71
+      "16": all_equal 300000 300000 0 1 72
+      "17": random_test_structured 100000 100000 73
+      "18": random_test_structured 100000 100000 74
+      "19": random_test_structured 100000 100000 75
+      "20": random_test_structured 100000 100000 76
+      "21": random_test_structured 100000 100000 77
+      "22": random_test_structured 100000 100000 78
+      "23": random_test_structured 100000 100000 79
+      "24": random_test_structured 100000 100000 80
+      "25": random_test_structured 100000 100000 81
+      "26": random_test 1 300000 82
+      "27": random_test 10 300000 83
+      "28": random_test 100 300000 84
+      "29": random_test 1000 300000 85
+      "30": random_test 10000 300000 86
+      "31": random_test 100000 300000 87
+      "32": random_test 300000 300000 88
+      "33": random_test 300000 300000 89
+      "34": random_test 300000 300000 90
+      "35": random_test 300000 300000 91
+      "36": random_test 300000 300000 92
+      "37": random_test 300000 300000 93
+      "38": random_test 300000 300000 94
+      "39": random_test 300000 300000 95
+      "40": random_test 300000 300000 96
+
+
+
+
+    
+
+      
+
+  
+  
+
+

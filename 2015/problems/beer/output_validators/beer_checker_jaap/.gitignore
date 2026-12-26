@@ -1,0 +1,5 @@
+/checker
+/libchecktestdata.o
+/lex.o
+/parse.o
+/parsetype.o

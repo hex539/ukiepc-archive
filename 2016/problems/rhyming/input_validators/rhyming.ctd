@@ -1,0 +1,17 @@
+# input validator for rhyming problem
+#
+# The common word
+REGEX("[a-z]{1,20}") NEWLINE
+# Number of ending lists.
+INT(1, 10, e) NEWLINE
+REP(e)
+# The endings each contain words at least one letter long, no more than 100 characters.
+	REGEX("([a-z]+)( [a-z]+)*", endings) NEWLINE
+#	ASSERT(STRLEN(endings) < 101)
+END
+# NUmber of phrases to test.
+INT(1,10,p) NEWLINE
+REP(p)
+	REGEX("[a-z ]{1,100}") NEWLINE
+END
+EOF

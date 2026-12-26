@@ -1,0 +1,16 @@
+generators:
+  random_test:
+    random_test.cpp
+
+solution:
+  ../submissions/accepted/copter_mb.java
+
+data:
+  secret:
+    type: directory
+    data:
+      "01": random_test 10000 123456777
+      "02": random_test 10000 123456778
+      "03": random_test 10000 123456779
+      "04": random_test 10000 123456780
+      "05": random_test 10000 123456781

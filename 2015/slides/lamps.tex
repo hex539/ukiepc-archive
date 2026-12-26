@@ -1,0 +1,40 @@
+\begin{frame}{F - Physiognomy}
+  \begin{itemize}
+    \item 0 correct
+    \item Author: Robin
+    \item Overview
+    \item Given up to 12 weighted squares of equal size,
+    \item Make a loop around some subset of them such that:
+    \begin{itemize}
+        \item The loop is continuous.
+        \item The sum of weights inside the loop is equal to the sum of weights outside.
+    \end{itemize}
+    \item Make this loop as short as possible.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lamps-s16-1.png}\end{center}
+\end{frame}
+\begin{frame}{Physiognomy - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Topology
+    \item Point-in-polygon
+    \item Bitmasks
+    \item Travelling salesman
+    \item Dynamic programming
+    \item Algorithm
+    \item Assume we already constructed the loop
+    \item In this case, we can find whether a lamp is inside by the same means as drilling: if and only if it's inside, the number of loop segments crossed in any direction will be odd.
+    \item Let's make that part of our state:
+    \begin{itemize}
+        \item minimum\_loop[start][pos][n1,n2,...,n7,n8]... nn possibilities?
+        \item We only need to know the parity, not the exact number.
+        \item minimum\_loop[start][pos][2n]
+    \end{itemize}
+    \item How many possibilities for start and pos?
+    \begin{itemize}
+        \item A minimal loop always touches only corner vertices, of which there are at most n × 4 = 48.
+    \end{itemize}
+    \item Time complexity: O(n3 × 2n)
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lamps-s17-1.png}\end{center}
+\end{frame}

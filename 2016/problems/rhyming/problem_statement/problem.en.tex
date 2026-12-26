@@ -1,0 +1,34 @@
+\problemname{Rhyming Slang}
+
+Rhyming slang involves replacing a common word with a phrase of two or three words, the last of which rhymes with the original word.
+For example,
+\begin{itemize}
+\item replacing the word ``stairs'' with the rhyming phrase ``apples and pears'',
+\item or replacing ``rotten'' with the phrase ``bales of cotton''.
+\end{itemize}
+
+English has such a wide variety of spellings and pronunciations that for any non-native speaker telling what rhymes isn’t always easy. Perhaps you can help?
+
+Typically, two words rhyme (or can be forced to rhyme) if both of their endings can be found on the same list of word endings that sound the same.
+
+Given a common word, a number of lists, each containing word endings that sound the same, and a number of phrases, determine if those phrases could be rhyming slang.
+
+\section*{Input}
+\begin{itemize}
+\item One line containing the single common word $S$ ($1 \le |S| \le 20$).
+\item One line containing an integer $E$ ($1 \le E \le 10$), the number of lists of word endings that sound the same.
+\item $E$ lines, each no more than $100$ characters long. Each a list of space-separated word endings.
+\item One line containing an integer $P$ ($1 \le P \le 10$), the number of phrases to test.
+\item $P$ lines, each no more than $100$ characters long, containing a phrase $p_i$ of two or three words that might rhyme with the common word.
+\end{itemize}
+
+All words and letters will be in lower case. The common word's ending will appear in at least one ending list.
+
+\section*{Output}
+\begin{itemize}
+\item $P$ lines, each consisting of either:
+\begin{itemize}
+  \item '\texttt{YES}': The phrase $p_i$ rhymes with the common word.
+  \item '\texttt{NO}': The phrase $p_i$ does not rhyme with the common word.
+\end{itemize}
+\end{itemize}

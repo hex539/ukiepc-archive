@@ -1,0 +1,7 @@
+INT(1, 100, rows) SPACE
+INT(1, 100, cols) NEWLINE
+
+REP(rows)
+  REGEX("[x.]+", r) NEWLINE
+  ASSERT(STRLEN(r) == cols)
+END

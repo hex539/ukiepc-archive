@@ -1,0 +1,40 @@
+\begin{frame}{B - Biking}
+  \begin{itemize}
+    \item 75 correct • solved at: 00:28 by
+    \item Boole's Fools (University of Cambridge)
+    \item Author: Robin
+    \item Overview
+    \item We have a series of up to 4 sections of a hill, with various inclines and sloped distances.
+    \item Each section starts from where the last left off.
+    \item Given a formula for acceleration, find the final speed of a bike if it starts at the top of any of the segments.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/bikers-s8-1.png}\end{center}
+\end{frame}
+\begin{frame}{Mountain Biking - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Trigonometry
+    \item Mechanics
+    \item Algorithm
+    \item Say we start off at speed v0 and finish at speed vd (after D metres).
+    \item Integrate the formula for acceleration:
+    \begin{itemize}
+        \item vd = v0 + gt×cos(θ)
+        \item d = v0t + ½gt2×cos(θ) ... + C
+    \end{itemize}
+    \item Solve for t:
+    \begin{itemize}
+        \item ½gt2×cos(θ) + v0t - d = 0
+        \item t = (-v0±√(v02+2gd×cos(θ))) / (g×cos(θ))
+        \item Substitute back in, iterate over line segments
+    \end{itemize}
+    \item Or:
+    \begin{itemize}
+        \item Potential energy Ep = mgh
+        \item Kinetic energy Ek = ½mv2
+        \begin{itemize}
+            \item v∞ = sqrt(2×g×h)
+        \end{itemize}
+    \end{itemize}
+  \end{itemize}
+\end{frame}

@@ -1,0 +1,7 @@
+INT(1, 10^6, t) SPACE
+INT(t, 10^6, s) NEWLINE
+
+REP(t, SPACE)
+  INT(1, 10^9)
+END
+NEWLINE

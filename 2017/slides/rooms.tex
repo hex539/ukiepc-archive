@@ -1,0 +1,36 @@
+\begin{frame}{E - Education}
+  \begin{itemize}
+    \item Overview
+    \item Given a list of Departments and the number of students in each.
+    \item Given a list of available rooms, their capacities and costs.
+    \item Identify the minimum cost to house all of the Departments in separate rooms.
+    \item 58 correct • solved at: 00:36 by
+    \item FakeMaths (Cambridge)
+    \item Author: Jim
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/rooms-s12-1.png}\end{center}
+\end{frame}
+\begin{frame}{Education - Solution}
+  \begin{itemize}
+    \item Greedy matching
+    \item Sorting
+    \item Assignment problem
+    \item Techniques
+    \item Algorithm
+    \item Greedy: keep putting the largest unassigned class in the cheapest building available.
+    \begin{itemize}
+        \item This works because for any two class sizes A < B, the choice of buildings for B is a subset of the choice for A with identical scores.
+    \end{itemize}
+    \item Implementation
+    \begin{itemize}
+        \item Keep two sorted sets of buildings, both initially full:
+        \begin{itemize}
+            \item P (sorted by price first)
+            \item S (sorted by size first)
+        \end{itemize}
+        \item Iterate through classes C in decreasing order of size
+        \item While the max element of S is too large, delete from S and P.
+        \item Remove the smallest element of P and assign it to C.
+    \end{itemize}
+  \end{itemize}
+\end{frame}

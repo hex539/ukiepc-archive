@@ -1,0 +1,42 @@
+\problemname{Leg Day}
+
+You have been given a new training plan for the month, consisting of days focusing
+on legs or arms interspersed with rest days. This training plan will be repeated for
+as any times as necessary to get to the end of the month.
+
+Each day of the training plan either contains the word "rest", in which case it
+is a rest day, or if not may still contain "leg", in which case it is a leg
+day, or contains neither, meaning that of course it is an arm day.
+
+Produce a motivational 31-day calendar, starting on a Monday, showing what types of
+exercises you will do on each day.
+
+\section*{Input}
+	\begin{itemize}
+    \item One line containing the number of exercises, $n$ ($1 \le n \le 31$).
+    \item $n$ further lines, the $i$th of which contains the name of the $i$th exercise as
+          between $1$ and $50$ lowercase Latin characters.
+	\end{itemize}
+
+\section*{Output}
+  Output 5 rows of UTF-8 text, each containing:
+  \begin{itemize}
+    \item the \textbf{week number} (from 1 to 5)
+    \item Up to 7 pictographs representing the 31 days of the training plan, using glyphs from
+          the Unicode ``Supplementary Multilingual Plane'' to illustrate the exercises.
+  \end{itemize}
+
+  You may use any appropriate character as long as the name is a faithful illustration
+  of the exercise, according to the Unicode 17.0 specification. This will be judged
+  as follows:
+
+  \begin{itemize}
+    \item The character must be printable
+    \item For leg days, the name of the character must include ``leg''
+    \item For arm days, the name of the character must include ``arm'' or ``biceps''
+    \item For rest days, the name of the character must include ``face''
+  \end{itemize}
+
+  For good training results, consistency is key: if you use a character to
+  illustrate a type of activity once, you must always use it to represent that
+  type of activity, and no other type of activity.

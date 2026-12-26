@@ -1,0 +1,36 @@
+\begin{frame}{Dynamo Wheel}
+  \begin{itemize}
+    \item 5 correct • solved at: 01:52 by
+    \item Treenity (Cambridge)
+    \item Author: Robin Lee
+    \item Overview
+    \item Buckets are tied to a wheel
+    \begin{itemize}
+        \item At 0 degrees, they become full
+        \item At 180 degrees, they become empty
+    \end{itemize}
+    \item Find the angle at which the mechanical moment due to gravity is highest (clockwise)
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/dynamo-s9-1.png}\end{center}
+\end{frame}
+\begin{frame}{Dynamo Wheel - Solution}
+  \begin{itemize}
+    \item Two pointers
+    \item Geometry
+    \item Rotation matrices
+    \item Techniques
+    \item Algorithm
+    \item The centre of mass of the wheel is a fixed value in its own frame of reference, for a given subset of filled buckets.
+    \item Each bucket has two state changes in a 360° cycle:
+    \begin{itemize}
+        \item Becomes full at 360-α
+        \item Becomes empty at 180-α
+        \item So, there are at most 2n times the centre of mass changes.
+    \end{itemize}
+    \item Sort the fill/unfill events and process them in order, updating the centre of mass.
+    \begin{itemize}
+        \item Often, the wheel needs to be rotated in between two points to achieve a maximum value
+        \item Either differentiation or ternary search work for this, but be careful to stay inside the neighbouring angles.
+    \end{itemize}
+  \end{itemize}
+\end{frame}

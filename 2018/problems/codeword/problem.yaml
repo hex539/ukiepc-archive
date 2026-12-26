@@ -1,0 +1,10 @@
+name: Code Word
+author: Robin Lee
+license: cc by-sa
+limits:
+  time_multiplier: 2
+  time_safety_margin: 1
+type: pass-fail
+uuid: 9b9faa3d-e345-584c-bb01-5e6ecdb27336
+source: UKIEPC 2018
+source_url: ukiepc.info/2018

@@ -1,0 +1,8 @@
+INT(1,2000,n) NEWLINE
+
+REP(n, SPACE)
+    REGEX("0|16?|2|4|8", s)
+END
+NEWLINE
+
+EOF

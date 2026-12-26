@@ -1,0 +1,23 @@
+# First robot
+INT(-10^3,10^3,ax) SPACE
+INT(-10^3,10^3,ay) SPACE
+INT(-10^3,10^3,az) SPACE
+
+INT(-10^3,10^3,au) SPACE
+INT(-10^3,10^3,av) SPACE
+INT(-10^3,10^3,aw) NEWLINE
+
+# Second robot
+INT(-10^3,10^3,bx) SPACE
+INT(-10^3,10^3,by) SPACE
+INT(-10^3,10^3,bz) SPACE
+
+INT(-10^3,10^3,bu) SPACE
+INT(-10^3,10^3,bv) SPACE
+INT(-10^3,10^3,bw) NEWLINE
+
+EOF
+
+# Different starting and ending positions.
+ASSERT(ax!=bx || ay!=by || az!=bz)
+ASSERT(au!=bu || av!=bv || aw!=bw)

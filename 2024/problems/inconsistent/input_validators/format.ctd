@@ -1,0 +1,5 @@
+INT(2, 10^4, n)
+SPACE
+
+INT(4*n, 10^5, m)
+NEWLINE

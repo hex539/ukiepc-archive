@@ -1,0 +1,40 @@
+\begin{frame}{D - Drilling}
+  \begin{itemize}
+    \item 3 correct • solved at: 02:41 by
+    \item DoCThors (Imperial College London)
+    \item Author: Robin
+    \item Overview
+    \item Given a 3D surface
+    \begin{itemize}
+        \item As a set of polygon-shaped contour lines
+    \end{itemize}
+    \item Compute the point p
+    \begin{itemize}
+        \item On the surface
+        \item With shortest distance to origin
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/drilling-s12-1.png}\end{center}
+\end{frame}
+\begin{frame}{Slant Drilling - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Geometry
+    \item Point-in-polygon
+    \item Algorithm
+    \item It's always best to drill either straight down, or from the lower edge of a contour.
+    \item Find the closest point to the origin on each contour segment, and calculate sloped distance.
+    \begin{itemize}
+        \item Iterate over every segment
+        \item Create a cost function C = (ax+(bx-ax) × i)2 + (ay+(by-ay) × i)2
+        \begin{itemize}
+            \item Differentiate and solve for d(C)/d(i) = 0
+        \end{itemize}
+    \end{itemize}
+    \item Find which contour contains the origin
+    \begin{itemize}
+        \item Cast a ray in some arbitrary direction. If and only if the origin is inside a contour the ray will cross that contour an odd number of times.
+        \item Take the candidate contour with the smallest area.
+    \end{itemize}
+  \end{itemize}
+\end{frame}

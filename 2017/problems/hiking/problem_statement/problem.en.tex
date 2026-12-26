@@ -1,0 +1,67 @@
+\problemname{Hiker Safety}
+
+Times are hard at the Association of Chartered Mountaineers.
+
+The growth of their pedestrian sport has slowed to a crawl. Instead of taking
+up mountaineering, younger potentials are gravitating towards warmer indoor
+activities such as snooker, musical chairs, and programming contests.
+
+To win over more members, the Association is going to organise a series of new
+time trial orienteering events next year. The route for the first race will be a
+short run through the Cairngorms, with every contestant following the same route
+designated by marker points but all starting at different times.
+
+Because hiking can be dangerous, and many of the contestants will be
+inexperienced, the competition committee drew up two rules:
+
+\begin{itemize}
+  \item Every contestant needs to keep a specific maximum distance away from the
+        next-closest contestant, in either direction, at all times.
+  \item Every contestant should be given personal space. If a contestant needs a
+        personal space of $D$ metres, nobody else should ever come closer than
+        that at any time. This distance varies according to level of experience.
+\end{itemize}
+
+The hardest part of orienteering is the pathfinding; once a contestant knows
+where to go next, they can get there in almost no time (for the purposes of this
+problem, instantaneously).
+
+In fact, while the inaugural ACM "Icy-Cold Peak Contest" is already underway,
+pathfinding is turning out to be a problem: nobody is sure whether they can move
+next without breaking any of the conditions on minimum and maximum distance.
+
+Help the runners reach the end of their route by computing a list of who should
+move to the next goal point, and at what time.
+
+\section*{Input}
+\begin{itemize}
+\item One line containing an integer $B$ ($1 \le B \le 50000$),
+      the maximum separation allowed between any two runners.
+\item One line containing an integer $P$ ($3 \le P \le 1000$),
+      the number of marker points along the route.
+\item One line containing $P$ unique space-separated integers
+      $d_1 \hdots d_P$i ($0 \le d_P \le 10^6$),
+      with $d_i$ being the distance of the $i$-th vertex from the starting point
+      $d_1 = 0$.
+\item One line containing an integer $K$ ($2 \le K \le 1000$), the number of
+      hikers on the landscape.
+\item $K$ further lines, each containing the pair of space-separated integers
+      $A_i$ and $V_i$ ($1 \le A_i \le 10^6; 1 \le V_i \le P$),
+      the minimum separation distance and current marker position respectively
+      for the $i$-th person.
+\end{itemize}
+
+The initial configuration of hikers will be legal according to the minimum and
+maximum distance rules. The hikers will be given in increasing order of distance
+from the start.
+
+\section*{Output}
+If it is not possible to get everyone to the end of the route without breaking
+minimum or maximum distance requirements, output \texttt{impossible}.
+
+Otherwise, output a space-separated list of moves on one line, each describing
+which person should make the next move.
+
+If anyone falls off the landscape, your answer will not be judged as correct.
+However, once someone has arrived at the end of their journey they cease to
+count towards any rule violations.

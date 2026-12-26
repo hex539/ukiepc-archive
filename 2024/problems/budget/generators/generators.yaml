@@ -1,0 +1,26 @@
+generators:
+  random_test:
+    gen_random.cc
+  max_test:
+    gen_all_queries_max.cc
+
+
+solution:
+    ../submissions/accepted/prediction_ft.cpp
+
+data:
+  secret:
+    type: directory
+    data:
+      "01": random_test 226 361
+      "02": random_test 767 408
+      "03": random_test 284 339
+      "04": random_test 774 717
+      "05": random_test 342 590
+      "06": random_test 247 436
+      "07": random_test 204 483
+      "08": random_test 298 645
+      "09": random_test 553 167
+      "10": random_test 1000 1000
+      "11": max_test 1000000 1000000
+      "12": random_test 1000000 1000000

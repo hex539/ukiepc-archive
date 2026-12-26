@@ -1,0 +1,10 @@
+name: Hare's Breadth
+author: Robin Lee
+source: UKIEPC 2022
+source_url: ukiepc.info/2022
+license: cc by-sa
+rights_owner: author
+validation: default
+validator_flags: "float_tolerance 1e-6"
+type: pass-fail
+uuid: e2048464-54a2-5bd7-9dfb-8cc2ed9e239c

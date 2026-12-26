@@ -1,0 +1,8 @@
+name: Secret Santa
+author: James Stanley
+license: cc by-sa
+validator_flags: "float_tolerance 1e-6"
+source: UKIEPC 2016
+source_url: http://ukiepc.info/2016/
+type: pass-fail
+uuid: e7919a75-824b-50e7-8d6b-b217fa39c78e

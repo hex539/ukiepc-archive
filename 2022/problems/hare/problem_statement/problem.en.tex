@@ -1,0 +1,24 @@
+\problemname{Hare's Breadth}
+
+You have taken on a new job as photographer at a greyhound track. Your job is to
+take the best pictures of the crowd favourites, the winners, and even the underdog
+last-place finshers in the Greyhound Prix.
+
+In the Greyhound Prix, runners are lined up behind the start line at various
+positions, the order of this starting line-up being determined by previous races.
+
+Today you'll be taking a photo of the entire race pack. To get a good picture you
+must have the entire pack as close as possible, with minimal distance between first
+place and last at the time you take the picture. If you time it right (including
+before the race has started), how close together can you hope for?
+
+\section*{Input}
+	\begin{itemize}
+		\item One line containing the number of runners, $n$ ($1 \le n \le 10^6$).
+    \item One line containing $n$ real numbers, the start places of each runner $s_{1 \ldots n}$, in metres ($-10^6 \le s \le 0$).
+    \item One line containing $n$ real numbers, the speed of each runner $v_{1 \ldots n}$, in metres per second ($1 \le v \le 10^3$).
+  \end{itemize}
+
+\section*{Output}
+  Output the closest distance you can achieve between first and last place at any time
+  to get a good photo.

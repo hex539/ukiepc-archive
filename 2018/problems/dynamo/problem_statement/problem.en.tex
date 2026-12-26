@@ -1,0 +1,49 @@
+\problemname{Dynamo Wheel}
+
+A water wheel is a device for converting the potential energy of water into the
+kinetic energy of rotation. We have attached buckets along our otherwise
+perfectly-balanced wheel. Each bucket has a specific weight when empty, and
+a specific weight when full of water, both in kilograms.
+
+Whenever a bucket reaches the top of the water wheel, it is filled to its
+maximum capacity. When the bucket reaches the bottom, diametrically opposite, it
+is emptied again.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=\textwidth]{fig}
+  \caption{Illustration of Sample Input 1 at approximately 15.0 degrees
+           clockwise from the start. The centre of mass is drawn as a
+           vector from the origin.}
+  \label{fig:wheel}
+\end{figure}
+
+The acceleration of the wheel depends on the horizontal distance between the
+centre of mass of the wheel and its axis of rotation. Centre of mass of the
+wheel at some time is defined as the sum of the co-ordinates of the buckets at
+that time multiplied by their weight.
+
+Our water wheel has a radius of exactly 1 metre. What is the maximum positive
+$x$-component of centre of mass achieved by the wheel at any angle?
+
+\section*{Input}
+
+\begin{itemize}
+  \item The first line of input contains the number of buckets on the
+        wheel, $n$ ($2 \le n \le 10^5$).
+  \item The remaining $n$ lines of input each contain a description of a bucket,
+        in angular order:
+  \begin{itemize}
+    \item the decimal clockwise angle of the $i$th bucket in degrees, $d_i$
+          ($0.0 \le d \le 360.0$),
+    \item the decimal weights of this bucket when
+          empty and full, $e_i$ and $f_i$
+          ($0 \le e_i \le f_i \le 10^4$).
+  \end{itemize}
+\end{itemize}
+
+\section*{Output}
+
+Output the maximum horizontal component of the centre of mass of the wheel over
+all possible angles.
+Your answer should be within an absolute or relative error of at most $10^{-6}$.

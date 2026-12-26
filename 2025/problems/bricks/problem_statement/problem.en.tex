@@ -1,0 +1,28 @@
+\problemname{Brickwork}
+
+We are attempting to design a wall as a tessellation of 2D rectangular brick shapes,
+with all of the bricks having exact integer coordinates and exact integer sizes.
+
+Given a description of the brickwork in this 2D wall, determine if the wall is indeed a
+wall---covering a perfect rectangle with no overlapping bricks and with no empty spaces
+in between bricks. This means that every non-integer-coordinate inside the region
+should be covered by exactly one brick.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[height=0.2\textwidth]{sample1.pdf}
+\includegraphics[height=0.2\textwidth]{sample2.pdf}
+\includegraphics[height=0.2\textwidth]{sample3.pdf}
+\caption{Brickwork illustrating samples 1, 2, and 3 respectively.}
+\end{figure}
+
+\section*{Input}
+  \begin{itemize}
+  \item One line containing the number of bricks, $n$ ($1 \le n \le 1,000,000$).
+  \item $n$ further lines, each containing the description of a brick as four
+        integers $x y w h$ giving the xy-coordinates, width, and height
+        ($0 \le x, y \le 10^8$; $1 \le w, h \le 10^8$).
+  \end{itemize}
+
+\section*{Output}
+  Output \texttt{yes} if the bricks constitute a valid wall, \texttt{no} otherwise.

@@ -1,0 +1,54 @@
+\begin{frame}{M - Milestones}
+  \begin{itemize}
+    \item 30 correct • solved at: 00:57 by
+    \item DoCThors (Imperial College London)
+    \item Author: Robin
+    \item Overview
+    \item Given
+    \begin{itemize}
+        \item 1 list A of observations of an event at one time scale factor
+        \item 1 list B of when all events happened at another time scale factor
+    \end{itemize}
+    \item Find all of the scale factors that could plausibly be applied to B to get a substring that equals A.
+    \item Example:
+    \begin{itemize}
+        \item 1,2,3
+        \item 3,4,5,7,9
+        \begin{itemize}
+            \item 3,4,5 = 1,2,3 × 1 + 2
+            \item 5,7,9 = 1,2,3 × 2 + 1
+        \end{itemize}
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/milestones-s30-1.png}\end{center}
+\end{frame}
+\begin{frame}{Milestone Counter - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item String matching
+    \item Fractions
+    \item Algorithm
+    \item Let's look at a base case: checking N times against N distances.
+    \begin{itemize}
+        \item We can work out the speed from (d1 - d0) ÷ (t1 - t0)
+        \item Now we need to compare the speed for every pair:	(d1 - d0) ÷ (t1 - t0) = (dx+1 - dx) ÷ (tx+1 - tx)	or	(tx+1 - tx) ÷ (tx - tx-1) = (dx+1 - dx) ÷ (dx - dx-1)
+        \item What's important is the ratio between current distance and previous distance.
+    \end{itemize}
+    \item The strings of M and N symbols are equivalent to strings of M-2 and N-2 fractions which should have exact matches.
+    \item From here it's regular string comparison
+    \begin{itemize}
+        \item Knuth Morris Pratt / Boyer Moore / Rabin Karp
+        \item Or since N is so small, brute force works too.
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+\begin{frame}{Milestone Counter}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/milestones-s32-1.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/milestones-s32-2.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/milestones-s32-3.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/milestones-s32-4.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/milestones-s32-5.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/milestones-s32-6.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/milestones-s32-7.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/milestones-s32-8.png}\end{center}
+\end{frame}

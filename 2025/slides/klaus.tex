@@ -1,0 +1,24 @@
+\begin{frame}{Klaus}
+
+Arrange some triangles on three lines, such that none of them intersect each other.
+\end{frame}
+\begin{frame}{Solution}
+  \begin{itemize}
+    \item This is fundamentally an annoying dynamic programming task in 3 dimensions.
+    \pause
+    \item Our DP function will place the next highest triangle on one of the 3 lines.
+          The state will be the highest triangle placed on each line so far $dp[a][b][c]$.
+    \pause
+    \item The next triangle's base must be higher than every one placed so far.
+    \pause
+    \item Naively implementing this by searching for intersections yields an $O(N^4$)
+          algorithm, which can pass if optimized.
+    \pause
+    \item However, you may keep an auxiliary table of running information from the
+          lower DP states and use it to reduce runtime to $O(N^3)$, which passes easily.
+    \pause
+    \item The main challenge is keeping the code simple.
+    \pause
+    \item Keywords: \emph{Dynamic programming}.
+  \end{itemize}
+\end{frame}

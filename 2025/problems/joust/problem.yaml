@@ -1,0 +1,8 @@
+name: Joust Sort
+author: Robin Lee
+source: UKIEPC 2025
+source_url: ukiepc.info/2025
+license: cc by-sa
+uuid: 0dcf0da5-265e-4bb5-8728-740112684795
+validation: custom
+type: pass-fail

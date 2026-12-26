@@ -1,0 +1,15 @@
+INT(1, 10^4, px1) SPACE INT(1, 10^4, py1) SPACE INT(1, 10^4, pr1) NEWLINE
+INT(1, 10^4, px2) SPACE INT(1, 10^4, py2) SPACE INT(1, 10^4, pr2) NEWLINE
+INT(1, 10^4, px3) SPACE INT(1, 10^4, py3) SPACE INT(1, 10^4, pr3) NEWLINE
+
+INT(1, 10^4, sx1) SPACE INT(1, 10^4, sy1) SPACE INT(1, 10^4, sr1) NEWLINE
+INT(1, 10^4, sx2) SPACE INT(1, 10^4, sy2) SPACE INT(1, 10^4, sr2) NEWLINE
+INT(1, 10^4, sx3) SPACE INT(1, 10^4, sy3) SPACE INT(1, 10^4, sr3) NEWLINE
+
+ASSERT( (px1 - px2) * (px1 - px2) + (py1 - py2) * (py1 - py2) >= (pr1 + pr2) * (pr1 + pr2) )
+ASSERT( (px1 - px3) * (px1 - px3) + (py1 - py3) * (py1 - py3) >= (pr1 + pr3) * (pr1 + pr3) )
+ASSERT( (px2 - px3) * (px2 - px3) + (py2 - py3) * (py2 - py3) >= (pr2 + pr3) * (pr2 + pr3) )
+
+ASSERT( (sx1 - sx2) * (sx1 - sx2) + (sy1 - sy2) * (sy1 - sy2) >= (sr1 + sr2) * (sr1 + sr2) )
+ASSERT( (sx1 - sx3) * (sx1 - sx3) + (sy1 - sy3) * (sy1 - sy3) >= (sr1 + sr3) * (sr1 + sr3) )
+ASSERT( (sx2 - sx3) * (sx2 - sx3) + (sy2 - sy3) * (sy2 - sy3) >= (sr2 + sr3) * (sr2 + sr3) )

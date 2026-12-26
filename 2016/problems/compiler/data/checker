@@ -1,0 +1,96 @@
+#!/usr/bin/env perl
+
+use strict;
+use warnings;
+
+use File::Slurp qw(read_file);
+use List::MoreUtils qw(zip);
+
+sub JUDGE_ERROR {print "JUDGE-ERROR\n"; print @_; exit;}
+sub WRONG_ANSWER {print "WRONG-ANSWER\n"; print @_; exit;}
+sub CORRECT {print "OK\n"; print @_; exit;}
+
+unless (@ARGV >= 2 and -e $ARGV[0] and -e $ARGV[1]) {
+  JUDGE_ERROR;
+}
+
+sub read_neat {
+  @_ == 1 or die;
+  my $str = read_file(shift);
+  $str =~ s/\s+/ /g;
+  $str =~ s/^\s+|\s+$//g;
+  return $str;
+}
+
+sub tokenise {
+  my @arr = split /\s/, read_neat @_;
+  return @arr;
+}
+
+my @got = tokenise(lc $ARGV[0]);
+my @exp = tokenise(lc $ARGV[1]);
+
+sub simulate {
+    my @asm = @_;
+
+    my @stack = ();
+    my @registers = map {int rand 256} (1..3);
+    my $instructions = 0;
+    my $ip = 0;
+
+    my $max_instructions = 100;
+
+    while ($ip < @asm) {
+        my $cmd = $asm[$ip];
+
+        if ((++$instructions) > $max_instructions) {
+            WRONG_ANSWER 'Too many instructions';
+        }
+
+        if ($cmd eq 'AD') {
+            WRONG_ANSWER 'Stack underflow (AD)' unless @stack >= 2;
+            my $n = @stack;
+            $stack[$n-2] = ($stack[$n-2] + pop @stack) % 256;
+            $ip++;
+            next;
+        }
+
+        my $register = -1;
+        $register = 0 if $asm[$ip+1] eq 'A';
+        $register = 1 if $asm[$ip+1] eq 'X';
+        $register = 2 if $asm[$ip+1] eq 'Y';
+        WRONG_ANSWER "Invalid register: $asm[$ip+1]" if $register == -1;
+
+        if ($cmd eq 'PH') {
+            push @stack, $registers[$register];
+        }
+        elsif ($cmd eq 'PL') {
+            WRONG_ANSWER 'Stack underflow (PL)' unless @stack >= 1;
+            $registers[$register] = pop @stack;
+        }
+        elsif ($cmd eq 'ZE') {
+            $registers[$register] = 0;
+        }
+        elsif ($cmd eq 'ST') {
+            $registers[$register] = 1;
+        }
+        elsif ($cmd eq 'DI') {
+            return $registers[$register];
+        }
+        else {
+            WRONG_ANSWER "Invalid instruction '$cmd'";
+        }
+
+        $ip += 2;
+    }
+    return -1;
+}
+
+# Run the case with multiple random starting states.
+for my $attempt (1 .. 4) {
+    my $expected = simulate(@exp);
+    my $received = simulate(@got);
+    JUDGE_ERROR "expected=$expected" unless $expected >= 0;
+    WRONG_ANSWER "expected=$expected received=$received" unless $expected == $received;
+}
+CORRECT;

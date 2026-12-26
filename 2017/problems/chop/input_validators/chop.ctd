@@ -1,0 +1,15 @@
+# Number of settings
+INT(2,10,n) NEWLINE
+
+# The settings
+REPI(i, n, SPACE)
+  INT(1, 500, v[i])
+END
+NEWLINE
+ASSERT(UNIQUE(v))
+
+# Height of the tree
+INT(1, 3000, h)
+NEWLINE
+
+EOF

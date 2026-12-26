@@ -1,0 +1,25 @@
+\begin{frame}{Low Effort League}
+  \begin{itemize}
+    \item 12 correct • solved at: 01:05 by
+    \item ?‽!
+    \item University of Cambridge
+    \item Author: Robin Lee
+    \item Overview
+    \item How many games do you have to rig/modify to win a tournament?
+    \item Specifically, how do you minimise total cost to win if cost to win one game is the square of the difference in skill?
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/loweffortleague-s28-1.png}\end{center}
+\end{frame}
+\begin{frame}{Low Effort League - Solution}
+  \begin{itemize}
+    \item Dynamic programming
+    \item Techniques
+    \item Algorithm
+    \item Similar to Jammed Gym- dynamic programming
+    \begin{itemize}
+        \item Cost to have team X in round R = cost[X][R]. This can be calculated by finding all teams T in the adjacent bracket in round R and comparing against cost[T][R-1].
+        \item There are X*R cells = R*2\textasciicircum{}R cells. This is a lot, but not too many to make it slow.
+        \item Here, just read off the value of cost[1][R] for the answer.
+    \end{itemize}
+  \end{itemize}
+\end{frame}

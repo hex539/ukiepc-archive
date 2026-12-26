@@ -1,0 +1,39 @@
+\begin{frame}{J - Jack's Beanbag}
+  \begin{itemize}
+    \item 16 correct • solved at: 02:10 by
+    \item KTU United (Kaunas University of Technology)
+    \item Author: Robin
+    \item Overview
+    \item N farmers each have a set, X
+    \begin{itemize}
+        \item When asked, they will yield one item
+        \item But you can't pick which one
+    \end{itemize}
+    \item You want a certain number of each kind of bean
+    \item After utilising the farmers' supplies, how many more beans will you need to barter for?
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/beanbag-s24-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Jack and the Beanbag - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Brute force
+    \item Combinations
+    \item Set cover
+    \item Each farmer will give the full amount of at least one kind of bean.
+    \begin{itemize}
+        \item Proof by induction: either you already had enough, or getting another bean brings Jack one step closer.
+    \end{itemize}
+    \item The worst case is when farmers collude:
+    \begin{itemize}
+        \item Each picks a kind of bean to always give and puts it in set S
+        \item Cost = sum(beans \textbackslash\{\} S)
+    \end{itemize}
+    \item There are at most 2B such sets---generate all of them, check if each makes a valid farmer selection, and take the smallest.
+    \begin{itemize}
+        \item This is known as the set cover problem
+        \item Complexity: O(2B × N)
+    \end{itemize}
+    \item Algorithm
+  \end{itemize}
+\end{frame}

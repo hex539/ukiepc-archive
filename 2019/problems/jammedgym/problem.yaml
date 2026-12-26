@@ -1,0 +1,8 @@
+name: Jammed Gym
+author: Robin Lee
+license: cc by-sa
+source: UKIEPC 2019
+source_url: http://ukiepc.info/2019
+validator_flags: float_tolerance 1e-6
+type: pass-fail
+uuid: dc232b91-9469-5aa1-898a-98645a1dc33a

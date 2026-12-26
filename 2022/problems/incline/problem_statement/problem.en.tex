@@ -1,0 +1,29 @@
+\problemname{Incline Maze}
+
+A popular pocket game involves guiding a ball through a maze by turning and letting
+gravity do the work. Whenever the board is tilted in one of the cardinal
+directions, the ball moves quickly as far as it can in that direction and then
+comes to rest, unless it passes over the goal hole in the way, in which case it
+falls in and the game is over.
+
+What is the minimum number of times you need to tilt the board and change
+the direction of the ball in order to win such a game?
+
+\section*{Input}
+	\begin{itemize}
+    \item One line containing the number of rows and columns $r$ $c$ of the game ($1 \le r, c \le 10^3$).
+    \item $r$ further lines each containing $c$ characters:
+    \begin{itemize}
+      \item \texttt{.} for an empty space into which the ball can roll.
+      \item \texttt{x} for a blocked cell against which the ball comes to rest.
+      \item \texttt{s} for the starting location of the ball.
+      \item \texttt{t} for the desired end location of the ball.
+    \end{itemize}
+  \end{itemize}
+
+  The board always contains exactly one \texttt{s} and \texttt{t} and always has a border
+  consisting of \texttt{x} blocks.
+
+\section*{Output}
+  Output the minimum number of tilt moves necessary to complete the game, or \texttt{impossible}
+  if the goal cannot be reached with any number of moves.

@@ -1,0 +1,14 @@
+INT(3, 10^5, n) NEWLINE
+
+REPI(i, n, SPACE)
+  INT(1, 10^6, x[i])
+END
+NEWLINE
+
+REPI(i, n, SPACE)
+  INT(1, 10^6, y[i])
+END
+NEWLINE
+
+ASSERT(UNIQUE(x))
+ASSERT(UNIQUE(y))

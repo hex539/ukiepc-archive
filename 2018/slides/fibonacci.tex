@@ -1,0 +1,40 @@
+\begin{frame}{Fib Compression}
+  \begin{itemize}
+    \item 25 correct • solved at: 01:39 by
+    \item Me[♠]talci (Cambridge)
+    \item Author: Robin Lee
+    \item Overview
+    \item Given a simple compression algorithm with the number of available symbols growing exponentially with length
+    \begin{itemize}
+        \item - Just like most compression algorithms.
+    \end{itemize}
+    \item Take each of the N prefixes of a string and compress them separately.
+    \begin{itemize}
+        \item What is the compressed length of each one?
+        \item Note: this is not the same as compressing the whole string and then removing symbols from the end.
+        \begin{itemize}
+            \item eg. In a word like ABBCC, the first output is "2", "not "3"!
+        \end{itemize}
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/fibonacci-s13-1.png}\end{center}
+\end{frame}
+\begin{frame}{Fibonacci Compression - Solution}
+  \begin{itemize}
+    \item Bookkeeping
+    \item Sorted sets
+    \item Techniques
+    \item Algorithm
+    \item Need to maintain sorted frequencies and sorted code lengths and match them up in reverse order. Sorting each time will be too slow.
+    \item Analyse bounds on the size of each "bucket" of codes with identical lengths:
+    \begin{itemize}
+        \item n(distinct code lengths) < 40, because fib(40) ≈ 108.
+    \end{itemize}
+    \item Because there are few unique lengths, save time by only keeping track of which bucket a symbol goes into, not its exact place.
+    \begin{itemize}
+        \item To insert a completely new symbol, add it to the end.
+        \item To increase a symbol's frequency, repeatedly exchange it with the smallest item in the next bucket until the buckets are in sorted order again.
+    \end{itemize}
+    \item Time complexity: O(Nlog²N).
+  \end{itemize}
+\end{frame}

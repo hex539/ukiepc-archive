@@ -1,0 +1,18 @@
+\begin{frame}{Motorway}
+
+Remove one item from a list so that $\max(gap)$ is as small as possible.
+
+\end{frame}
+\begin{frame}{Solution}
+  \begin{itemize}
+    \item Just removing the items one-by-one is $O(N^2)$, which is too slow.
+    \pause
+    \item Instead, record the \textbf{current} maximum gap once (this will not get smaller).
+    \pause
+    \item And then, look for the smallest possible \textbf{new} gap we might create in $O(N)$.
+    \pause
+    \item The answer is the maximum of both of them.
+    \pause
+    \item Keywords: \emph{Ad-hoc}.
+  \end{itemize}
+\end{frame}

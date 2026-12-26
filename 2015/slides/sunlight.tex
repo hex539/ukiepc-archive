@@ -1,0 +1,39 @@
+\begin{frame}{H - Sunlight}
+  \begin{itemize}
+    \item 9 correct • solved at: 01:48 by
+    \item Beuler (University of Cambridge)
+    \item Author: Robin
+    \item Overview
+    \item Given N columns in 2D
+    \item Find the proportion of angles above each column which aren't occluded by other columns
+    \item For example:
+    \begin{itemize}
+        \item 2 1 3
+        \item y[0], 2× the height of y[1], occludes 45° of the view
+        \item y[3], 3× the height of y[1], occludes 63.4° of the view
+    \end{itemize}
+    \item N is quite large, so find a method more efficient than brute-force.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/sunlight-s20-1.png}\end{center}
+\end{frame}
+\begin{frame}{Sunlight - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Convex hull
+    \item Andrew's algorithm
+    \item Trigonometry
+    \item Algorithm
+    \item Some first-pass observations:
+    \begin{itemize}
+        \item When computing the angle for a building i, we can safely ignore all buildings not in the convex hull of buildings [0, i], and not in the convex hull of buildings [i, n-1].
+        \item In fact, the building defining the angle on right side of i comes directly after i in the convex hull of [i, n-1].
+        \item Similarly, the building defining the angle on the left side of i  comes directly before i in the convex hull of [0, i].
+    \end{itemize}
+    \item Compute convex hull twice using Andrew's algorithm
+    \begin{itemize}
+        \item Maintain convex hulls on stack for [0, i] and for [i, n-1]
+        \item Left to right: Top of stack defines the left angle
+        \item Right to left: Top of stack defines the right angle
+    \end{itemize}
+  \end{itemize}
+\end{frame}

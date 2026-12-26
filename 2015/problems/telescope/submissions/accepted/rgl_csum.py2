@@ -1,0 +1,49 @@
+#!/usr/bin/env python
+
+n,r,c = map(int, raw_input().split())
+assert(n % 2 == 1)
+assert(1 <= r <= 1000)
+assert(1 <= c <= 1000)
+
+cell = [[int(x,16) for x in raw_input().split()] for y in range(r)]
+assert(len(cell[0]) == c)
+
+for i in range(r):
+    for j in range(c):
+        cell[i][j] *= (n*n)
+        if cell[i][j] % 0xFFFF <> 0:
+            cell[i][j] -= cell[i][j] % 0xFFFF
+            cell[i][j] += 0xFFFF
+        if i>=n: cell[i][j] += cell[i-n][j]
+        if j>=n: cell[i][j] += cell[i][j-n]
+        if i>=n and j>=n: cell[i][j] -= cell[i-n][j-n]
+
+for i in range(r-1,-1,-1):
+    for j in range(c-1,-1,-1):
+        if i>=1: cell[i][j] -= cell[i-1][j]
+        if j>=1: cell[i][j] -= cell[i][j-1]
+        if i>=1 and j>=1: cell[i][j] += cell[i-1][j-1]
+
+p = [i for i in range(r*c)]
+t = [1 for i in range(r*c)]
+def froot(a):
+    global p
+    if p[a] <> a: p[a] = froot(p[a])
+    return p[a]
+def merge(a,b):
+    global p,t
+    a,b = map(froot, (a,b))
+    if a == b: return False
+    if t[a] < t[b]: return merge(b,a)
+    p[b] = a
+    t[a] += 1
+    return True
+
+res = 0
+for i in range(r):
+    for j in range(c):
+        if cell[i][j] <> 0:
+            res += 1
+            if i > 0 and cell[i-1][j] <> 0 and merge(i*c+j,i*c+j-c): res -=1
+            if j > 0 and cell[i][j-1] <> 0 and merge(i*c+j,i*c+j-1): res -=1
+print res

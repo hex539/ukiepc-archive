@@ -1,0 +1,10 @@
+name: Clearing
+author: Vitaly Aksenov
+source: UKIEPC 2023
+source_url: ukiepc.info/2023
+license: cc by-sa
+rights_owner: author
+validation: default
+validator_flags: "float_tolerance 1e-6"
+type: pass-fail
+uuid: b2a7d8b3-fff3-5ec7-8ce6-6e7617ffa698

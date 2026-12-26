@@ -1,0 +1,30 @@
+\begin{frame}{D - Deranging Hat}
+  \begin{itemize}
+    \item 71 correct • solved at: 00:09 by
+    \item PrimeGoal (Cambridge)
+    \item Author: Robin
+    \item Overview
+    \item Generate a sorting network to ``un-sort'' an array back into its original state.
+    \item Use at most 10 * MAX\_N swaps.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/disarray-s10-1.png}\end{center}
+\end{frame}
+\begin{frame}{Deranging Hat - Solution}
+  \begin{itemize}
+    \item Data structures
+    \item Permutations
+    \item Techniques
+    \item Algorithm
+    \item The mapping from the sorted string to the original string is a permutation.
+    \begin{itemize}
+        \item Because, in a permutation, every vertex has one in-edge and one out-edge, a permutation graph is a set of disjoint cycles.
+    \end{itemize}
+    \item If we need to move [0] to [1], [1] to [2], [2] to [3], and [3] to [0],this can be done in N-1 swaps
+    \begin{itemize}
+        \item Swap [2] with [3]          (2 3)     if [2]>[3];     (3 2) otherwise.
+        \item Swap [1] with [2]          (1 2)     if [1]>[2];     (2 1) otherwise.
+        \item Swap [0] with [1]          (0 1)     if [0]>[1];     (1 0) otherwise.
+    \end{itemize}
+    \item Pitfall: Ordering of letters changes over time. Simulate the swaps on a sorted string to keep track.
+  \end{itemize}
+\end{frame}

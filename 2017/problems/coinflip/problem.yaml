@@ -1,0 +1,8 @@
+name: Flipping Coins
+author: Robin Lee
+license: cc by-sa
+validator_flags: "float_tolerance 1e-6"
+type: pass-fail
+uuid: 0162664e-b05b-5586-a1c7-5c1e82ae6f36
+source: UKIEPC 2017
+source_url: ukiepc.info/2017

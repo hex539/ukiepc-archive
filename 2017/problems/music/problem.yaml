@@ -1,0 +1,8 @@
+name: Just a Minim
+source: NWERC 2017
+source_url: https://nwerc.eu
+author: Jim Grimmett
+license: cc by-sa
+validator_flags: "float_tolerance 1e-6"
+type: pass-fail
+uuid: 167d7465-8e5c-5bc0-88cd-c20a3b074a4d

@@ -1,0 +1,11 @@
+name: Dynamo Wheel
+source: UKIEPC 2018
+source_url: https://ukiepc.info
+author: Robin Lee
+license: cc by-sa
+validator_flags: "float_tolerance 1e-6"
+limits:
+  time_multiplier: 2
+  time_safety_margin: 1
+type: pass-fail
+uuid: 76127737-e729-51c7-9561-bf10c99b1666

@@ -1,0 +1,28 @@
+\begin{frame}{I - I Work All Day}
+  \begin{itemize}
+    \item 163 correct • solved at: 00:04 by
+    \item did you do D (Cambridge)
+    \item Author: Robin
+    \item Overview
+    \item A tree-chopping machine keeps cutting down an N-height tree into logs of size L, or smaller if necessary.
+    \begin{itemize}
+        \item For example, if N=15, L=4, we get ``4 4 4 3''.
+        \item We want to make the size of the last log as small as possible.
+    \end{itemize}
+    \item Given several possible values of L, what's the best one to use?
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/chop-s21-1.png}\end{center}
+\end{frame}
+\begin{frame}{I Work All Day - Solution}
+  \begin{itemize}
+    \item Modulo
+    \item Sorting
+    \item Techniques
+    \item Algorithm
+    \item The chopping robot is an over-explained implementation of the modulo function (\%).
+    \item Map each of the inputs into a tuple (tree \% X, X) and sort it using your language's built-in sort() function.
+    \begin{itemize}
+        \item The answer is now the first element in the list.
+    \end{itemize}
+  \end{itemize}
+\end{frame}

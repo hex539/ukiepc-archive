@@ -1,0 +1,35 @@
+\begin{frame}{Cross Country}
+  \begin{itemize}
+    \item 0 correct • solved at: ??:?? by
+    \item ??
+    \item ??
+    \item Overview
+    \item Draw the shortest line going through some line segments A, B, C, D, ... Z
+    \item Going through a line segment multiple times is OK, but you must go through the segment in the right order too.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/crosscountry-s7-1.png}\end{center}
+\end{frame}
+\begin{frame}{Cross Country}
+  \begin{itemize}
+    \item Geometry
+    \item Dynamic programming
+    \item Techniques
+    \item Algorithm
+    \item When we encounter a line segment on our path, there are three potentially-optimal moves:
+    \begin{itemize}
+        \item Keep going in the same direction
+        \item Keep going in a reflection of the same direction
+        \item Completely change direction
+    \end{itemize}
+    \item The shortest path will only completely change direction if it touches the endpoint of a line
+    \begin{itemize}
+        \item Otherwise the path could be shortened by changing angles
+    \end{itemize}
+    \item Eliminate the reflection aspect by generating 2\textasciicircum{}N scenarios of ``virtual line segments'' where reflection is already simulated.
+    \item Then it's a shortest path problem:
+    \begin{itemize}
+        \item Two segment endpoints have a connecting edge iff the line between them goes through all intermediate segments.
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/crosscountry-s8-1.png}\end{center}
+\end{frame}

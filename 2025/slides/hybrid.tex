@@ -1,0 +1,264 @@
+\begin{frame}{Hybrid Search: Overview}
+
+    \begin{itemize}
+        \item We have a tree with a fixed structure.
+        \item We begin a BFS, or a DFS from the tree's root.
+        \item We may change the type of search to the other one at most once.
+        \item How quickly can we reach a node K?
+    \end{itemize}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.5]{problems/hybrid/problem_statement/hybrid-search-ex3.pdf}
+        \label{hybridOverview}
+    \end{figure}
+
+\end{frame}
+
+
+\begin{frame}{Hybrid Search: Notations and a first observation}
+
+    \begin{itemize}
+        \item The {\bf expected complexity} is $O(N)$, but we also accept $O(N \sqrt N)$.
+        \item If we start from the root, let \texttt{dft[node]} be the position in the DFS that we find \texttt{node} in (\texttt{bft[node]} is the analog for BFS).
+        \item Let \texttt{ssz[node]} keep the subtree size of node.
+    \end{itemize}
+
+    {\bf Observation:} Since we can only further visit the subtree of the node we switched in, we must switch in an ancestor of $K$ ($K$ inclusively, equivalent to not switching at all).
+
+\end{frame}
+
+
+\begin{frame}{Hybrid Search: BFS to DFS}
+
+    {\bf Property:} the next $\texttt{ssz[node]} - 1$ nodes in the DFS after we visit $node$ are exactly those from $node$'s subtrees.
+
+    \begin{itemize}
+        \item As a result, if we switch to DFS in $a$, then we will visit $K$ $\texttt{dft[K]} - \texttt{dft[a]}$ positions later.
+    \end{itemize}
+    
+    \vspace{1cm}
+
+    Then, the minimum position for $K$ in this case is:
+
+    $$\min(\texttt{bft}[a] + \texttt{dft}[K] - \texttt{dft}[a] \mid a \in \text{Ancestors}(K)) =$$
+
+    \vspace{-0.5cm}
+
+    $$\texttt{dft}[K] + \min(\texttt{bft}[a] - \texttt{dft}[a] \mid a \in \text{Ancestors}(K))$$
+
+\end{frame}
+
+
+\begin{frame}{Hybrid Search: DFS to BFS}
+
+    Define (but don't compute for now) $\texttt{rsub}[a]$ as the number of nodes at the same level as $K$ that are breadth-visited after $K$, and are in $a$'s subtree.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.4]{problems/hybrid/problem_statement/slides_extra_figs/dfs_bfs_rsub.png}
+        \label{hybridDfsBfsRsub}
+    \end{figure}
+
+\end{frame}
+
+
+\begin{frame}{Hybrid Search: DFS to BFS}
+    
+    \begin{itemize}
+        \item Compute $\texttt{ss'}[\texttt{node}]$ as the subtree size of \texttt{node}, but count only nodes whose depth is at most equal to that of $K$.
+    \end{itemize}
+
+    \vspace{1cm}
+
+    Then the position for $K$ if we switch in $a \in \text{Ancestors}(K)$ is:
+
+    $$\texttt{dft}[a] + \texttt{ss'}[a] - \texttt{rsub}[a]$$
+
+    since $a$'s subtree has $\texttt{ss'}[a]$ nodes down to $K$'s level inclusively, and exactly $\texttt{rsub}[a]$ of them will be visited after $K$ by the BFS.
+
+\end{frame}
+
+\begin{frame}{Hybrid Search: DFS to BFS - computing \texttt{rsub[]}}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \begin{figure}[H]
+                \centering
+                \includegraphics[scale=0.33]{problems/hybrid/problem_statement/slides_extra_figs/dfs_bfs_rsub.png}
+                \label{hybridDfsBfsRsubDup}
+            \end{figure}
+
+            \vspace{-0.9cm}
+
+            {\bf Property:} the nodes found in $\texttt{rsub}[a]$ are also found in $\texttt{rsub}[\texttt{dad}[a]]$, along with some others immediately to their right.
+
+            \vspace{-0.7cm}
+
+            \begin{exampleblock}{}
+                \begin{itemize}
+                    \item {\small Stop advancing in the list by keeping time in, time out DFS counters for each tree node.}
+                \end{itemize}
+            \end{exampleblock}
+
+        \end{column}
+
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item We will iteratively move up the ancestor chain, starting from $K$ and going up to the root.
+            \end{itemize}
+
+            \begin{itemize}
+                \item We can remember all of the nodes in the tree that are to the right of $K$, at the same depth as $K$ in the normal BFS. We will update \texttt{rsub} by adding from the list as we move towards the root on the ancestry chain. We need to stop when we are about to exit $a$'s subtree.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+
+\end{frame}
+
+
+\begin{frame}{Hybrid Search: DFS to BFS - brute force}
+    \begin{columns}
+        \begin{column}{0.4\textwidth}
+            \begin{figure}[H]
+                \centering
+                \includegraphics[scale=0.4]{problems/hybrid/problem_statement/slides_extra_figs/dfs_bfs_nsqrtn_visualize.png}
+                \label{hybridDfsBfsNsqrtNvisualize}
+            \end{figure}
+        \end{column}
+
+        \begin{column}{0.6\textwidth}
+            \begin{itemize}
+                \item What if we want to solve DFS to BFS by brute-force computing $K$'s BFS position in $a$'s subtree for all $a \in \text{Ancestors}(K)$?
+                \item Can we be efficient by not computing for any node in $\text{Ancestors}(K)$? After all, it can have $\Theta(N)$ size.
+            \end{itemize}
+
+            \begin{exampleblock}{}
+                \begin{itemize}
+                    \item Generally, you can visually tell where it's best to change from DFS to BFS.
+                    \item Can you transform this visual cue into a generic property?
+                \end{itemize}
+            \end{exampleblock}
+        \end{column}
+    \end{columns}
+
+\end{frame}
+
+
+\begin{frame}{Hybrid Search: DFS to BFS - brute force}
+
+    \begin{itemize}
+        \item If $x \in \text{Ancestors}, x \neq k$, then let:
+    \end{itemize}
+
+    $$\texttt{next}(A, x) = y \iff \texttt{dad}[y] = x, y \in A$$
+
+    where $A$ is shorthand for Ancestors.
+
+    \vspace{1cm}
+
+    \begin{itemize}
+        \item Let the subtree additional size (only for nodes in A) be:
+    \end{itemize}
+
+    $$\texttt{ssa}[x] = \texttt{ssz}[x] - \texttt{ssz}[\texttt{next}(A, x)]$$
+
+    i.e. how many extra nodes we have added by going up the ancestor chain from $\texttt{next}(A, x)$ to $x$.
+
+\end{frame}
+
+
+\begin{frame}{Hybrid Search: DFS to BFS - brute force}
+
+    We claim that we can find the optimal result for DFS to BFS in $O(\sqrt N)$ brute-force BFS runs by doing the following:
+
+    \begin{enumerate}
+        \item A DFS-only run, no change to BFS.
+        \item $\lceil \sqrt N \rceil$ brute-force runs from $K$'s closest ancestors.
+        \item $\lceil \sqrt N \rceil$ brute-force runs from the nodes $x \in A$ with the biggest size additions compared to their child in $A$, i.e. biggest $\texttt{ssa}[x]$ values.
+    \end{enumerate}
+
+\end{frame}
+
+
+\begin{frame}{Hybrid Search: DFS to BFS - brute force}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \begin{figure}[H]
+                \centering
+                \includegraphics[scale=0.25]{problems/hybrid/problem_statement/slides_extra_figs/dfs_bfs_nsqrtn_xyzd.png}
+                \label{hybridDfsBfsNsqrtNxyzd}
+            \end{figure}
+        \end{column}
+
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item Let \texttt{best} be the optimal node in which to switch from DFS to BFS.
+                \item Let $d$ be the additional depth needed to reach $K$.
+                \item Let $Z$ be the set of nodes that will be visited regardless if we continue with DFS from best or change to BFS (excl. the $d$-length chain).
+                \item X contains DFS-only, and Y BFS-only.
+                \item Then $\texttt{ssz}[\texttt{best}] \geq 1 + d + |Z| + |X| + |Y|$.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+
+\end{frame}
+
+
+\begin{frame}{Hybrid Search: DFS to BFS - brute force}
+    \begin{itemize}
+        \item Suppose that in \texttt{best} we have $\text{length}(\text{DFS to } k) > \text{length}(\text{BFS to } k)$. If they are equal or smaller, then a DFS-only run would produce the optimal result, justifying the need for claim 1.
+        \item $\text{length}(\text{DFS to } k) = |Z| + |X| + d + 1$, $\text{length}(\text{BFS to } k) = |Z| + |Y| + d + 1$, so we have $|X| > |Y|$, meaning that $|X| \geq 1$.
+        \item Since $|X| \geq 1$, we must reach nodes in $X$, so $Z$ has depth equal to $d$: $|Z| \geq d$.
+    \end{itemize}
+
+    \begin{exampleblock}{}
+        \begin{itemize}
+            \item Since DFS produces a worse result, $K$ cannot be found in the first child of \texttt{best}, otherwise switching in $\texttt{next}(A, \texttt{best})$ would be at least as good as switching in \texttt{best} (if we have equality, the proof implicitly shows that we will cover at least a \texttt{best} with the optimal value).
+        \end{itemize}
+    \end{exampleblock}
+\end{frame}
+
+
+\begin{frame}{Hybrid Search: DFS to BFS - brute force}
+    \begin{itemize}
+        \item Since $K$ cannot be found in the first child of \texttt{best} and $Z$'s depth is $d$, then there are at least $d$ nodes from $Z$ that will disappear when we move down from best to $\texttt{next}(A, \texttt{best})$.
+        \item As a result, when we go up from $\texttt{next}(A, \texttt{best})$ up to \texttt{best}, we add at least $d+|X|+|Y|+1 \geq d+1+0+1 = d+2$ nodes, so $\texttt{ssa}[\texttt{best}] \geq d+2$.
+        \item {\bf Observation:} $d \geq \sqrt N$, otherwise we would find the optimal answer in the runs from point 2 of the claim.
+    \end{itemize}
+
+    \begin{exampleblock}{}
+        \begin{itemize}
+            \item We need at least $\lceil \sqrt N \rceil$ nodes in $A$ for which $\texttt{ssa}[\texttt{x}] \geq \texttt{ssa}[\texttt{best}]$, such that \texttt{best} itself is omitted from point 3 runs.
+        \end{itemize}
+    \end{exampleblock}
+\end{frame}
+
+
+\begin{frame}{Hybrid Search: DFS to BFS - brute force}
+    \begin{itemize}
+        \item Since \texttt{ssa[]} considers node additions, if $x, y \in A, x \neq y$, then nodes from $\texttt{ssa}[x]$ intersected with nodes from $\texttt{ssa}[y]$ is empty.
+    \end{itemize}
+
+    So the tree's number of nodes is at least:
+
+    \vspace{-0.4cm}
+
+    $$\texttt{sum}(\texttt{ssa}[x] \mid \texttt{ssa}[x] \geq \text{KthBiggest}(\texttt{ssa}, \lceil \sqrt N \rceil)) \geq \ldots$$
+
+    \vspace{-0.6cm}
+
+    $$\ldots \geq \texttt{ssa}[\texttt{best}] \cdot \lceil \sqrt N \rceil \geq (d + 2) \cdot \lceil \sqrt N \rceil \geq (\sqrt N + 2) \cdot \sqrt N > N$$
+
+    Contradiction! So we can always cover at least a \texttt{best} which gives an optimal DFS to BFS answer with claims 1, 2, 3.
+
+    \begin{exampleblock}{}
+        \begin{itemize}
+            \item Would ternary search on the Ancestors set work on finding \texttt{best}?
+        \end{itemize}
+    \end{exampleblock}
+
+    \begin{itemize}
+        \item Keywords: \emph{Tree traversals}, \emph{Tree properties}.
+    \end{itemize}
+    
+\end{frame}

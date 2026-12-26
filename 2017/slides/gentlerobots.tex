@@ -1,0 +1,31 @@
+\begin{frame}{G - GentleBots}
+  \begin{itemize}
+    \item 33 correct • solved at: 01:19 by
+    \item PrimeGoal (Cambridge)
+    \item Author: Kiril
+    \item Overview
+    \item Two polite robots need to navigate from points A to B without bumping into each other.
+    \item Find any list of moves that accomplish this in no more than 7000 steps.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/gentlerobots-s17-1.png}\end{center}
+\end{frame}
+\begin{frame}{GentleBots - Solution}
+  \begin{itemize}
+    \item Ad-hoc
+    \item Escape problem
+    \item Techniques
+    \item Algorithm
+    \item Many strategies that work. Most have edge cases -- it's very easy to accidentally get stuck in a loop.
+    \item An easy-to-implement one:
+    \begin{itemize}
+        \item Move both robots towards their goals repeatedly.
+        \item If the robots collide, undo the last move, pick a random robot and move it in a random direction instead.
+    \end{itemize}
+    \item Other approaches that work:
+    \begin{itemize}
+        \item Plan one robot's path, then plan the other path around it.
+        \item Resolve conflicts with a small depth-first-search.
+        \item Maximum flow!
+    \end{itemize}
+  \end{itemize}
+\end{frame}

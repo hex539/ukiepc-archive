@@ -1,0 +1,4 @@
+INT(2, 50, n) SPACE INT(1, 10^5, m) SPACE INT(1, 10^5, k) NEWLINE
+REP(k)
+    INT(1, n, p) SPACE INT(1, m, c) NEWLINE
+END

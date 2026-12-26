@@ -1,0 +1,43 @@
+\begin{frame}{Amalgram}
+  \begin{itemize}
+    \item ?? correct • solved at: ??:?? by
+    \item ??
+    \item ??
+    \item Overview
+    \item Create a word containing:
+    \begin{itemize}
+        \item All of the letters of word1
+        \item All of the letters of word2
+    \end{itemize}
+    \item If a letter occurs:
+    \begin{itemize}
+        \item N times in word1
+        \item M times in word2
+        \item Then it should occur at least max(N,M) times in word3
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/amalgram-s3-1.png}\end{center}
+\end{frame}
+\begin{frame}{Amalgram}
+  \begin{itemize}
+    \item Hashmaps
+    \item Sorting
+    \item Techniques
+    \item Algorithm
+    \item We need a way to take the superset of both strings
+    \item One method inspired by merge-sort:
+    \begin{itemize}
+        \item Sort both of the strings
+        \item Create two pointers i,j. For as long as i<n, j<m:
+        \begin{itemize}
+            \item If a[i] == b[j]: Print a[i] and advance both i++, j++
+            \item Otherwise if a[i] < b[j]: Print a[i] and advance i++
+            \item Otherwise: print b[j] and advance j++
+        \end{itemize}
+    \end{itemize}
+    \item Other methods exist
+    \begin{itemize}
+        \item Like counting frequency in a hashmap for each string
+    \end{itemize}
+  \end{itemize}
+\end{frame}

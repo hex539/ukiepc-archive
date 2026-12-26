@@ -1,0 +1,47 @@
+\begin{frame}{F - Fridge}
+  \begin{itemize}
+    \item 114 correct • solved at: 00:12 by
+    \item Charles University in Prague
+    \item Author: Robin
+    \item Overview
+    \item A single string of up to 1000 digits [0-9].
+    \item Print the smallest positive integer that cannot be made without reusing any of those digits.
+    \item Example:
+    \begin{itemize}
+        \item 01123456789 → 22
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/fridge-s16-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Fridge - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Counting
+    \item Strings
+    \item Algorithm
+    \item Find the digit with the fewest occurrences
+    \begin{itemize}
+        \item The answer will be the digit repeated * (occurrences + 1)
+    \end{itemize}
+    \item But in the case of zero, the answer has to be positive
+    \begin{itemize}
+        \item So prepend a ``1'' as well
+    \end{itemize}
+    \item Done!
+    \begin{itemize}
+        \item Note: ``up to 1000 digits'' is a little too much to read into an unsigned long
+        \begin{itemize}
+            \item And also slightly too large for iterating over all possibilities to work
+        \end{itemize}
+    \end{itemize}
+    \item 100...000
+    \item 111...111
+    \item 222...222
+    \item 333...333
+    \item 444...444
+    \item 555...666
+    \item 777...777
+    \item 888...888
+    \item 999...999
+  \end{itemize}
+\end{frame}

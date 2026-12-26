@@ -1,0 +1,43 @@
+\begin{frame}{Jabber Network}
+  \begin{itemize}
+    \item 0 correct • solved at: 02:53 by
+    \item ??
+    \item ??
+    \item Overview
+    \item You start with a connected, unrooted binary tree of computers (nodes) and connections (edges)
+    \item Distances between nodes are defined using ``demands''
+    \item Periodically an edge will be removed from the tree, and you need to re-connect the graph in the cheapest way possible according to demands x distance.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/jabbernetwork-s21-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Jabber Network}
+  \begin{itemize}
+    \item DFS on trees
+    \item Precomputation
+    \item Techniques
+    \item Algorithm
+    \item Once an old link is removed, the graph is split into two connected components, and you need to reconnect them again.
+    \item You can search for the endpoints of a new edge independently in each of these 2 components
+    \item ...
+  \end{itemize}
+\end{frame}
+\begin{frame}{Jabber Network}
+  \begin{itemize}
+    \item DFS on trees
+    \item Precomputation
+    \item Techniques
+    \item Algorithm
+    \item Our way of searching for an endpoint in a component:
+    \begin{itemize}
+        \item Identify all demands (s\_i, t\_i, d\_i) that leave that component
+        \begin{itemize}
+            \item (s\_i being a vertex in the current component)
+        \end{itemize}
+        \item The contribution of the endpoint p is the sum of products of demand d\_i times the distance between s\_i to p
+        \item This contribution can be recomputed efficiently when you move p to one of its neighbours
+        \item to do that, precompute sums of demand products in each subtree using a DFS
+        \item This makes it possible to find the best endpoint using another DFS
+    \end{itemize}
+    \item Complexity: O(n(n + d)): n iterations, each iteration takes O(n + d)
+  \end{itemize}
+\end{frame}

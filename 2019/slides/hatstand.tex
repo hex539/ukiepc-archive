@@ -1,0 +1,27 @@
+\begin{frame}{Hat Stand}
+  \begin{itemize}
+    \item 27 correct • solved at: 00:36 by
+    \item Treevial
+    \item University of Cambridge
+    \item Author: Robin Lee
+    \item Overview
+    \item We have a unique kind of cache for hats. The last-used item is put in the place of the next-used item.
+    \item What is the best way of optimising this cache?
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/hatstand-s17-1.png}\end{center}
+\end{frame}
+\begin{frame}{Hat Stand - Solution}
+  \begin{itemize}
+    \item Simulation
+    \item Sorting
+    \item Techniques
+    \item Algorithm
+    \item Let's say we already picked an ordering of the hats and simulated it. What would the cost be?
+    \begin{itemize}
+        \item For each starting hook, count the number of accesses and multiply by its index.
+        \item For a given hat: the number of accesses for the hook the hat starts on is constant, but we can change the index.
+        \item Let's count the number of accesses in a ``default'' permutation, and reorder starting from the most accessed items to reduce cost.
+    \end{itemize}
+    \item Key insight is to forget about the ordering to begin, and only apply it when it starts to matter.
+  \end{itemize}
+\end{frame}

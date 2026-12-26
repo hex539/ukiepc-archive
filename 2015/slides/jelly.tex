@@ -1,0 +1,46 @@
+\begin{frame}{J - Jelly Raid}
+  \begin{itemize}
+    \item 5 correct • solved at: 03:05 by
+    \item EE Dragons (University of Cambridge)
+    \item Author: Swen
+    \item Overview
+    \item Given a 60x60 floor plan with walkable and blocked cells,
+    \item Locations of dormitory and kitchen,
+    \item And paths of 200 patrolling masters
+    \begin{itemize}
+        \item (where every path contains at most 7 cells and masters follow it back and forth indefinitely)
+    \end{itemize}
+    \item Find the shortest path from the dormitory to the kitchen so that you are not seen by the patrolling masters
+    \begin{itemize}
+        \item (where two people can see one another if they are in the same row or column and there are no blocked cells between them).
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/jelly-s24-1.png}\end{center}
+\end{frame}
+\begin{frame}{Jelly Raid - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Least common multiple
+    \item Breadth first search
+    \item Sneakiness
+    \item Algorithm
+    \item Just running Dijkstra won't work.
+    \begin{itemize}
+        \item What if we get trapped somewhere?
+    \end{itemize}
+    \item Plugging time in as part of state makes for a slow solution
+    \begin{itemize}
+        \item 60 × 60 = 3600
+        \item O(N4)
+    \end{itemize}
+    \item The patrol periods for \{1, 2, 3, 4, 5, 6, 7\} will be \{1, 2, 4, 6, 8, 10, 12\}
+    \begin{itemize}
+        \item LCM = 120
+    \end{itemize}
+    \item Let's incorporate the current progress through the cycle into state
+    \item min\_dist[120][rows][cols]
+    \begin{itemize}
+        \item O(C × N2)
+    \end{itemize}
+  \end{itemize}
+\end{frame}

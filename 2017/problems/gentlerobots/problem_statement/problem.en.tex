@@ -1,0 +1,41 @@
+\problemname{GentleBots}
+
+\emph{Rainforest Inc.}  is opening a large new automated warehouse in
+the far Northern reaches of the UK---some place they call ``Walthamstow''.
+
+The robotic worker drones inside will operate in not just one or two, but three
+dimensions, and can move in any one of the 6 cardinal dimensions in steps of $1$
+metre at a time.
+For example, a robot looking to move from position $(X_1, Y_1, Z_1)$ to position
+$(X_2, Y_2, Z_2)$ will, assuming no obstacles, need to take
+$(|X_2-X_1| + |Y_2-Y_1| + |Z_2-Z_1|)$
+steps in total.
+
+Since this warehouse is in Britain, and because every stereotype is true, the
+robotic denizens are all impeccably polite. When two robots travelling in
+opposite directions meet, they wordlessly negotiate for one of the robots to
+step aside somehow so the other can pass.
+
+Multiple robots cannot occupy the same integer co-ordinates, and no two robots
+can swap positions in one move. All moves are instantaneous.
+
+We have prepared a test run of the warehouse with just two machines installed.
+Write a program to pass this test.
+
+\section*{Input}
+
+Two lines, one for each robot, each containing six space-separated integers
+($X_0 Y_0 Z_0$) and ($X_\infty Y_\infty Z_\infty$), the intended start and
+end locations of a robot respectively
+$(-1000 \le X, Y, Z \le 1000)$.
+
+The robots will start in different places from each other, and will also end in
+different places from each other.
+
+\section*{Output}
+
+Output up to $7000$ lines, giving one possible list of locations of the robots
+over time. The position of both robots at time $T$ must be given as bracketed
+space-separated $(X,Y,Z)$ co-ordinate tuples on line $T$.
+
+Co-ordinates must not exceed an absolute value of $10^6$.

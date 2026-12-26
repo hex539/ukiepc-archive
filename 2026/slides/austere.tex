@@ -1,0 +1,172 @@
+\documentclass[pdf,aspectratio=169]{beamer}
+
+% Theme and typography
+\usetheme{metropolis}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Custom styling for competitive programming slides
+\definecolor{icpcblue}{RGB}{24, 76, 120}
+\definecolor{icpcgreen}{RGB}{46, 139, 87}
+\definecolor{codebg}{RGB}{245, 247, 250}
+
+\setbeamercolor{titlelike}{fg=icpcblue}
+\setbeamercolor{frametitle}{bg=icpcblue, fg=white}
+\setbeamercolor{block title}{bg=icpcblue!15, fg=icpcblue}
+\setbeamercolor{block body}{bg=icpcblue!5}
+
+\title{Problem: Austere Sign}
+\subtitle{ICPC Contest Debrief \& Solution Presentation}
+\author{Problem Author / Editorialist}
+\date{}
+
+\begin{document}
+
+% Title Frame
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% Problem Restatement Frame
+\begin{frame}{Austere Sign --- Problem Summary}
+  \begin{block}{The Goal}
+    Given a phrase of $n$ words, rewrite it using at most $k$ distinct lowercase Latin letters while:
+    \begin{itemize}
+      \item Preserving all original word lengths and spacing.
+      \item Minimizing the number of letter substitutions.
+    \end{itemize}
+  \end{block}
+
+  \vspace{0.5em}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Constraints:}
+      \begin{itemize}
+        \item $1 \le n \le 1000$ words
+        \item Each word: $1 \le \text{length} \le 20$
+        \item Total characters $L \le 20\,000$
+        \item Stencils available: $1 \le k \le 26$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Sample 1:}
+      \begin{itemize}
+        \item Input: \texttt{k = 2}, \texttt{"good luck"}
+        \item Output: \texttt{"lool lull"}
+        \item Distinct characters used: \texttt{\{l, o\}}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Observation Frame
+\begin{frame}{Key Observations}
+  \begin{itemize}
+    \item \textbf{Substitutions are independent per character position:}
+    To substitute as few letters as possible, we must \textbf{maximize the number of letters kept unchanged}.
+
+    \item \textbf{Greedy Choice Property:}
+    Keeping a letter unchanged contributes its total occurrence count toward the retained letters.
+    Therefore, the optimal choice of at most $k$ letters to keep is strictly the \textbf{$k$ letters with the highest total frequencies} in the original text.
+
+    \item \textbf{Handling Discarded Letters:}
+    Any letter not in the top-$k$ set must be replaced with one of the chosen $k$ letters.
+    \begin{itemize}
+      \item Any kept letter (e.g., the most frequent one) serves as a valid "safe" replacement stencil.
+      \item If the text already contains $\le k$ unique characters, no replacements are needed at all!
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+% Step-by-Step Algorithm
+\begin{frame}{Algorithm Step-by-Step}
+  \begin{enumerate}
+    \item \textbf{Count Frequencies:}
+    Scan the input text and record the frequency of each lowercase Latin letter $c \in [\texttt{'a'}, \texttt{'z'}]$.
+
+    \item \textbf{Select Top-$k$ Letters:}
+    Sort distinct letters in descending order of frequency.
+    Collect the top $\min(k, \text{num\_distinct})$ letters into an "allowed" set $S$.
+
+    \item \textbf{Designate a Safe Replacement:}
+    Pick an arbitrary stencil $c_{\text{safe}} \in S$ (for instance, the single most frequent letter overall).
+
+    \item \textbf{Transform the Words:}
+    For each character $c$ in each word:
+    $$\text{replace}(c) = \begin{cases} c & \text{if } c \in S \\ c_{\text{safe}} & \text{otherwise} \end{cases}$$
+
+    \item \textbf{Print Result:}
+    Output the transformed words maintaining word order and single-space separation.
+  \end{enumerate}
+\end{frame}
+
+% Example Walkthrough Frame
+\begin{frame}{Trace: Sample 1 (\texttt{k = 2})}
+  \textbf{Input:} \texttt{"good luck"}
+
+  \vspace{0.5em}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{1. Frequency Count:}
+      \begin{itemize}
+        \item \texttt{'o'}: 2
+        \item \texttt{'l'}: 1, \texttt{'u'}: 1, \texttt{'c'}: 1, \texttt{'k'}: 1, \texttt{'g'}: 1, \texttt{'d'}: 1
+      \end{itemize}
+
+      \vspace{0.5em}
+      \textbf{2. Select Top 2:}
+      \begin{itemize}
+        \item $S = \{\texttt{'o'}, \texttt{'l'}\}$ (ties broken arbitrarily)
+        \item $c_{\text{safe}} = \texttt{'l'}$ (or \texttt{'o'})
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \textbf{3. In-place Replacement:}
+      \begin{center}
+        \begin{tabular}{ccc}
+          \toprule
+          Original & In $S$? & Result \\
+          \midrule
+          \texttt{g} & No  & \texttt{l} \\
+          \texttt{o} & Yes & \texttt{o} \\
+          \texttt{o} & Yes & \texttt{o} \\
+          \texttt{d} & No  & \texttt{l} \\
+          \midrule
+          \texttt{l} & Yes & \texttt{l} \\
+          \texttt{u} & No  & \texttt{l} \\
+          \texttt{c} & No  & \texttt{l} \\
+          \texttt{k} & No  & \texttt{l} \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+      \textbf{Final phrase:} \texttt{"lool lull"}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Complexity Analysis Frame
+\begin{frame}{Complexity \& Conclusion}
+  \begin{block}{Time Complexity}
+    Let $L$ be the total length of all words ($L \le 20\,000$), and alphabet size $|\Sigma| = 26$.
+    \begin{itemize}
+      \item \textbf{Frequency Counting:} $O(L)$
+      \item \textbf{Sorting Alphabet:} $O(|\Sigma| \log |\Sigma|) = O(26 \log 26) = O(1)$
+      \item \textbf{Word Reconstruction:} $O(L)$
+      \item \textbf{Total Time:} $O(L + |\Sigma| \log |\Sigma|) \approx O(L)$ --- runs in $< 0.05$ seconds.
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{Space Complexity}
+    \begin{itemize}
+      \item $O(|\Sigma|)$ auxiliary space for counts and top-$k$ set.
+      \item $O(L)$ memory to store the input and output strings.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\end{document}
+

@@ -1,0 +1,16 @@
+generators:
+  tests:
+    Tests_tetris.java
+  solution:
+    ../solutions/tetris_va.java
+
+data:
+  sample:
+    type: directory
+    data:
+      "1":
+        input: Tests_tetris sample 1
+  secret:
+    type: directory
+    data:
+      "01": Tests_tetris all 2

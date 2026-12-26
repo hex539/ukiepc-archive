@@ -1,0 +1,10 @@
+INT(1,10^6,n)
+ASSERT(n % 3 == 0)
+NEWLINE
+
+REP(n, SPACE)
+  INT(1, 10^6, k)
+END
+NEWLINE
+
+EOF

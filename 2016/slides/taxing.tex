@@ -1,0 +1,28 @@
+\begin{frame}{A - Taxing}
+  \begin{itemize}
+    \item 30 correct • solved at: 00:35 by
+    \item Just To Fail One More Time (Taras Shevchenko)
+    \item Author: Jim
+    \item Overview
+    \item A number of tax bands, each with a certain tax percentage.
+    \item A number of friends with earnings and net present size.
+    \item Determine the gross present size for each friend.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/taxing-s6-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Taxing Problem - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Geometric series
+    \item Binary search
+    \item Algorithm
+    \item For each friend, `fill-up' tax bands one-by-one.
+    \item Start filling up the first tax band with any space left.
+    \begin{itemize}
+        \item If the gift will not fit in this first band, work out the tax on this part of the gift and move onto the next tax band.
+        \item If the gift does fit, calculate tax, and tax on tax, etc. If that total would leave us in the same band, we are done.
+        \item If not, work out what portion of the tax will overlap, move to the next band and repeat.
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/taxing-s7-1.png}\end{center}
+\end{frame}

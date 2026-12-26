@@ -1,0 +1,27 @@
+\problemname{Lasso Tool}
+
+You are designing the "magic lasso" tool for a new farming simulator app.
+This tool, given the locations of one or more fields full of sheep, draws a
+set of closed fences around those fields so that the sheep cannot escape out
+of the game world boundaries.
+
+In this isometric world, fences can be aligned at $0$, $45$, or $90$ degrees
+from the horizontal. That is to say, they can travel along the edge of a
+field or diagonally through it.
+
+What is the smallest total length of fence you need to prevent any of the
+sheep from escaping the game board?
+
+\section*{Input}
+	\begin{itemize}
+    \item One line containing the number of rows and columns $r$ and $c$ ($1 \le r, c \le 100$).
+    \item $r$ lines, each with $c$ characters representing empty space (\texttt{.})
+          or sheep-filled space (\texttt{x}).
+  \end{itemize}
+
+\section*{Output}
+  Output the minimum line length required to enclose all of the sheep-filled cells inside
+  loops made from horizontal, vertical, and diagonal lines, possibly encompassing more
+  than one region.
+
+  The output must be accurate to an absolute or relative error of at most $10^{-6}$.

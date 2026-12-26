@@ -1,0 +1,10 @@
+name: Fast Forward
+author: Vitaly Aksenov
+source: UKIEPC 2023
+source_url: ukiepc.info/2023
+license: cc by-sa
+rights_owner: author
+limits:
+  output: 16
+type: pass-fail
+uuid: 49c96226-3058-5e9d-85d2-5eeaf6d69c36

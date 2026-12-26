@@ -1,0 +1,9 @@
+INT(1,1000,n) SPACE
+INT(1,26,k) NEWLINE
+
+REP(n, SPACE)
+  REGEX("[a-z]{1,20}")
+END
+
+NEWLINE
+EOF

@@ -1,0 +1,7 @@
+name: Physiognomy
+validator_flags: "float_tolerance 1e-6"
+type: pass-fail
+uuid: 7ee59698-7d26-5ede-91d8-8cf0bf3199a4
+source: UKIEPC 2015
+source_url: ukiepc.info/2015
+license: cc by-sa

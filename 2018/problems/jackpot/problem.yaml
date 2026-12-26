@@ -1,0 +1,8 @@
+name: Jackpot
+author: Jim Grimmett
+license: cc by-sa
+validator_flags: "float_tolerance 1e-6"
+type: pass-fail
+uuid: 297a15cf-584f-5061-adfa-64c19432a50a
+source: UKIEPC 2018
+source_url: ukiepc.info/2018

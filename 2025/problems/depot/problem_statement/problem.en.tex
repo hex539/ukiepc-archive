@@ -1,0 +1,54 @@
+\problemname{Depot}
+
+\providecommand\minn{}
+\providecommand\maxn{}
+
+\renewcommand{\minn}{2}
+\renewcommand{\maxn}{30}
+
+\providecommand\minm{}
+\providecommand\maxm{}
+
+\renewcommand{\minm}{n-1}
+\renewcommand{\maxm}{500}
+
+\providecommand\mink{}
+\providecommand\maxk{}
+
+\renewcommand{\mink}{1}
+\renewcommand{\maxk}{10^4}
+
+We have acquired a state-of-the-art ore processing facility, supposedly ``to
+evaluate whether gzip can produce diamonds''. The facility sequentially processes
+ore through $n$ stages, from a crude stage $1$, to the final stage $n$.
+
+Each stage of refinement can consist of several machines. Each machine converts
+material $i$ into material $i+1$, but their efficiency varies, and only one is
+available at a time. Machine specifications detail how many units of an input
+material they consume and how many units of an output material they produce.
+
+Storage being expensive, all input and output materials are stored in the same
+shared warehouse with maximum capacity $k$. Excess material can be sent away
+from the warehouse for disposal at any time.
+
+Each stage must occur in-order; once any stage of processing is completed, it
+cannot be revisited.
+
+As the new operations manager your task is to determine the maximum quantity of
+material $n$ that can be produced, given your initial stockpile of raw material
+$1$ and limited warehouse capacity $k$.
+
+\section*{Input}
+    \begin{itemize}
+        \item One line containing the number of materials $n$ ($\minn \leq n \leq \maxn$), and the number of machines $m$ ($\minm \leq m \leq \maxm$).
+        \item One line containing the initial quantity of material 1, $s$, and the capacity of the warehouse $k$ ($\mink \leq s \leq k \leq \maxk$)
+        \item $m$ lines, each describing a machine, consisting of three integers:
+        \begin{itemize}
+            \item $i$ ($1 \leq i \leq n-1$), the input material (The machine converts material $i$ into material $i+1$).
+            \item $M_I$ ($1 \leq M_I \leq k$), the amount of material $i$ consumed.
+            \item $M_O$ ($1 \leq M_O \leq k$), the amount of material $i+1$ produced.
+        \end{itemize}
+    \end{itemize}
+
+\section*{Output}
+    Output an integer, the maximum final quantity of material $n$.

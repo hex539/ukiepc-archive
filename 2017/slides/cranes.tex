@@ -1,0 +1,31 @@
+\begin{frame}{K - Knightsbridge}
+  \begin{itemize}
+    \item 15 correct • solved at: 02:13 by
+    \item Hello World (Edinburgh)
+    \item Author: Robin
+    \item Overview
+    \item Several buildings each need a crane on top that can lift some given weight.
+    \item A crane can only be lifted up onto the top of a building if another crane strong enough to lift its weight is already there, or if its weight is 0.
+    \item Find a sequence of distinct cranes to put on top of each building.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/cranes-s25-1.png}\end{center}
+\end{frame}
+\begin{frame}{Knightsbridge Rises - Solution}
+  \begin{itemize}
+    \item Disjoint paths
+    \item Maximum flow
+    \item Directed acyclic graphs
+    \item Techniques
+    \item Algorithm
+    \item Draw a directed graph, adding an edge from crane A to crane B if and only if A.strength >= B.weight.
+    \begin{itemize}
+        \item The answer will be a set of vertex-disjoint paths through this graph, one for each building, each ending in a crane strong enough for that building.
+        \item Classic maximum flow transformation: split every vertex into two virtual halves, ``in'' and ``out''.
+        \begin{itemize}
+            \item Draw an edge between ``in'' and ``out'' with unit capacity. This means the vertex can only be used for one path.
+            \item Add a sink vertex for each building, an edge from the source to any crane with 0 weight.
+        \end{itemize}
+    \end{itemize}
+    \item Apply any reasonable max-flow algorithm.
+  \end{itemize}
+\end{frame}

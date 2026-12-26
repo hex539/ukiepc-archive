@@ -1,0 +1,26 @@
+\problemname{Internet Upload}
+
+You made it! You tricked your way into the embassy and managed to copy the files your informant told you about.
+After a difficult escape, the authorities know what you've done and sealed off the city. You need to upload the data to the internet before they catch you.
+
+Luckily the city is full of coffee shops with free wifi and you researched their details before you started your heist. The only downside is that they have strange opening hours and you may need to move between them. When travelling between coffee shops you can't upload any data at all. 
+
+Given the list of coffee shops, their opening hours and Wifi speed, what is the earliest time when all of your data can been uploaded?
+
+\section*{Input}
+\begin{itemize}
+\item The first line contains an integer $d$ ($1 \le d \le 10^{9}$), the size of the data in megabytes. 
+\item The second line contains an integer $n$ ($1 \le n \le 100$), the number of cafes.
+\item The next $n$ lines each contain:
+\begin{itemize}
+	\item The integer opening and closing times of the cafe in seconds, $o$ and $c$ ($0 \le o \le c \le 24*60*60$).
+	\item The wifi speed of the cafe $w$ ($1 \le c \le 1000$) in megabytes per second.
+	\end{itemize}
+\item $n$ lines, each with $n$ integers, the time to travel to each cafe from the $n^{th}$ cafe, in seconds
+      ($0 \le d_i \le 24*60*60$).
+\end{itemize}
+
+You may start in any single cafe when it opens and start using wifi the moment you arrive at a cafe.
+
+\section*{Output}
+One line containing an integer number of seconds, the smallest integer time by which all of the data can be uploaded.

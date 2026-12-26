@@ -1,0 +1,30 @@
+\begin{frame}{Estate Agent}
+  \begin{itemize}
+    \item 6 correct • solved at: 01:15 by
+    \item Treeniceratops
+    \item University of Cambridge
+    \item Author:
+    \item Bjarki Ágúst Guðmundsson
+    \item Overview
+    \item Some people want to buy each others' houses. We want to earn money.
+    \item What's the largest possible sum of transactions we can make?
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/estateagent-s11-1.png}\end{center}
+\end{frame}
+\begin{frame}{Estate Agent - Solution}
+  \begin{itemize}
+    \item Bipartite graphs
+    \item Hungarian algorithm
+    \item Techniques
+    \item Algorithm
+    \item Make a graph where people are vertices, and so are houses. Make an edge between a person and a house if they want to buy it and assign the offer value as the weight.
+    \begin{itemize}
+        \item Crucially, also make an edge between a person and their own house with a zero weight. This is the default case.
+    \end{itemize}
+    \item Now we have another bipartite matching problem.
+    \begin{itemize}
+        \item The graph is weighted, so we need to use the Hungarian algorithm or a minimum-cost-maximum-flow (MCMF) algorithm.
+        \item Plug in and play after setting up the appropriate graph.
+    \end{itemize}
+  \end{itemize}
+\end{frame}

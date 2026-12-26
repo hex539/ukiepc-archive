@@ -1,0 +1,37 @@
+\begin{frame}{Finding Proteins}
+  \begin{itemize}
+    \item 0 correct • solved at: ??:?? by
+    \item ??
+    \item ??
+    \item Overview
+    \item The coordinates of some points with high dimensionality are given
+    \item We will build a subset of these points and call it K.
+    \begin{itemize}
+        \item K is built by repeatedly taking the point which is farthest from the closest point in K
+    \end{itemize}
+    \item Find a way to build the set K quickly.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/findingproteins-s13-1.png}\end{center}
+\end{frame}
+\begin{frame}{Finding Suspicious Proteins}
+  \begin{itemize}
+    \item Ad-hoc optimisation
+    \item Precalculation
+    \item Techniques
+    \item Algorithm
+    \item When choosing the next value V (which happens K times):
+    \begin{itemize}
+        \item We need to calculate min( dist(V, k[i]) forall existing k
+        \item This is (O(L*K)) ) - too slow
+        \begin{itemize}
+            \item However, min(dist(V, k[0...i])) is the same as:
+            \item min(dist(V, k[0...i]), dist(V, k[i+1]))
+            \item The only thing that changes is the addition of the new element of K, and this can be updated later.
+        \end{itemize}
+        \item We can maintain the current minimum distances to so-far-unselected items as dist[0...n-1]
+        \begin{itemize}
+            \item Every time we choose a new element of K, update all the distances with min(cur, dist(k))
+        \end{itemize}
+    \end{itemize}
+  \end{itemize}
+\end{frame}

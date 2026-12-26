@@ -1,0 +1,38 @@
+\begin{frame}{Arboreal Challenge}
+A polygon is burning from its edges. Find (one of) the last points to disappear.
+\end{frame}
+\begin{frame}{Solution}
+  \begin{itemize}
+    \item This is the same as finding \textbf{The largest inscribed circle} in the polygon.
+    \pause
+    \item Although exact algorithms exist based on generalised Voronoi diagrams, they're difficult
+    to code.
+    \pause
+    \item What if we use a binary search? Say the answer is $R$:
+    \pause
+    \begin{itemize}
+      \item Each edge creates an ``exclusion zone'' in the shape of a pill with radius $R$.
+      \pause
+      \item The pill is made up of a rectangle and two circular end-caps.
+      \pause
+      \item When the union of these zones fills the polygon, the fire is over.
+      \pause
+      \item When the union \textbf{does not} fill the polygon, we can find a solution at one of its vertices
+            (a line-line, or line-circle, or circle-circle intersection).
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Solution}
+  \begin{centering}
+    \includegraphics[height=0.3\textwidth]{slides/arboreal-fig.pdf}
+  \end{centering}
+  \begin{itemize}
+    \pause
+    \item Solution: Binary search on $R$. At each pase, find every intersection of the exclusion zones.
+    \pause
+    \item The closest point on the polygon needs to be checked. $R$ away from all edges of the polygon, this is a possible answer.
+    \pause
+    \item Keywords: \emph{Binary search}, \emph{Geometry}, \emph{Inscribed circle}
+  \end{itemize}
+\end{frame}

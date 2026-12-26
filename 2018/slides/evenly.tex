@@ -1,0 +1,33 @@
+\begin{frame}{Evenly Divided}
+  \begin{itemize}
+    \item 14 correct • solved at: 00:57 by
+    \item Red (Bath)
+    \item Authors: Ian Pratt-Hartmann and Robin Lee
+    \item Overview
+    \item Put pairs of tall people and short people togetther in parallel lists
+    \item People may not be matched up if one person is the other's "mentor"
+    \begin{itemize}
+        \item ie. If they are neighbouring nodes in a tree structure.
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/evenly-s11-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Evenly Divided - Solution}
+  \begin{itemize}
+    \item Random matchings
+    \item Bipartite graphs
+    \item Centroids
+    \item Techniques
+    \item Algorithm
+    \item This is really a matching problem in reverse.
+    \begin{itemize}
+        \item There are up to N-1 matchings we are not allowed to make, in the shape of a tree. The rest are fair game.
+        \item We have a very dense graph in the case where N is large.
+        \item So a random matching will probably work if it is careful about dealing with the 1 or 2 vertices that can have a high degree.
+        \begin{itemize}
+            \item Try 50-100 times; the probability of failing in all of these and there still being a valid matching is minimal.
+        \end{itemize}
+    \end{itemize}
+    \item There are other, deterministic, algorithms. For example, split the largest connected component at its centroid and only repeatedly pair people across the largest chunks (to avoid conflicts)
+  \end{itemize}
+\end{frame}

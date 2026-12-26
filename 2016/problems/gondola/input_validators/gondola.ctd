@@ -1,0 +1,15 @@
+# the number of skiiers.
+INT(1,400,n) SPACE
+
+# the time to travel from the bottom of the hill to the top in minutes.
+INT(1,720,t) SPACE
+
+# the number of available gondola cabs.
+INT(1,400,g) NEWLINE
+
+# the time when the i-th skiier arrives at the foot of the mountain.
+REP(n)
+  INT(0,1000000) NEWLINE
+END
+
+EOF

@@ -1,0 +1,29 @@
+\begin{frame}{Integral Pyramid}
+  \begin{itemize}
+    \item 78 correct • solved at: 00:10 by
+    \item When all else fails take a nap
+    \item University of Cambridge
+    \item Author: Robin Lee
+    \item Overview
+    \item A pyramid is made by adding numbers on lower rows together.
+    \item We want to make a given number at the top. What should the numbers at the bottom be?
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/integralpyramid-s19-1.png}\end{center}
+\end{frame}
+\begin{frame}{Integral Pyramid - Solution}
+  \begin{itemize}
+    \item Dynamic programming
+    \item Cheekiness
+    \item Techniques
+    \item Algorithm
+    \item Start by just putting all 1s in the bottom row.
+    \begin{itemize}
+        \item This gives a sum of 2\textasciicircum{}(n-1) at the pinnacle.
+    \end{itemize}
+    \item Now, because there's only one way for the first and last items to ``contribute'' to the final score, we can make up the difference in column 0 by adding to it.
+    \begin{itemize}
+        \item As long as we make sure this addition is non-negative. If not, the test case is impossible.
+    \end{itemize}
+    \item Nicer ways are possible too, but why bother?
+  \end{itemize}
+\end{frame}

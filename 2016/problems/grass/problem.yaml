@@ -1,0 +1,8 @@
+name: Grass Seed Inc.
+author: Jim Grimmett
+license: cc by-sa
+validator_flags: "float_tolerance 1e-6"
+source: UKIEPC 2016
+source_url: http://ukiepc.info/2016/
+type: pass-fail
+uuid: b0c260d7-eaf5-5320-b259-f298fdd1acc6

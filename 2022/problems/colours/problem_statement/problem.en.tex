@@ -1,0 +1,24 @@
+\problemname{Colour Wheel}
+
+Colours on computer screens are made up of red, green, and blue lights shining at
+different brightnesses. The ratio of the brightness of each light to the others
+determines the shade, and the total intensity determines the brightness.
+
+For example, 3 lights shining at brightnesses 10:6:4 certainly don't shine as
+brilliantly as 3 lights shining at brightnesses 50:30:20, nonetheless they
+represent exactly the same shade.
+
+Starting from complete blackness, we will add one unit of brightness to one of
+the red, green, or blue lights at a time. How many unique shades will we create
+this way?
+
+\section*{Input}
+	\begin{itemize}
+		\item One line containing the number of colour additions, $n$ ($1 \le n \le 10^6$).
+    \item One line of $n$ words where word $i$ contains the colour added at step $i$:
+          one of \texttt{red}, \texttt{green}, or \texttt{blue}.
+	\end{itemize}
+
+\section*{Output}
+  Output the number of unique shades generated in this process, not counting the initial
+  black colour.

@@ -1,0 +1,41 @@
+\begin{frame}{Hedge Topiary}
+  \begin{itemize}
+    \item 0 correct • solved at: ??:?? by
+    \item ??
+    \item ??
+    \item Overview
+    \item You have two shapes, A and B.
+    \begin{itemize}
+        \item The shapes may be convex.
+        \item However, the shapes are simple polygons with integer-aligned vertices.
+    \end{itemize}
+    \item Shape A needs to fit inside B.
+    \begin{itemize}
+        \item How big can you scale A (around the origin) so that it fits inside B?
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/hedge-s17-1.png}\end{center}
+\end{frame}
+\begin{frame}{Hedge Topiary}
+  \begin{itemize}
+    \item Ray-ray intersection
+    \item Sweepline
+    \item Rational arithmetic
+    \item Techniques
+    \item Algorithm
+    \item Imagine slowly scaling shape A up. At times, the boundaries of A cross inside/outside the boundaries of B (and vice versa)
+    \begin{itemize}
+        \item Such intersections happen at vertex/edge boundaries (a vertex of A/B touches an edge of B/A).
+    \end{itemize}
+    \item We're going to solve the problem individually for a ``radial slice'' in the direction of each vertex of A+B and combine solutions later.
+    \begin{itemize}
+        \item For each vertex in the input, find the one-dimensional ``slices'' of A and ``slices'' of B in the direction of that vertex.
+        \item We need to align these slices so that they overlap.
+        \begin{itemize}
+            \item For each slice attached to a vertex, find the set of feasible ranges of scale factors where it can ``fit'' into/around the slices of the other shape
+        \end{itemize}
+    \end{itemize}
+    \item Finally, use a sweepline to intersect the sets of feasible regions.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/hedge-s18-1.png}\end{center}
+\end{frame}

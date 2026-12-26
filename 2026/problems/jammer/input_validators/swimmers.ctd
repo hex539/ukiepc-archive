@@ -1,0 +1,7 @@
+INT(1, 3000, n) SPACE
+INT(1, n, l) NEWLINE
+
+REP(n, SPACE)
+  INT(1, 10^6)
+END
+NEWLINE

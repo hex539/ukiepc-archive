@@ -1,0 +1,20 @@
+\begin{frame}{Depot}
+We have processes to convert $x$ of item $a$ into $y$ of item $b$ for various $(x, a, y, b)$.
+There is limited storage space in between. What is the maximum amount of the final item we
+can end up with?
+\end{frame}
+\begin{frame}{Solution}
+  \begin{itemize}
+    \item Each stage is an independent \emph{knapsack problem} to maximise.
+    \pause
+    \item The only thing that stops us using a greedy approach is that the space is limited.
+    \pause
+    \item So we need to maximise $converted[x+y] = y$ without $x+y$ ever exceeding the limit.
+    \pause
+    \item If $converted[x+y] = y$, then $converted[x+y-1] = y-1$ is also possible by discarding one of $b$.
+    \pause
+    \item Run the normal knapsack DP algorithm, and then go back through the list making this adjustment.
+    \pause
+    \item Keywords: \emph{Dynamic programming}, \emph{Knapsack}
+  \end{itemize}
+\end{frame}

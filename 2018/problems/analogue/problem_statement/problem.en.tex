@@ -1,0 +1,35 @@
+\problemname{Analogue Cluster}
+
+For his thesis in distributed systems, Drew is focusing on an underserved
+market ripe for disruption: the player piano, a genus of analogue device which,
+given a piece of paper of appropriate style and width, can play whatever song
+is copied onto it.
+
+Drew is going to network these devices; they will communicate using their
+native medium of long pieces of paper.
+
+He hit a snag immediately: pianos can only communicate directly if they take
+the same width of paper, and not all of the pianos in the computer science
+department take the same width of paper. Some will need to be retrofitted if
+his plans are to succeed.
+
+Time is valuable and, in particular, the time of the expensive technician Drew
+has hired to carry out the work is eye-wateringly valuable. What is the
+smallest number of pianos he can get away with modifying to make his project
+work?
+
+\section*{Input}
+\begin{itemize}
+  \item One line containing the number of pianos, $n$ ($1 \le n \le 1000$),
+        followed by the number of connections between pianos, $c$
+        ($1 \le c \le 10^5$).
+  \item One line containing the $n$ integer widths of each piano's paper
+        intake in centimetres, in order, $w_1$ to $w_n$ ($1 \le w \le 10^6$).
+  \item Each of the following $e$ lines are all distinct, and each contains
+        two integers $a$ and $b$ ($1 \le a < b \le n$) indicating that pianos
+        $a$ and $b$ need to become compatible.
+\end{itemize}
+
+\section*{Output}
+Output the minimum number of pianos that can be modified in order for all of
+the connections to become possible.

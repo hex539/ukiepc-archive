@@ -1,0 +1,55 @@
+\begin{frame}{F - Flipping Coins}
+  \begin{itemize}
+    \item Overview
+    \item We have N coins face-down.
+    \item You must pick up a single coin and flip it randomly, exactly K times.
+    \item If you can choose the next coin to flip, what's the maximum expected number of coins heads-up at the end?
+    \item 49 correct • solved at: 00:16 by
+    \item Me[N]ta∭ca (Cambridge)
+    \item Author: Robin
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/coinflip-s14-1.png}\end{center}
+\end{frame}
+\begin{frame}{Flipping Coins - Solution}
+  \begin{itemize}
+    \item Combinatorics
+    \item Dynamic programming
+    \item Personal finance
+    \item Techniques
+    \item Algorithm
+    \item Dynamic programming state: \{head\_count, flips\_left\}
+    \item If we have no flips left, the answer is the number of heads we have
+    \begin{itemize}
+        \item f(h, 0) = h
+    \end{itemize}
+    \item If at least one tail is left, flipping it gives a 50\% chance of 1 extra head, or a 50\% chance of nothing changing.
+    \begin{itemize}
+        \item f(h, k) = 0.5 * f(h+1,k-1) + 0.5 * f(h, k-1)
+    \end{itemize}
+    \item Otherwise, it's necessary to flip a head and have a 50\% chance of reducing the score.
+    \begin{itemize}
+        \item f(N, k) = 0.5 * f(N,k-1) + 0.5 * f(N-1,k-1)
+        \item f(N, k) = N - 0.5
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+\begin{frame}{Flipping Coins - Solution (alternative)}
+  \begin{itemize}
+    \item Combinatorics
+    \item Dynamic programming
+    \item Personal finance
+    \item Techniques
+    \item Algorithm
+    \item Either we make fewer successful flips to heads (X) than N, or a greater or equal amount of flips.
+    \item If we made fewer, we'll have X heads at the end.
+    \begin{itemize}
+        \item And there are N choose X ways of getting there.
+    \end{itemize}
+    \item Otherwise, the answer depends on the final flip.
+    \begin{itemize}
+        \item If successful (result = N), there are N-1 choose X-1 ways.
+        \item If unsuccessful (result = N-1), there are N-1 choose X ways.
+    \end{itemize}
+    \item Add the possible ways up for all X, and divide by 2K.
+  \end{itemize}
+\end{frame}

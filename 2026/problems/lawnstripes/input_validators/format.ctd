@@ -1,0 +1,12 @@
+INT(1, 100, n) NEWLINE
+
+INT(1, n) SPACE
+INT(1, n) NEWLINE
+
+REP(n)
+  REGEX("[lrud]+", s)
+  ASSERT(STRLEN(s) == n)
+  NEWLINE
+END
+
+EOF

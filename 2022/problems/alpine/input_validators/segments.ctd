@@ -1,0 +1,17 @@
+INT(-10^6, 10^6, x) SPACE INT(-10^6, 10^6, y) NEWLINE
+INT(-10^6, 10^6, u) SPACE INT(-10^6, 10^6, v) NEWLINE
+
+SET(tn = 0)
+INT(1, 10^4, n) NEWLINE
+REP(n)
+  INT(3, 10^4, v) SPACE
+  INT(0, 10^6, h) SPACE
+  SET(tn = tn + v)
+  REP(v, SPACE)
+    INT(-10^6, 10^6, s) SPACE
+    INT(-10^6, 10^6, t)
+  END
+  NEWLINE
+END
+
+ASSERT(tn <= 10^4) 

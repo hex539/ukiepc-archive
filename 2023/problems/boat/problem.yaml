@@ -1,0 +1,11 @@
+name: Boat Commuter Line
+author: Fedor Tsarev
+source: UKIEPC 2023
+source_url: ukiepc.info/2023
+license: cc by-sa
+rights_owner: author
+validation: default
+limits:
+  time_multiplier: 1.6
+type: pass-fail
+uuid: b5a6b3e6-962a-59ff-8ae5-6e09fce99019

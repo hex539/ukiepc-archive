@@ -1,0 +1,16 @@
+INT(1,10^6,n) NEWLINE
+REP(n)
+  REGEX("[a-z]{1,20}", dep) SPACE
+  REGEX("[1-9]?[0-9]+d[0-9]{2}:[0-9]{2}") SPACE
+  REGEX("[a-z]{1,20}", arr) SPACE
+  REGEX("[1-9]?[0-9]+d[0-9]{2}:[0-9]{2}") NEWLINE
+  ASSERT(dep != arr)
+END
+
+INT(1,n,m) NEWLINE
+REPI(i,m,SPACE)
+  INT(1,n,p[i])
+END
+NEWLINE
+
+ASSERT(UNIQUE(p))

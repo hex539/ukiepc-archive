@@ -1,0 +1,8 @@
+FLOAT(1, 10^6, a) NEWLINE
+FLOAT(1, 10^6, b) NEWLINE
+
+IF (a > b)
+  ASSERT(a > b)
+ELSE
+  ASSERT(b > a)
+END

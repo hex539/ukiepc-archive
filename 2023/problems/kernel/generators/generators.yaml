@@ -1,0 +1,54 @@
+generators:
+  random_test:
+    random_test.cc
+  acyclic:
+    acyclic.cc
+  full_graph:
+    full_graph.cc
+  multiple_cycles:
+    multiple_cycles.cc
+  one_cycle:
+    one_cycle.cc
+  chain_and_back:
+    chain_and_back.cc
+  chain_and_back_no_shuffle:
+    chain_and_back_no_shuffle.cc
+
+
+solution:
+    ../submissions/accepted/kernel_ft.cc
+
+data:
+  secret:
+    type: directory
+    data:
+      "01": random_test 100000 300000 366
+      "02": random_test 2 300000 367
+      "03": acyclic 100000 300000 368
+      "04": acyclic 2 300000 369
+      "05": random_test 2 1 370
+      "06": random_test 100000 1 371
+      "07": full_graph 548 372
+      "08": full_graph 10 373
+      "09": full_graph 3 374
+      "10": random_test 100000 300000 375
+      "11": random_test 100000 300000 376
+      "12": random_test 100000 300000 377
+      "13": random_test 100000 300000 378
+      "14": random_test 100000 300000 379
+      "15": random_test 100000 300000 380
+      "16": one_cycle 2 381
+      "17": one_cycle 3 382
+      "18": one_cycle 9 383
+      "19": one_cycle 100 384
+      "20": one_cycle 100000 385
+      "21": chain_and_back 100000 300000 386
+      "22": chain_and_back 10 100 387
+      "23": chain_and_back 2 100 388
+      "24": chain_and_back 100000 300000 389
+      "25": chain_and_back_no_shuffle 100000 300000 389
+      "26": multiple_cycles 100000 300000 3 390
+      "27": multiple_cycles 100000 300000 10 391
+      "28": multiple_cycles 100000 300000 100 392
+      "29": multiple_cycles 100000 300000 1000 393
+      "30": multiple_cycles 100000 300000 100000 393

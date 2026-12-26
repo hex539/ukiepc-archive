@@ -1,0 +1,31 @@
+\begin{frame}{Jackpot}
+  \begin{itemize}
+    \item 50 correct • solved at: 00:47 by
+    \item Me[♠]talci (Cambridge)
+    \item Author: Jim Grimmett
+    \item Overview
+    \item A number of closed doors, behind one of which is a prize.
+    \item The prize decreases as doors are opened until the participant decides to try and pick the winning door.
+    \item Expected payout is Remaining Prize Fund * probability of opening the correct door.
+    \item Maximise the Expected Payout.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/jackpot-s21-1.png}\end{center}
+\end{frame}
+\begin{frame}{Jackpot - Solution}
+  \begin{itemize}
+    \item Convex functions
+    \item Ternary search
+    \item Differentiation
+    \item Quadratic formula
+    \item Techniques
+    \item Algorithm
+    \item The Remaining Prize Fund is a convex function.
+    \item The probability of selecting the correct door is a convex function.
+    \item The Expected Payment function when d doors are open is
+    \item We can show that this is also convex, so we can use a ternary search to find either a peak, or a max at one end of the range.
+    \item Secondly, if you differentiate the above you get
+    \item You can find the maxima by solving the quadratic equation, choose the nearest door, and solve the Expected Payment function
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/jackpot-s22-1.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/jackpot-s22-2.png}\end{center}
+\end{frame}

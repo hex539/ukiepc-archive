@@ -1,0 +1,32 @@
+\problemname{Keeping Time}
+
+Although most clocks move at a perceptible speed, others can be very fast or very
+slow. For example, it is possible to build a clock that ticks once every millenium
+by linking together multiple axles with very large gear ratios.
+
+For example, an initial axle might hold a gear with $10$ teeth. This may drive another
+gear with $400$ teeth on a second axle, which moves $40$ times slower in the opposite
+direction. Then that axle may have another $20$-toothed gear meshing with a $400$-toothed
+gear on a third axle, giving a $20$-fold slowdown between the two and a
+$800$-fold slowdown overall. With more gears the ratio between fastest and
+slowest gear can go into the millions and billions.
+
+We noticed that one such millenium clock has an unusual mechanism with redundant gears
+indirectly connecting the same axles in multiple ways. For the system to actually work,
+all of these connections must have the same effective gear ratio and lead to the gears
+really turning. Is this the case?
+
+\section*{Input}
+	\begin{itemize}
+		\item One line containing the number of gears, $n$ ($1 \le n \le 10^6$).
+    \item One line containing the number of teeth on each gear, $g_{1 \ldots n}$ ($1 \le g \le 10^6$).
+    \item One line containing the number of shared axles, $s$ ($1 \le s \le n$).
+    \item $m$ lines, each containing the indices of two gears $a$, $b$ sharing an axle ($1 \le a, b \le n$).
+    \item One line containing the number of meshing gear pairs, $m$ ($1 \le m \le n$).
+    \item $m$ lines, each containing the indices of two gears $a$, $b$ that mesh ($1 \le a, b \le n$).
+  \end{itemize}
+
+  If no shared axle is specified for a gear, it is assumed that this gear has its own axle.
+
+\section*{Output}
+  If the gears can all turn, output \texttt{yes}. Otherwise, output \texttt{no}.

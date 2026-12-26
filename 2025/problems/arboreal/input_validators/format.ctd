@@ -1,0 +1,7 @@
+INT(1, 10^5, v) SPACE
+INT(3, 500, n) NEWLINE
+
+REP(n)
+  INT(0, 10^5, x) SPACE
+  INT(0, 10^5, y) NEWLINE
+END

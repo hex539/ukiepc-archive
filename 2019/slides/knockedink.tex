@@ -1,0 +1,60 @@
+\begin{frame}{Knocked Ink}
+  \begin{itemize}
+    \item 2 correct • solved at: 04:13 by
+    \item Treeniceratops
+    \item University of Cambridge
+    \item Author: Robin Lee
+    \item Overview
+    \item Ink is spreading across a page in circles.
+    \item Some ink blots start earlier, others later.
+    \item How long until the total area is A?
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/knockedink-s23-1.png}\end{center}
+\end{frame}
+\begin{frame}{Knocked Ink - Solution}
+  \begin{itemize}
+    \item Circle intersection
+    \item Line integrals
+    \item Green's theorem
+    \item Binary search
+    \item Pain tolerance
+    \item Techniques
+    \item Algorithm
+    \item The spreading out of ink is the easy bit- area covered only increases, so we can run binary search (100+ iterations is plenty).
+    \item Now we have to check the area of union of the blots. This is not as easy as it sounds.
+    \begin{itemize}
+        \item Some areas are just covered by one or two blots, other areas can be covered by dozens of blots with circle edges all over the place.
+        \item If we can describe the intersecting circles as one continuous polyline, our job is much easier- when we can describe a curve mathematically, we can probably integrate it mathematically too.
+    \end{itemize}
+    \item Let's start by figuring out which arcs are on the border
+  \end{itemize}
+\end{frame}
+\begin{frame}{Knocked Ink - Solution}
+  \begin{itemize}
+    \item Circle intersection
+    \item Line integrals
+    \item Green's theorem
+    \item Binary search
+    \item Pain tolerance
+    \item Techniques
+    \item Algorithm
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/knockedink-s25-1.png}\end{center}
+\end{frame}
+\begin{frame}{Knocked Ink - Solution}
+  \begin{itemize}
+    \item Circle intersection
+    \item Line integrals
+    \item Green's theorem
+    \item Binary search
+    \item Pain tolerance
+    \item Techniques
+    \item Algorithm
+    \item But... Why not use a spatial data structure?
+    \item Let's take a look.
+  \end{itemize}
+\end{frame}
+\begin{frame}{Knocked Ink}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/knockedink-s27-1.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/knockedink-s27-2.png}\end{center}
+\end{frame}

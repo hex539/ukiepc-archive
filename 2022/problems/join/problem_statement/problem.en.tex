@@ -1,0 +1,22 @@
+\problemname{Joinery}
+
+For an upcoming woodworking project you need a plank of a certain length. As
+you don't have one available, you're willing to fasten together two shorter
+wooden planks to create something of the right length or greater, and then cut
+the excess down to size.
+
+Assuming you can find two such planks, what is the minimum amount of excess plank
+you will need to cut off?
+
+\section*{Input}
+	\begin{itemize}
+		\item One line containing the length of plank you need to make, $l$ ($2 \le l \le 10^9$).
+		\item One line containing the number of smaller planks you have, $n$ ($2 \le n \le 10^6$).
+    \item One line containing $n$ integers, the lengths of smaller planks $p_{1 \ldots n}$ ($1 \le p < l$).
+  \end{itemize}
+
+\section*{Output}
+  If you can find two planks to join and then cut down to size, output the number giving
+  the smallest extra length you can generate by doing so.
+
+  Otherwise, output \texttt{impossible}.

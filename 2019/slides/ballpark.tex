@@ -1,0 +1,35 @@
+\begin{frame}{Ballpark}
+  \begin{itemize}
+    \item 174 correct • solved at: 00:03 by
+    \item Ananas
+    \item University of Cambridge
+    \item Author: Jim Grimmett
+    \item Overview
+    \item Estimate a number to one significant figure (exactly one nonzero digit).
+    \item The number fits inside a 64-bit integer
+    \begin{itemize}
+        \item (c++: int64\_t)
+        \item (java: long)
+        \item (python: number)
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/ballpark-s5-1.png}\end{center}
+\end{frame}
+\begin{frame}{Ballpark Estimate - Solution}
+  \begin{itemize}
+    \item Logarithms
+    \item Rounding
+    \item Techniques
+    \item Algorithm
+    \item If we reduce the number to \{x\}.\{abcdefg\} where x is a single-digit number, we can just round it and add zeroes back on later. We just need to make sure to keep the extra information after the decimal point.
+    \begin{itemize}
+        \item while (number >= 10) \{ tens++, number /= 10.0; \}
+        \item number = int(round(number))
+        \item while (tens > 0) \{tens--, number *= 10; \}
+    \end{itemize}
+    \item Or (since only the first two digits matter):
+    \begin{itemize}
+        \item int(round(int(s[0:2]) / 10.0)) * (10**(len(s)-3))
+    \end{itemize}
+  \end{itemize}
+\end{frame}

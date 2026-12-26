@@ -1,0 +1,23 @@
+\begin{frame}{Last Orders}
+
+Visit pubs in any order, without overstaying your welcome or crawling to the
+same pub twice in a row.
+
+\end{frame}
+\begin{frame}{Solution}
+  \begin{itemize}
+    \item This is fundamentally a \textbf{non-annoying} dynamic programming task in \textbf{2} dimensions.
+    \pause
+    \item We are going to optimize time taken to reach a given location and number of pints drunk so far.
+    \pause
+    \item Thus our DP function will be best\_time(address, progress).
+    \pause
+    \item We need to preculate the distance between all of the pubs so that we know the fastest way to
+          go from $best(x, p)$ to $best(y, p+1$) and immediately drink.
+    \pause
+    \item We create a transition from $(x, p)$ to $(y, p+1)$ if $x$ and $y$ are different, and the
+    time taken to reach and drink at pub $y$ doesn't put us over its closing time.
+    \pause
+    \item Keywords: \emph{Dynamic programming}.
+  \end{itemize}
+\end{frame}

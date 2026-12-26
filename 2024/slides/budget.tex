@@ -1,0 +1,27 @@
+\begin{frame}{Budget Analysis}
+  \begin{itemize}
+    \item 0 correct • solved at: ??:?? by
+    \item ??
+    \item ??
+    \item Overview
+    \item You are given a formula for linear regression and must optimise the parameters to the formula
+    \item The optimisation takes place on many different subarrays of the same list
+    \item Invent a way to do this efficiently (faster than O(N) in the size of the list)
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/budget-s5-1.png}\end{center}
+\end{frame}
+\begin{frame}{Budget Analysis}
+  \begin{itemize}
+    \item Calculus
+    \item Prefix sums
+    \item Techniques
+    \item Algorithm
+    \item Taking the partial derivatives and solve the resulting linear equations system.
+    \item One could see that for the linear regression of y on x (even if it is regularized) one needs to know the following:
+    \begin{itemize}
+        \item sum(x\_i), sum(y\_i), sum(x\_i\textasciicircum{}2) and sum(x\_i * y\_i).
+    \end{itemize}
+    \item Given that the given x\_i and y\_i are constant, we could precompute the prefix sums and get the regression coefficients for each query in O(1). Computing the prediction also takes constant time.
+    \item Overall time complexity of the solution is O(n+m)
+  \end{itemize}
+\end{frame}

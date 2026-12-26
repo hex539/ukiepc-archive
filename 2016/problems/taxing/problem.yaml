@@ -1,0 +1,8 @@
+name: Taxing Problem
+author: Jim Grimmett
+license: cc by-sa
+validator_flags: "float_tolerance 1e-6"
+source: UKIEPC 2016
+source_url: http://ukiepc.info/2016/
+type: pass-fail
+uuid: 29ea7150-40ca-5324-9151-dfb35a697c2b

@@ -1,0 +1,10 @@
+name: Enclosure
+author: Yong Mao
+source: UKIEPC 2025
+source_url: ukiepc.info/2025
+license: cc by-sa
+rights_owner: author
+validation: default
+validator_flags: "float_tolerance 1e-6"
+type: pass-fail
+uuid: f7b5ac35-6b12-5ce6-b636-bceecdc66fc5

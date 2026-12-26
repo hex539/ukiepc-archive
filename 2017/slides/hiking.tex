@@ -1,0 +1,30 @@
+\begin{frame}{H - Hiker Safety}
+  \begin{itemize}
+    \item 6 correct • solved at: 02:32 by
+    \item FakeMaths (Cambridge)
+    \item Author: Robin
+    \item Overview
+    \item We have a one-dimensional track we need to move people along.
+    \item Everyone has a specific minimum and maximum distance they need to keep to their neighbour.
+    \item Once someone reaches the end of the track, their constraints don't matter any more.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/hiking-s19-1.png}\end{center}
+\end{frame}
+\begin{frame}{Hiker Safety - Solution}
+  \begin{itemize}
+    \item Greedy
+    \item Two pointers
+    \item Techniques
+    \item Algorithm
+    \item If we have just two people, greedy works:
+    \begin{itemize}
+        \item As long as either of the two hikers can move without violating constraints, move them forward.
+        \item We end up with a sequence of moves like AABBABBAB
+    \end{itemize}
+    \item When there are three or more, solve for adjacent pairs of people and then merge all the solutions together.
+    \begin{itemize}
+        \item Eg. AABAB + CBBC = AACBABC
+    \end{itemize}
+    \item A hiker is eligible to move whenever they're first in all lists they appear in. Keep count and update ``who's next'' after every move.
+  \end{itemize}
+\end{frame}

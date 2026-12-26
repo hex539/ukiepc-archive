@@ -1,0 +1,16 @@
+generators:
+  random_test:
+    random_test.cpp
+
+solution:
+  ../submissions/accepted/proteins_mb.java
+
+data:
+  secret:
+    type: directory
+    data:
+      "05a": random_test 10000 100 256 123456777
+      "05b": random_test 10000 100 256 123456778
+      "05c": random_test 10000 100 256 123456779
+      "05d": random_test 10000 100 256 123456780
+      "05e": random_test 10000 100 256 123456781

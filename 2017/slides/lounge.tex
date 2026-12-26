@@ -1,0 +1,50 @@
+\begin{frame}{L - Lounge Lizards}
+  \begin{itemize}
+    \item 18 correct • solved at: 01:41 by
+    \item Me[N]ta∭ca (Cambridge)
+    \item Author: Robin
+    \item Overview
+    \item Monitor lizards are sitting around a television screen.
+    \item A lizard can see the TV if it is taller than all the lizards on the straight line to the television.
+    \item How many lizards can see the screen at once if we remove an optimal subset?
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lounge-s27-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Lounge Lizards - Solution}
+  \begin{itemize}
+    \item Patience algorithm
+    \item Common divisors
+    \item Geometry
+    \item Techniques
+    \item Algorithm
+    \item Save lizard positions as vectors relative to the television.
+    \item Two lizards i and j intersect iff d[i] * t = d[j] for some t
+    \begin{itemize}
+        \item Canonicalise every vector by taking the GCD of its x and y, dividing through, and saving that part as its ``length''.
+        \begin{itemize}
+            \item (6, 12) becomes (1,2)*2
+            \item (-9, -6) becomes (-3,-2)*3
+        \end{itemize}
+        \item Group lizards by direction. Sort each group by GCD as a proxy for distance.
+    \end{itemize}
+    \item The answer for any one group of lizards is its Longest Increasing Subsequence. Patience sorting is fast and easy to implement.
+    \begin{itemize}
+        \item O(NlogN) dynamic programming is also fast enough.
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lounge-s28-1.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lounge-s28-2.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lounge-s28-3.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lounge-s28-4.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lounge-s28-5.png}\end{center}
+\end{frame}
+\begin{frame}{Lounge Lizards}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lounge-s29-1.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lounge-s29-2.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lounge-s29-3.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lounge-s29-4.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lounge-s29-5.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lounge-s29-6.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lounge-s29-7.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/lounge-s29-8.png}\end{center}
+\end{frame}

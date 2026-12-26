@@ -1,0 +1,8 @@
+SET(words=0)
+WHILE( !MATCH("\n") )
+       REGEX("[A-Za-z][a-z]*(-[a-z]+)*")
+       IF ( MATCH(" ") ) SPACE END
+       SET(words=words+1)
+END
+NEWLINE
+ASSERT( words>0 && words<=50 )

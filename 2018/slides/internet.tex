@@ -1,0 +1,30 @@
+\begin{frame}{Internet Upload}
+  \begin{itemize}
+    \item 3 correct • solved at: 02:18 by
+    \item Spaghetti Coders (Cambridge)
+    \item Author: Jim Grimmett
+    \item Overview
+    \item We have an amount of data we need to upload.
+    \item We have a list of coffee shops, their upload speeds and when they are open.
+    \item Taking into account time unused when travelling between shops, work out the smallest time you could upload all of the data.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/internet-s19-1.png}\end{center}
+\end{frame}
+\begin{frame}{Internet Upload - Solution}
+  \begin{itemize}
+    \item Shortest Path
+    \item Line segments
+    \item Techniques
+    \item Algorithm
+    \item If we go to a shop, we will either go there until it closes or leave at exactly the right time to arrive as a better shop opens.
+    \item Build a graph of potential moves between shops and assign each edge a pair of start and end times.
+    \item Divide each shop into several "mini-shops" across edge start/end boundaries and introduce edges between segments.
+    \item Iterate over the subdivided shops in increasing order of opening time, processing all incoming edges at once.
+    \begin{itemize}
+        \item Pick the incoming edge that gives the most data.
+        \item Update the score for the shop.
+        \item The optimal answer may be half-way through a visit.
+    \end{itemize}
+    \item Time complexity: O(N²logN)
+  \end{itemize}
+\end{frame}

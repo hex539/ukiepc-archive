@@ -1,0 +1,8 @@
+name: Estate Agent
+author: Bjarki Ágúst Guðmundsson
+license: cc by-sa
+source: UKIEPC 2019
+source_url: http://ukiepc.info/2019
+validator_flags: float_tolerance 1e-6
+type: pass-fail
+uuid: 7fc0cf56-5f3d-5b28-be7c-1b1d88a4cbbb

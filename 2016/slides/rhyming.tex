@@ -1,0 +1,31 @@
+\begin{frame}{H - Rhyming Slang}
+  \begin{itemize}
+    \item 93 correct • solved at: 00:17 by
+    \item ill\_overflow\_ur\_NaN\_m8 (Trinity College Dublin)
+    \item Author: Jim
+    \item Overview
+    \item Read a number of lists of word endings. If two endings are in the same list words with those endings rhyme.
+    \item Read a single common word and a number of possible phrases that could be rhyming slang for the common word.
+    \item Output YES if the word and phrase rhyme, NO otherwise.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/rhyming-s20-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Rhyming Slang - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Substrings
+    \item Hashmaps
+    \item Algorithm
+    \item Read in all of the endings and the common word.
+    \begin{itemize}
+        \item We only care about rhyming sets where the common word matches at least one ending in the list.
+    \end{itemize}
+    \item Put the set of possible rhymes into a hash set.
+    \item For each possible rhyming phrase iterate over all possible suffix lengths for the end word.
+    \begin{itemize}
+        \item Look them up in the hash set.
+        \item If any exist in there (possibly more than 1), write YES.
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/rhyming-s21-1.png}\end{center}
+\end{frame}

@@ -1,0 +1,7 @@
+name: Slant Drilling
+validator_flags: "float_tolerance 1e-6"
+type: pass-fail
+uuid: afe668fd-0c41-5637-8ff2-537ab9a6d219
+source: UKIEPC 2015
+source_url: ukiepc.info/2015
+license: cc by-sa

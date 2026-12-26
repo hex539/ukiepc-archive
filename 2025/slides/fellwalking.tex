@@ -1,0 +1,22 @@
+\begin{frame}{Fell Walking}
+Find a path through a graph with weighted vertices $i \ldots j$ such that $\max(w_i) - \min(w_i)$
+is as small as possible.
+\end{frame}
+\begin{frame}{Solution}
+  \begin{itemize}
+    \item Assume we know $\min(w_i)$ and $\max(w_i)$. We can use any of the vertices in between.
+    \pause
+    \item Create a graph $g'$ which contains an edge if $\min(w) \le (w_a, w_b) \le max(w)$.
+    \pause
+    \item If this graph has a \textbf{spanning tree} containing vertices $1$ and $2$, it is a solution.
+    \pause
+    \item Sort all of the edges by $\max(w_a, w_b)$.
+    \pause
+    \item Go through every possible $\min(w_i)$ in order, and start adding allowed edges in order
+          using \emph{Kruskal's algorithm}.
+    \pause
+    \item As long as the edges are sorted in advance, this costs $O(v \times e)$.
+    \pause
+    \item Keywords: \emph{Graphs}, \emph{Minimum spanning tree}, \emph{DSU}
+  \end{itemize}
+\end{frame}

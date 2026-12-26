@@ -1,0 +1,43 @@
+\newcommand{\hl}[2]{\alt<#1>{\textcolor{blue}{#2}}{#2}}
+
+\begin{frame}{Colourful Captcha}
+Generate some ASCII art so that:
+\begin{itemize}
+    \item it contains a given colour as a subword
+    \item it does not contain other given colours as substrings
+    \item it ``reads'' as another given colour topologically:\\
+          numbers of holes in letters should match
+\end{itemize}
+\end{frame}
+
+\begin{frame}<1-11>{Solution}
+\begin{itemize}
+    \item<1-> Approaches for letter generation:
+    \begin{itemize}
+        \item<1-> \hl{1}{Lay out each possible letter to produce readable letters}
+        \item<2-> \hl{2}{In all letters in the given colours, there are either 0, 1 or 2 holes:
+              generate only shapes with this number of holes}
+        \item<3-> \hl{3}{In all cases, pay attention to what we mean by holes}
+        \item<4-> \hl{4}{Ensure separation. Easiest: generate rectangles,
+                         ensure a horizontal interval of one whitespace}
+    \end{itemize}
+    \alt<5>{
+    \begingroup\centering\ttfamily
+    B . B B B . B B B\par
+    B . B . B . B . B\par
+    B . B . B . B B B\par
+    B . B . B . B . B\par
+    B . B B B . B B B\par
+    \endgroup\rule{0pt}{8.8ex}
+    }{
+    \item<6-> To contain the given colour as a subword, you need to \hl{6}{accommodate for colour lengths from 3 to 6}
+    \begin{itemize}
+        \item<7-> \hl{7}{Extend one or all ``letters'' to be 3--6 chars long, as needed}
+        \item<8-> \hl{8}{Replace a stripe of that length with the required colour name}
+        \item<9-> \hl{9}{Make all other non-whitespace characters colour-neutral, e.g. \texttt{Q}}
+    \end{itemize}
+    \item<10-> Funny enough, \hl{10}{Generative AI failed} to produce\\a good solution for this problem
+    \item<11-> \hl{11}{Keywords: \emph{Construction}, \emph{Idea}}
+    }
+\end{itemize}
+\end{frame}

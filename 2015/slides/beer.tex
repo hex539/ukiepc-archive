@@ -1,0 +1,47 @@
+\begin{frame}{G - Drinking}
+  \begin{itemize}
+    \item 18 correct • solved at: 01:53 by
+    \item Y U NO ACK (Imperial College London)
+    \item Author: Jim
+    \item Overview
+    \item We have a collection of beers
+    \begin{itemize}
+        \item Various costs
+        \item Various alcohol contents
+        \item Various sizes of glass
+    \end{itemize}
+    \item We have targets:
+    \begin{itemize}
+        \item Spend a certain amount of money
+        \item Drink a certain amount of alcohol
+    \end{itemize}
+    \item We need to find a way of meeting these targets exactly by choosing a list of orders
+    \begin{itemize}
+        \item Some can be chosen several times
+        \item Some can be ignored
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/beer-s18-1.png}\end{center}
+\end{frame}
+\begin{frame}{Drink Responsibly - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Fixed-point arithmetic
+    \item Knapsack problem
+    \item Depth-first search
+    \item Memoisation
+    \item Algorithm
+    \item Imagine a straightforward depth-first search:
+    \begin{itemize}
+        \item def solve(i, units\_left, money\_left):	if units\_left <= 0 or money\_left <= 0 or i >= n:		return [] if (units\_left | money\_left) == 0 else None	sol\_with = solve(i, units\_left-units[i], money\_left-price[i])	sol\_without = solve(i+1, units\_left, money\_left)	if sol\_with is not None:		return [beer] + sol\_with	elsif sol\_without is not None:		return sol\_without	else:		return None
+    \end{itemize}
+    \item Q: How many possible sets of parameters can this take?
+    \begin{itemize}
+        \item A: O(N) × O(U) × O(M) = O(NUM)
+    \end{itemize}
+    \item Memoise answers to overlapping subproblems:
+    \begin{itemize}
+        \item if already\_solved[i][units\_left][money\_left]:	return answer\_for[i][units\_left][money\_left]
+    \end{itemize}
+  \end{itemize}
+\end{frame}

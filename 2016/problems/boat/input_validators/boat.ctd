@@ -1,0 +1,13 @@
+# the minimum size of a bulkhead section.
+INT(10,10^9,w) NEWLINE
+
+# The number of vertices belonging to the boat hull.
+INT(3,10^5,n) NEWLINE
+
+# X and Y coordinates.
+REP(n)
+  INT(-10000, 10000) SPACE
+  INT(-10000, 10000) NEWLINE
+END
+
+EOF

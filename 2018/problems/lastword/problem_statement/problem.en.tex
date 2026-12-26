@@ -1,0 +1,26 @@
+\problemname{Last Word}
+
+The \texttt{substring()} function is a commonly-used operation available in
+most programming languages that operates on strings. A start offset and a
+length are provided and used to construct a new string containing only the
+characters in a sequence of that length beginning from the offset.
+
+One particular string has had this called a large number of times in sequence:
+we repeatedly used the standard library function \texttt{substring(s, start,
+length)} to chop it up until now a potentially much shorter string remains.
+
+Find the value of the string produced by all of these operations.
+
+\section*{Input}
+\begin{itemize}
+\item The first line of input contains the string $s$ ($1 \le |s| \le 10^6$).
+\item The second line of input contains the number of operations, $n$ ($1 \le n \le 10^6$).
+\item Each of the following $n$ lines contains the two integers
+      $\mathtt{start}_i$ and $\mathtt{length}_i$
+      \\
+      ($0 \le \mathtt{start}_i < \mathtt{length}_{i-1}; 1 \le \mathtt{start}_i + \mathtt{length}_i \le \mathtt{length}_{i-1}$).
+\end{itemize}
+
+\section*{Output}
+
+Output the string after all of the successive substring() operations.

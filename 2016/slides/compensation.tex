@@ -1,0 +1,32 @@
+\begin{frame}{K - Compensation}
+  \begin{itemize}
+    \item 2 correct • solved at: 02:10 by
+    \item Charles University in Prague
+    \item Author: Robin
+    \item Overview
+    \item Trains are scheduled at times X, Y
+    \item But they are delayed, so actual departure/arrival times are X+C, Y+C
+    \item What is the earliest train journey we can book so we are ``delayed'' by more than 1800 seconds?
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/compensation-s26-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Compensation - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Dynamic programming
+    \item Shortest paths
+    \item Graphs
+    \item Algorithm
+    \item Make two separate graphs, one ``regular'' version and one ``delayed'' version
+    \item For every start train in the ``regular'' graph, find the shortest path provided we board exactly that train
+    \begin{itemize}
+        \item (note: we booked it, so even if there's a faster way, we must take the train we were scheduled to)
+        \begin{itemize}
+            \item This caused a big sea of WRONG-ANSWER.
+        \end{itemize}
+        \item Cache and reuse repeated answers for \{station,time\}
+    \end{itemize}
+    \item Another fun fact: we found a wrong judge solution halfway through. Luckily it was not the one we use for validating test data.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/compensation-s27-1.jpg}\end{center}
+\end{frame}

@@ -1,0 +1,17 @@
+INT(1, 2000, r) SPACE
+INT(1, 2000, c) NEWLINE
+REP(r)
+  REGEX("[a-z]+", s)
+  ASSERT(STRLEN(s) == c)
+  NEWLINE
+END
+
+INT(r, 2000, n) SPACE
+INT(c, 2000, m) NEWLINE
+REP(n)
+  REGEX("[a-z]+", s)
+  ASSERT(STRLEN(s) == m)
+  NEWLINE
+END
+
+EOF

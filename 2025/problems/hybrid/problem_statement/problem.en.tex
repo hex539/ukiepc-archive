@@ -1,0 +1,112 @@
+\problemname{Hybrid Search}
+
+You are the proud owner of a newly built house in the Efficient Residences
+complex, so effectively built that there are no redundant streets in it,
+looking like a tree from higher up. Rumor has it that the constructor will start
+connecting houses to the sewage network. You know in which order will the
+constructor go through the houses. Since you want yours connected as soon
+as possible, you count up a bribe to change a small part of the ordering
+process in your favour.
+
+You are given a tree with $N$ nodes that is rooted in the node with index $1$.
+You are also given the index of a node $K$, $1 \leq K \leq N$. We can do the
+following types of tree searches:
+
+\begin{itemize}
+    \item Start with a BFS from $1$, and at some point change into a DFS
+(possibly immediately in $1$). We don't necessarily have to change into DFS
+during the search.
+    \item Start with a DFS from $1$, and at some point change into a BFS
+(possibly immediately in $1$). We don't necessarily have to change into BFS
+during the search.
+\end{itemize}
+
+After we change the search type (e.g. in node $z$), we will only visit the nodes
+from $z$'s subtree further on. We suppose that $z$ was already visited in the
+first search.
+
+You must compute for each of the two types of hybrid searches what is the
+smallest position in which the node with index $K$ can appear.
+
+{\bf The tree neighbours are considered in the Breadth/Depth-First Searches
+in the order given in the input.}
+You can consult below the exact implementations we use for DFS and BFS:
+
+\begin{algorithm}[H]
+\caption{Depth-First Search (DFS) / Breadth-First Search (BFS)}
+
+\begin{algorithmic}
+\STATE {\bf function} traversal($\emph{adj\_lists}$, $\emph{type}$):
+    \STATE \hskip2em $p \leftarrow$ empty list \hfill \COMMENT{{\color{gray}
+\footnotesize will contain the traversal nodes}}
+    \STATE \hskip2em $\emph{waiting} \leftarrow$ empty list \hfill
+\COMMENT{{\color{gray} \footnotesize behaves as either a stack or a queue,
+depending on $\emph{type}$}}
+
+    \STATE \hskip2em {\bf append} $(1, \emph{None})$ to $\emph{waiting}$
+
+    \STATE \hskip2em {\bf while} $\emph{waiting}$ is not empty:
+        \STATE \hskip4em $(\emph{node}, \emph{father}) \leftarrow$ {\bf assign
+and pop rightmost} {\bf if} $\emph{type} = $ {\bf DFS} {\bf else}
+{\bf leftmost} from $\emph{waiting}$
+        \STATE \hskip4em {\bf append} $\emph{node}$ to $p$
+
+        \STATE \hskip4em {\bf for each} $\emph{neigh}$ in
+{\bf reversed}($\emph{adj\_lists[node]}$) {\bf if} $\emph{type} = $ {\bf DFS}
+{\bf else} $\emph{adj\_lists[node]}$: \hfill \COMMENT{{\color{gray}
+\footnotesize we need to reverse to enforce the input ordering for DFS}}
+            \STATE \hskip6em {\bf if} $\emph{neigh}$ $\neq$ $\emph{father}$:
+                \STATE \hskip8em {\bf append} $(\emph{neigh}, \emph{node})$ to
+$\emph{waiting}$
+
+\STATE traversal($\emph{adj\_lists}$, $\emph{type} \leftarrow$ {\bf DFS} or
+{\bf BFS})
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Input}
+
+The first line contains two numbers, $N$ and $K$ ($1 \leq N \leq 10^5$).
+
+The next $N - 1$ lines contain two numbers each, $A$ and $B$
+($1 \leq A, B \leq N$). There is an edge in the tree between the nodes indexed
+$A$ and $B$.
+
+{\bf If $Y$ and $Z$ are children of $X$ and the edge $X$ $Y$ (or $Y$ $X$)
+appears before the edge $X$ $Z$ (or $Z$ $X$) in the input, then $Y$ will appear
+before $Z$ in any DFS or BFS from a node whose subtree contains $X$.}
+
+\section*{Output}
+
+Write on the first line the smallest position in the hybrid search the node
+indexed $K$ may be found (counting from $1$), if we start with a BFS.
+
+Write on the second line the analog if we start with a DFS.
+
+\section*{Example Explanations}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[height=0.4\textwidth]{hybrid-search-ex1.pdf}
+    \caption{For the first example, if we start with BFS, it is optimal to
+    switch to DFS in node $3$, $K = 13$ being the seventh visited node. If we
+    switched in node $11$ instead, we would have needed $11$ positions instead.
+    If we start with DFS, we could optimally change in either node $3$ or node
+    $11$.}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[height=0.3\textwidth]{hybrid-search-ex2.pdf}
+    \caption{For the second example, if we start with DFS, it is also possible
+    to achieve $7$ if we never change to BFS.}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[height=0.4\textwidth]{hybrid-search-ex3.pdf}
+    \caption{For the third example, it doesn't matter with which search we
+    begin, as both hybrid strategies have an optimal answer of $9$. Note that if
+    we instead only used one of the two basic searches, we would have gotten
+    both times an answer of $10$.}
+\end{figure}

@@ -1,0 +1,33 @@
+\begin{frame}{Code Word}
+  \begin{itemize}
+    \item 35 correct • solved at: 00:22 by
+    \item Triniceratops (Cambridge)
+    \item Author: Robin Lee
+    \item Overview
+    \item Output the number of ways of typing in a code on a number grid,
+    \item Excluding any ways in which two keys are too close to each other,
+    \item Modulo a large number.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/codeword-s7-1.png}\end{center}
+\end{frame}
+\begin{frame}{Code Word - Solution}
+  \begin{itemize}
+    \item Dynamic programming
+    \item Techniques
+    \item Algorithm
+    \item Modulo is not a problem if we only add and subtract and take the modlus every time.
+    \item Solve by induction on ``L''.
+    \begin{itemize}
+        \item The valid solution of length L ending in (x,y) are all those of length L-1 except the forbidden ones.
+        \item Z(r,c,L) is to be the number of combinations of length l ending with (r,c)
+    \end{itemize}
+    \item Initialise Z(r,c,1):=1
+    \item For i from 2 to l  do
+    \begin{itemize}
+        \item \# Ideally Z(r,c,i)=sum all Z(r',c',i-1): (r'c,') not forbidden.
+        \item \# But this is too slow, do an incremental version
+        \item Z(r,c,i) = sum all Z (constant time)
+        \item Z(r,c,i) -= sum all Z(r',c',i-1): (r',c') forbidden (much fewer!)
+    \end{itemize}
+  \end{itemize}
+\end{frame}

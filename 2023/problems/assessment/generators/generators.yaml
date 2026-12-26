@@ -1,0 +1,61 @@
+generators:
+  just_copy:
+    just_copy.c
+
+solution:
+    ../submissions/accepted/assessment_mb.java
+
+data:
+  sample:
+    type: directory
+    data:
+      "1":
+        input: just_copy 3 2500
+        solution: just_copy 2500 528  2480 543  2520 511
+  secret:
+    type: directory
+    data:
+      "01": just_copy 2 8124
+      "02": just_copy 3 3563
+      "03": just_copy 4 6374
+      "04": just_copy 5 10000
+      "05": just_copy 6 1444
+      "06": just_copy 7 342
+      "07": just_copy 8 0
+      "08": just_copy 9 124
+      "09": just_copy 10 11
+      "10": just_copy 11 8
+      "11": just_copy 12 10000
+      "12": just_copy 13 9999
+      "13": just_copy 14 2345
+      "14": just_copy 15 754
+      "15": just_copy 16 8723
+      "16": just_copy 17 9001
+      "17": just_copy 18 1245
+      "18": just_copy 19 4324
+      "19": just_copy 20 3463
+      "20": just_copy 21 2342
+      "21": just_copy 22 10000
+      "22": just_copy 23 3424
+      "23": just_copy 24 1
+      "24": just_copy 25 0
+      "25": just_copy 99 0
+      "26": just_copy 99 1
+      "27": just_copy 99 6346
+      "28": just_copy 99 9999
+      "29": just_copy 99 10000
+      "30": just_copy 100 0
+      "31": just_copy 100 1
+      "32": just_copy 100 1244
+      "33": just_copy 100 9999
+      "34": just_copy 100 10000
+      "35": just_copy 999 0
+      "36": just_copy 999 1
+      "37": just_copy 999 4234
+      "38": just_copy 999 9999
+      "39": just_copy 999 10000
+      "40": just_copy 1000 0
+      "41": just_copy 1000 1
+      "42": just_copy 1000 1321
+      "43": just_copy 1000 9999
+      "44": just_copy 1000 10000

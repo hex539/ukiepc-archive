@@ -1,0 +1,42 @@
+#!/usr/bin/env python
+from collections import Counter
+
+cash, units, n = raw_input().split()
+cash = int(cash[:-3]) * 100 + int(cash[-2:])
+units = int(units[:-2]) * 60 + int(units[-1:]) * 6
+n = int(n)
+
+def read_beer(i):
+    name,strength,size,cost = raw_input().split()
+    cost = int(cost[:-3]) * 100 + int(cost[-2:])
+    size = 6 * int(size[0]) / int(size[2])
+    strength = int(strength) * size * 10
+    return [name, strength, cost]
+
+beers = list(map(read_beer, range(n)))
+memo = {}
+
+def solve(i, cash, units):
+    global beers, memo
+
+    if i >= len(beers) or cash <= 0 or units <= 0:
+        return [] if cash == 0 and units == 0 else None
+
+    key = i + len(beers) * (cash + 20000 * units)
+    if key not in memo:
+        memo[key] = None
+        ans = solve(i+1, cash, units)
+        bns = solve(i, cash-beers[i][2], units-beers[i][1])
+        if ans is not None:
+            memo[key] = ans
+        elif bns is not None:
+            memo[key] = [beers[i][0]] +  bns
+    return memo[key]
+
+res = solve(0, cash, units)
+if res is None:
+    print 'IMPOSSIBLE'
+else:
+    for i in Counter(res).items():
+        print i[0], i[1]
+

@@ -1,0 +1,21 @@
+INT(1, 100, r) NEWLINE
+
+REP(r, SPACE)
+  INT(1, 3600, pcn)
+END
+NEWLINE
+
+INT(1, 300, k) NEWLINE
+
+REP(k, SPACE)
+  INT(1, 86400, c)
+END
+NEWLINE
+
+INT(1, 90000, m) NEWLINE
+
+REP(m)
+  INT(1, k, a) SPACE
+  INT(1, k, b) SPACE
+  INT(1, 86400, t) NEWLINE
+END

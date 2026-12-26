@@ -1,0 +1,17 @@
+# One line containing the integers N (1 <= N <= 21), the number of remaining balls.
+INT(1,21, n)
+NEWLINE
+SET(balls[0] = "red")
+SET(balls[1] = "yellow")
+SET(balls[2] = "green")
+SET(balls[3] = "brown")
+SET(balls[4] = "blue")
+SET(balls[5] = "pink")
+SET(balls[6] = "black")
+# N lines, each with one of red, blue, black, yellow, green, brown, pink
+REP(n)
+	REGEX("([a-z]+)", b) NEWLINE
+	ASSERT(INARRAY(b, balls))
+END
+
+EOF

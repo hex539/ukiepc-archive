@@ -1,0 +1,22 @@
+# One line containing two integers: N (1 <= N <= 100), the number of stations,
+INT(1,100, n) SPACE
+
+# and M (1 <= M <= 10^5), the number of scheduled trains.
+INT(1,10^5, m) NEWLINE
+
+# The next M lines each contain 4 integers:
+REP(m)
+
+#   S, the starting station (1 <= S <= N-1),
+  INT(1,n-1, s) SPACE
+
+#   T and P (0 <= T <= P < 86400), the intended departure and arrival times respectively,
+  INT(0,86399, t) SPACE
+  INT(t,86399, p) SPACE
+
+#   Q (0 <= Q < 86400), the duration by which this train is delayed.
+  INT(0,86399, q) NEWLINE
+
+END
+
+EOF

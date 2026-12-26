@@ -1,0 +1,39 @@
+\begin{frame}{Mosaic}
+  \begin{itemize}
+    \item 8 correct • solved at: 01:47 by
+    \item Treeniceratops
+    \item University of Cambridge
+    \item Author: Robin Lee
+    \item Overview
+    \item Remove some rows from a rectangular array to make every value in the array show up equally often.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/mosaic-s30-1.png}\end{center}
+\end{frame}
+\begin{frame}{Mosaic - Solution}
+  \begin{itemize}
+    \item Meet in the middle
+    \item Hashing
+    \item Techniques
+    \item Algorithm
+    \item Meet in the middle- break 2\textasciicircum{}40 worth of brute force into 2\textasciicircum{}20 x 2
+    \item Find two ``half solutions'' which cancel each other out, for example 2xA+1xB in one, and 2xA+3xB in the other.
+    \item This is fast enough if the arrays are small,
+    \begin{itemize}
+        \item But the arrays are very large
+        \item So make a hash function that still supports adding together and subtracting values in aggregate without recalculating the whole thing
+        \begin{itemize}
+            \item For safety, make several such hash functions in case any one is weak, and bundle them together.
+        \end{itemize}
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+\begin{frame}{Mosaic Mansion}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/mosaic-s32-1.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/mosaic-s32-2.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/mosaic-s32-3.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/mosaic-s32-4.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/mosaic-s32-5.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/mosaic-s32-6.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/mosaic-s32-7.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/mosaic-s32-8.png}\end{center}
+\end{frame}

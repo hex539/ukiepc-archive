@@ -1,0 +1,39 @@
+\begin{frame}{K - Call a Cab}
+  \begin{itemize}
+    \item 0 correct
+    \item Author: Sander
+    \item Overview
+    \item Given:
+    \begin{itemize}
+        \item N Points Of Interest
+        \item Restrictions on whether we can travel from POI i to j by taxi t
+        \begin{itemize}
+            \item Minimal distance
+            \item Maximal variation in angle
+        \end{itemize}
+    \end{itemize}
+    \item Compute how to get from 0 to n in minimal number of hops using any kind of taxi.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/cabs-s26-1.png}\end{center}
+\end{frame}
+\begin{frame}{Call a Cab - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Two pointer algorithms
+    \item Multisets
+    \item Segment trees
+    \item Dynamic programming
+    \item Algorithm
+    \item For a given transportation type:
+    \begin{itemize}
+        \item Farthest reachable POI is non-decreasing.
+        \item Nearest reachable POI is also non-decreasing.
+        \item Everything in between is accessible.
+    \end{itemize}
+    \item Execute two pointer algorithm for nearest and farthest. Moving a pointer takes O(1) and O(log(n)) time resp.
+    \item Minimum distance: keep a running total of distance travelled.
+    \item Maximum range: keep an auxiliary multiset of differences between all angles travelled, in sorted order. The heading range is given by 360.000 minus the largest angular difference.
+    \item Now we can run an efficient dynamic programming algorithm with a segment tree (or sliding window)
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/cabs-s27-1.png}\end{center}
+\end{frame}

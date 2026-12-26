@@ -1,0 +1,21 @@
+\problemname{Grapheme Game}
+
+A word is written on a board and then you and your opponent take turns to
+shorten the word by removing one or more letters from the start and/or end
+to form new words. Each letter of the alphabet is assigned a point score,
+and if you delete a letter you get its points added to your score.
+
+Your goal is to receive as small a score as possible. What is the lowest
+score you can get if your opponent plays well?
+
+\section*{Input}
+	\begin{itemize}
+		\item One line containing the lowercase string S ($1 \le |S| \le 10^5$).
+    \item One line containing the 26 integer scores $s_i$ for each letter of the alphabet in order ($1 \le s \le 10^4$).
+    \item One line containing the size of the dictionary, $n$ ($1 \le n \le 10^5$).
+    \item $n$ further lines each containing a unique dictionary word $w_i$ ($1 \le \sum(|w|) \le 10^6$).
+	\end{itemize}
+
+\section*{Output}
+  Output the smallest point score you can get by playing the game optimally,
+  assuming your opponent plays optimally too.

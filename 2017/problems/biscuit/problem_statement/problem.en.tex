@@ -1,0 +1,36 @@
+\problemname{Breaking Biscuits}
+
+This year, Walter's workplace resolved to try something radically different: they're going to
+change the weekly order of biscuits for the break room to a whole other brand.
+
+Biscuits come in many shapes and sizes, but the particular brand they settled on has two special
+qualities:
+\begin{itemize}
+  \item It is completely planar (two-dimensional);
+  \item It is perfectly polygon-shaped.
+\end{itemize}
+
+However, disaster struck immediately: the available mugs in the break room are too narrow for Walter
+to be able to dunk these new biscuits into, no matter what combination of rotations along the three
+axes he tries.
+
+There is only one thing for it: Walter will need to order another mug.
+
+Before taking this drastic step, it is vital to know how wide the diameter of this mug will need to
+be in order to succesfully accommodate a (possibly rotated) biscuit of the new brand.
+
+\section*{Input}
+\begin{itemize}
+\item One line containing an integer $N$ ($3 \le N \le 100$), the number of vertices in the biscuit.
+\item Each of the following $N$ lines contains two space-separated integers $X_i$ and $Y_i$
+      ($-10^5 \le X_i, Y_i \le 10^5$), the coordinates of the $i$-th vertex.
+\end{itemize}
+
+Vertices are always given in anti-clockwise order. Also, as anyone can tell you,
+biscuits never self-intersect and always have positive area.
+
+\section*{Output}
+
+Output the minimum possible diameter of the new mug, in order that it can fit the new kind of
+biscuit fully inside in at least one orientation.
+The output must be accurate to an absolute or relative error of at most $10^{-6}$.

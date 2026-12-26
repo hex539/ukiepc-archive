@@ -1,0 +1,8 @@
+name: Broken Biscuits
+author: Robin Lee
+license: cc by-sa
+validator_flags: "float_tolerance 1e-6"
+type: pass-fail
+uuid: 2b8293b6-65e0-50c8-84b0-3b6fea505d3a
+source: UKIEPC 2017
+source_url: ukiepc.info/2017

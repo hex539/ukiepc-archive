@@ -1,0 +1,37 @@
+\problemname{Fibonacci Compression}
+
+Fibonacci compression is a new type of fault-tolerant compression based on
+Fibonacci numbers.  Symbols are constructed according to the rule that no code
+word may have two consecutive ``1'' bits at any place other than the end, where
+they are mandatory. In practice this means that, for each compressed symbol
+bit-length $i$ where $i \ge 2$, there are $\text{Fibonacci}(i-1)$ compressed
+symbols of that length.
+
+For example, the shortest $14$ Fibonacci code words are as follows:
+
+\begin{table}[h]
+  \begin{tabular}{lllll}
+    \texttt{11}      & \texttt{011}     & \texttt{0011}   & \texttt{1011}   \\
+    \texttt{00011}   & \texttt{10011}   & \texttt{01011}  & \texttt{000011} \\
+    \texttt{100011}  & \texttt{010011}  & \texttt{001011} & \texttt{101011} \\
+    \texttt{0000011} & \texttt{1000011} & \ldots &
+  \end{tabular}
+\end{table}
+
+Compressing a string using Fibonacci compression works by replacing the most
+frequent characters with the shortest codes. Given one such string $s$, find
+the length of each of its prefixes when compressed as small as possible
+according to this system.
+
+\section*{Input}
+\begin{itemize}
+\item One line containing the length of the string to compress, $n$
+      ($1 \le n \le 10^5$).
+\item One line containing the string $s$ as a sequence of $n$ integers
+      $s_i$ ($0 \le s \le 10^6$).
+\end{itemize}
+
+\section*{Output}
+
+Output $|s|$ lines, where the $i$th line is the compressed length of the first
+$i$ characters of $s$, in bits.

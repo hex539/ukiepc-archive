@@ -1,0 +1,21 @@
+\begin{frame}{Itsy Bits}
+Find the smallest \textbf{power of two} number of bits that can hold an unsigned
+integer number.
+\end{frame}
+\begin{frame}{Solution}
+  \begin{itemize}
+    \item The input number always fits within 64 bits.
+    \pause
+    \item There are only seven possible power-of-two answers: $1, 2, 4, 8, 16, 32, 64$.
+    \pause
+    \item Thus, just try them all out in order.
+    \pause
+    \item It's a valid answer if $2^x > n$. But...
+    \begin{itemize}
+      \pause
+      \item Make sure you use 64-bit types, and don't overflow with $2^64$.
+    \end{itemize}
+    \pause
+    \item Keywords: \emph{Bits}
+  \end{itemize}
+\end{frame}

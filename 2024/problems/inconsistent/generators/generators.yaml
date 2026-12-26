@@ -1,0 +1,39 @@
+generators:
+  test_from_args:
+    test_from_args.cc
+
+
+solution:
+    ../submissions/accepted/paradox_ft.cc
+
+data:
+  secret:
+    type: directory
+    data:
+      "01": test_from_args 2 8
+      "02": test_from_args 2 100000
+      "03": test_from_args 10000 40000
+      "04": test_from_args 10000 100000
+      "05": test_from_args 919 3676
+      "06": test_from_args 919 100000
+      "07": test_from_args 919 57966
+      "08": test_from_args 9060 36240
+      "09": test_from_args 9060 100000
+      "10": test_from_args 9060 70378
+      "11": test_from_args 2487 9948
+      "12": test_from_args 2487 100000
+      "13": test_from_args 2487 33198
+      "14": test_from_args 4497 17988
+      "15": test_from_args 4497 100000
+      "16": test_from_args 4497 98993
+      "17": test_from_args 6178 24712
+      "18": test_from_args 6178 100000
+      "19": test_from_args 6178 50119
+      "20": test_from_args 4393 17572
+      "21": test_from_args 4393 100000
+      "22": test_from_args 4393 98703
+      "23": test_from_args 3630 14520
+      "24": test_from_args 3630 100000
+      "25": test_from_args 3630 62310
+
+

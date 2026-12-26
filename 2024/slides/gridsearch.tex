@@ -1,0 +1,36 @@
+\begin{frame}{Grid Search}
+  \begin{itemize}
+    \item 0 correct • solved at: ??:?? by
+    \item ??
+    \item ??
+    \item Overview
+    \item You are given a 2D word and a 2D grid in which to search for that word
+    \begin{itemize}
+        \item Highlight the places where the word occurs in the grid.
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/gridsearch-s15-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Grid Search}
+  \begin{itemize}
+    \item Hashing
+    \item FFT
+    \item Techniques
+    \item Algorithm
+    \item String-matching algorithms based on hashing (Rabin-Karp) and FFT translate well over to multiple dimensions
+    \begin{itemize}
+        \item For example, using a polynomial hash we can use 2 passes:
+        \begin{itemize}
+            \item For each row, save the running hash of the last N items
+            \item Then for each column, make a running hash of the last M hashes (using P\textasciicircum{}N or some other prime for rows)
+        \end{itemize}
+        \item Knowing the size of the word in advance helps with this, eg. building prefix sum tables for each row.
+    \end{itemize}
+    \item Standard string-matching with Aho-Corasick is adaptable enough to work too.
+    \begin{itemize}
+        \item First, for each row find which string(s) match at each column
+        \item Then, look in each column for the right pattern of match IDs
+        \item Both steps are one-dimensional string matching problems.
+    \end{itemize}
+  \end{itemize}
+\end{frame}

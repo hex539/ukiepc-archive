@@ -1,0 +1,8 @@
+INT(1,1000,n) SPACE INT(1,1000,r) SPACE INT(1,1000,c) NEWLINE
+ASSERT( n<=r && n<=c && n%2==1 )
+REP(r)
+	REP(c,SPACE)
+		REGEX("[0-9A-F]{4}")
+	END
+	NEWLINE
+END

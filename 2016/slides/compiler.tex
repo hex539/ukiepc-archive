@@ -1,0 +1,40 @@
+\begin{frame}{C - Compiler}
+  \begin{itemize}
+    \item 4 correct • solved at: 02:36 by
+    \item Catz CS Society (Oxford)
+    \item Author: Robin
+    \item Overview
+    \item A simple processor supplied with limited instructions, three registers, and a small stack.
+    \item No program can be longer than 40 instructions.
+    \item Write a program that will write the assembly language to output a number between 0 and 255
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/compiler-s10-1.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/compiler-s10-2.png}\end{center}
+\end{frame}
+\begin{frame}{Compiler - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Dynamic programming
+    \item Shortest paths
+    \item Algorithm
+    \item 3 registers and 256 bytes of stack is overkill. All we need is:
+    \begin{itemize}
+        \item 2 registers
+        \item 1 item on the stack
+    \end{itemize}
+    \item Let state=\{X,Y,Stack1\} --- that's 2573 = 16,974,593 choices
+    \begin{itemize}
+        \item Breadth-first search over all possible CPU states
+        \begin{itemize}
+            \item Worst case: 38 instructions
+        \end{itemize}
+    \end{itemize}
+    \item Another approach from Per
+    \begin{itemize}
+        \item Factorise one register recursively via (PH S)*T, AD*(x-1), PL
+        \begin{itemize}
+            \item Worst case: 40 instructions
+        \end{itemize}
+    \end{itemize}
+  \end{itemize}
+\end{frame}

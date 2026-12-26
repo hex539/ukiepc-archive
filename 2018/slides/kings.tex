@@ -1,0 +1,38 @@
+\begin{frame}{Kings}
+  \begin{itemize}
+    \item 3 correct • solved at: 01:17 by
+    \item Triniceratops(Cambridge)
+    \item Author: Robin Lee
+    \item Overview
+    \item Put chess pieces on the black diagonal of a chessboard.
+    \item They must not collide, they can only move in one direction at once.
+    \item Find the minimum number of moves.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/kings-s23-1.png}\end{center}
+\end{frame}
+\begin{frame}{Kings - (Wrong) Solution}
+  \begin{itemize}
+    \item Weighted matching
+    \item Exchange lemma
+    \item Greedy algorithms
+    \item Techniques
+    \item Algorithm
+    \item Kings will never collide in an optimal solution as they could just swap destinations. Any king can match any square, cost=|dX|+|dY|.
+    \item If N was smaller we could solve with O(N\textasciicircum{}3) Hungarian algorithm.
+    \item Rephrase the cost function in 1D: cost(king(x,y), i) = y-x + 2*max(0, i-y, x-i) assuming x<y.
+    \item For two values of "i" and two kings (x,y) make an exchange argument. Quick casework shows that ordering only matters when there is an intersection, and then we should always be greedy.
+    \item We can make a greedy algorithm:
+    \begin{itemize}
+        \item Match the least x coordinate with the closest interval by left endpoint. If there are multiple choose the one with closest right endpoint. Remove the least x coordinate, repeat.
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+\begin{frame}{Kings - Solution}
+  \begin{itemize}
+    \item Weighted matching
+    \item Techniques
+    \item Algorithm
+    \item Rephrase the cost function in 1D: cost(king(x,y), i) = y-x + 2*max(0, i-y, x-i) assuming x<y.
+    \item O(N\textasciicircum{}3) using the Hungarian algorithm weighted matching algorithm.
+  \end{itemize}
+\end{frame}

@@ -1,0 +1,32 @@
+\begin{frame}{E - Showroom}
+  \begin{itemize}
+    \item Overview
+    \item A map of a car showroom with doors, cars and walls.
+    \item There can be many doors in the outer wall leading to the target.
+    \item Given the coordinates of a car in the showroom, how many cars must be moved in total.
+    \item 48 correct • solved at: 00:19 by
+    \item Me[∰]tallica (Cambridge)
+    \item Author: Jim
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/showroom-s14-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Elegant Showroom - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Dijkstra's algorithm
+    \item Breadth-first search
+    \item Algorithm
+    \item Read in the `map' of the showroom and build a graph. Make a note of the doors on the edges.
+    \item Use Dijkstra's algorithm to find the distance to the target car.
+    \begin{itemize}
+        \item Weight each node. 1 for a car, 0 for a door.
+        \item Push all of the edge doors onto a priority queue at once, distance 0
+        \item Starting a new search from each door is slow.
+        \begin{itemize}
+            \item About 1,500 times slower, in fact.
+        \end{itemize}
+    \end{itemize}
+    \item See also: Sokoban for a harder challenge with the same idea
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/showroom-s15-1.png}\end{center}
+\end{frame}

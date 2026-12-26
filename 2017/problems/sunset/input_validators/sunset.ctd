@@ -1,0 +1,15 @@
+# One line containing the integers N (1 <= N <= 20), the number of remaining settlements
+INT(1,20, n)
+NEWLINE
+# N lines, three integers, 2 <= H <= 100, 0 <= B < H, 0 <= E < H, B != E
+REP(n)
+	INT(2, 100, h)
+	SPACE
+	INT(0, h - 1, b)
+	SPACE
+	INT(0, h - 1, e)
+	NEWLINE
+	ASSERT(b != e)
+END
+
+EOF

@@ -1,0 +1,23 @@
+\begin{frame}{Hamster Ball}
+  \begin{itemize}
+    \item 132 correct • solved at: 00:19 by
+    \item Treenity (Cambridge)
+    \item Author: Jim Grimmett
+    \item Overview
+    \item A large number of hamster balls of varying sizes
+    \item An amount of tape
+    \item Calculate the largest number of hamster balls than can be sealed shut with the tape.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/hamster-s17-1.png}\end{center}
+\end{frame}
+\begin{frame}{Hamster Ball - Solution}
+  \begin{itemize}
+    \item Sorting
+    \item Greedy Algorithm
+    \item Techniques
+    \item Algorithm
+    \item Divide the length of the tape by Pi, then we can use the hamster ball diameter easily.
+    \item Sort the ball sizes smallest first, keeping track of how many of each.
+    \item Starting with the smallest ball size, greedily take away as many balls as we can from the tape until there isn't enough tape left for the next ball or we run out of balls that size, then look at the next size up.
+  \end{itemize}
+\end{frame}

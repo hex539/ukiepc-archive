@@ -1,0 +1,11 @@
+name: Kernel Scheduler
+author: Fedor Tsarev
+source: UKIEPC 2023
+source_url: ukiepc.info/2023
+license: cc by-sa
+rights_owner: author
+validation: custom
+limits:
+  output: 16
+type: pass-fail
+uuid: cfc96e25-f47c-5c5a-9038-8b03ee3dff26

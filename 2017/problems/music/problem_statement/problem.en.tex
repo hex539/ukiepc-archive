@@ -1,0 +1,41 @@
+\problemname{Just A Minim}
+
+Listening to music is a good way to take one's mind off the monotony of typing
+out solution after correct solution.
+
+However, it can be very annoying to start listening to a tune and then for time
+to run out early, cutting the listening short. How much more satisfying it would
+be if you could choose tunes to fit the time available!
+
+With this in mind, you have found a way to code musical scores into simple lists
+of numbers representing the length of the notes in each tune as follows:
+
+\ifx \nicefrac \undefined \newcommand{\nicefrac}[2]{\frac{#1}{#2}} \fi
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{  l | c | c }
+    \hline
+    \textbf{Code} & \textbf{Name} & \textbf{Length} \\ \hline
+    0 & breve & 2 notes \\
+    1 & semibreve & 1 notes \\
+    2 & minim & $\nicefrac{1}{2}$ note \\
+    4 & crotchet & $\nicefrac{1}{4}$ note \\
+    8 & quaver & $\nicefrac{1}{8}$ note \\
+    16 & semiquaver & $\nicefrac{1}{16}$ note \\
+  \end{tabular}
+\end{center}
+
+Given such a list of numbers, calculate the length of the tune in notes.
+
+\section*{Input}
+
+\begin{itemize}
+\item One line containing the integer $N$ ($1 \leq N \leq 2000 $), the number of values in the tune.
+\item one line containing $N$ integers each representing the length of a value using the codes above.
+\end{itemize}
+
+\section*{Output}
+
+Output the length of the tune, as a real number of notes.
+The output must be accurate to an absolute or relative error of at most $10^{-6}$.

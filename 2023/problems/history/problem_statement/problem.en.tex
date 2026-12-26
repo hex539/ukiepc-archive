@@ -1,0 +1,43 @@
+\problemname{History in Numbers}
+
+Algorithms and data structures find their place in various arts, crafts, and sciences.
+In this problem, we are discussing one potential application in history.
+
+Historians are studying the urban development of a city over a period of $n$ years. The urban
+development is quantified using an aggregate measure they call an urban development index (UDI), which
+could take integer values, including negative. 
+There is an initial estimation $e_i$ of this index for each of the years. However, during the research process, due to
+the new documents and evidence discovered, these estimates are revised and updated. More formally,
+throughout the historians' work process, they could want to update the UDI estimates for 
+all years between $s_j$ and $f_j$ (inclusive) by adding $d_j$ to each of them.
+
+The main question historians are interested in is if the UDI has been increasing over a certain
+period of time. However, due to the noisy nature of estimates, we will not be using the standard definition.
+Instead, the following procedure is used:
+\begin{itemize}
+\item we collapse all consequent equal numbers into one. For instance, \texttt{1 1 2 2 2 3 3 3} becomes \texttt{1 2 3};
+\item the UDI is considered \textit{increasing} from year $i$ to year $j$ if the sequence of local minima in the
+UDI sequence after the above transformation is
+strictly increasing. An element $p_i$ is considered to be a local minimum if it is less than both
+of its neighbors (one neighbor for the first or last element).
+\end{itemize}
+
+You are to implement the system able to store the UDI estimates and process the requests to update
+them and to check if the UDI has been increasing over a certain period.
+
+\section*{Input}
+	\begin{itemize}
+\item One line containining an integer $n$ ($1 \le n \le 3 \cdot 10^5$) denoting the length of the time period being considered.
+\item One line containing $n$ space separated integers $e_i$ ($-10^8 \le e_i \le 10^8$).
+\item One line containing an integer number $m$ ($1 \le m \le 3 \cdot 10^5$).
+\item $m$ further lines each describing one request in one of the following two formats:
+\begin{itemize}
+\item \texttt{update} followed by three integers $s_j$, $f_j$, and $d_j$ ($1 \le s_j \le f_j \le n$, $|d_j| \le 10^8$). 
+\item \texttt{check} followed by two integers $s$ and $f$ ($1 \le s \le f \le n$).
+\end{itemize}
+	\end{itemize}
+
+\section*{Output}
+
+For each \texttt{check} request output \texttt{YES} if the UDI has been increasing during the corresponding period 
+and \texttt{NO} otherwise.

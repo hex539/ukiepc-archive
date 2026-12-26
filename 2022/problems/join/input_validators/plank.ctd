@@ -1,0 +1,6 @@
+INT(2, 10^9, plank) NEWLINE
+INT(2, 10^6, n) NEWLINE
+REP(n, SPACE)
+  INT(1, plank-1)
+END
+NEWLINE

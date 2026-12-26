@@ -1,0 +1,10 @@
+INT(2, 10^5, n) NEWLINE
+
+SET(langle = 0.0)
+REP(n)
+  FLOAT(langle, 360, angle) SPACE
+  SET(langle = angle)
+
+  FLOAT(0, 10^4, empty) SPACE
+  FLOAT(empty, 10^4, full) NEWLINE
+END

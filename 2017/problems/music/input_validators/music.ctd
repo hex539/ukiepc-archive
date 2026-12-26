@@ -1,0 +1,16 @@
+# One line containing the integers N (1 <= N <= 2000) the number of notes in the tune
+INT(1,2000,n)
+SET(codes[0] = 0)
+SET(codes[1] = 1)
+SET(codes[2] = 2)
+SET(codes[3] = 4)
+SET(codes[4] = 8)
+SET(codes[5] = 16)
+NEWLINE
+# one line with N integers on it.
+REP(n, SPACE)
+	INT(0, 16, c)
+	ASSERT(INARRAY(c, codes))
+END
+NEWLINE
+EOF

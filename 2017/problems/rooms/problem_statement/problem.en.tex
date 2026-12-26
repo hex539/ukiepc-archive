@@ -1,0 +1,38 @@
+\problemname{Education}
+
+Seeking to cash in on the lucrative private education business, \emph{EduCorp} recently established
+the prestigious ''Bootcamp Academy of Economics'' and, counter to their early projections, is
+growing rapidly.
+
+So rapidly, in fact, that the student body is already overflowing the small (but prestigious)
+campus building and now needs to be contained somewhere else while more new (and prestigious)
+buildings are built.
+
+Each department will sell off its original space and then move into its own new rented building.
+As departments are deeply territorial, buildings must not be shared.
+Because this is an economics academy, the capacities and rents of each of all the local available
+buildings were easy to find by disguising the task as homework.
+
+However, it still remains to choose which buildings to rent so as to minimise total budget. This is
+where you can help.
+
+\section*{Input}
+
+\begin{itemize}
+\item one line containing the integers $n$ and $m$ ($1 \le n \le m \le 5000$),
+      the number of departments and buildings respectively.
+\item one line containing $n$ integers $s_1 \ldots s_n$ ($1 \le s_i \le 1000$ for each $i$),
+      where $s_i$ is the number of students in department $i$.
+\item one line containing $m$ integers $p_1 \ldots p_m$ ($1 \le p_i \le 1000$ for each $i$),
+      where $p_i$ is the capacity of building $i$.
+\item one line containing $m$ integers $r_1 \ldots r_m$ ($1 \le r_i \le 1000$ for each $i$),
+      where $r_i$ is the yearly rental cost of building $i$.
+\end{itemize}
+
+\section*{Output}
+
+If it is not possible to rent enough buildings for all the departments, output \texttt{impossible}.
+
+Otherwise, output $n$ unique, space-separated integers $v_1$\ldots$v_n$,
+where the $i$-th number is the building to be rented by the $i$-th department so as to minimise
+the total spend on rent. If there are multiple equally good answers, you may print any.

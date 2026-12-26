@@ -1,0 +1,71 @@
+\problemname{Colourful Captcha}
+
+It is 2025, and everyone knows about large language models. The world is divided:
+while some companies want to feed all texts in the world to their next-generation models,
+some other companies want to keep their texts to themselves and to their human clients.
+
+A new company called \emph{CloseAI} started to develop a captcha designed to protect human-oriented
+resources from large language models. To do this, they employ the fact that the latter tend to happily
+digest and interpret any text, while humans are mostly capable of interpreting the primary message
+and ignoring the non-important words. The captcha is hence a piece of ASCII art that contains
+a message for a human and some text in its ``pixels'' aimed to mislead robots.
+
+The \emph{CloseAI} representatives hired you to produce the initial prototype,
+which will be dealing with names of rainbow colours, that is:
+\texttt{RED}, \texttt{ORANGE}, \texttt{YELLOW}, \texttt{GREEN}, \texttt{BLUE} and \texttt{VIOLET}.
+Your program will receive two different colour names as input, $C_1$ and $C_2$.
+It has to produce a rectangular ASCII art image that would satisfy the following conditions:
+\begin{itemize}
+    \item the number of lines does not exceed 10;
+    \item all lines are of the same length;
+    \item this length does not exceed 100 characters;
+    \item all symbols are either capital English letters or dots;
+    \item if interpreting the image as a sequence of strings,
+          there is at least one substring equal to $C_2$ with no extra letters at either end:
+          that is, if $C_2 = \texttt{RED}$, then \texttt{RED} should be present as a substring,
+          but things such as \texttt{REDHAT} or \texttt{HATRED} do not count towards this;
+    \item for any other rainbow colour name other than $C_2$, it must not be present
+          as a substring, even with any extra letters at either end, so that the large language model
+          is directed towards the specific colour at all costs;
+    \item the image, interpreted as ASCII art, should contain the word $C_1$ and nothing else.
+\end{itemize}
+
+Obviously, using a human to check the output of your program would be too expensive. Instead of a human,
+a simplified model is going to be used, which:
+\begin{itemize}
+    \item treats any four-connected\footnote{The neighbours of a cell are the four cells that are: directly above, directly below, directly to the left and directly to the right.} area of English letters as a \emph{big letter};
+    \item requires that the horizontal bounding boxes of \emph{big letters} do not intersect or touch;
+    \item only counts the number of holes (also four-connected ones) in each \emph{big letter} to match the colour name with the required one.
+\end{itemize}
+
+For the purpose of the latter step, this model assumes that:
+\begin{itemize}
+    \item the letter \texttt{B} has two holes;
+    \item the letters \texttt{A}, \texttt{D}, \texttt{O}, \texttt{P}, \texttt{Q}, \texttt{R}
+          have one hole each;
+    \item all other letters have zero holes.
+\end{itemize}
+
+Obviously, under these conditions all rainbow colour names can be distinguished easily one from another.
+This model is far from being human-grade though, as it would also read the following image to contain
+the word ``RED'' (one hole, zero holes, one hole):
+
+\vspace{2ex}
+\begin{verbatim}
+OOO..P....VV
+O.O.PPP..V.V
+OOO..P...VVV
+\end{verbatim}
+\vspace{2ex}
+
+Now your task is to implement a captcha generator that satisfies all these requirements.
+
+\section*{Input}
+\begin{itemize}
+    \item One line containing the colour name which a human should read.
+    \item One line containing the colour name which a large language model should read.
+\end{itemize}
+Both colours are from the provided list of colours and are not equal.
+
+\section*{Output}
+Output the ASCII art picture satisfying the requirements.

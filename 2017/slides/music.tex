@@ -1,0 +1,25 @@
+\begin{frame}{J - Just a Minim}
+  \begin{itemize}
+    \item 158 correct • solved at: 00:06 by
+    \item -= [B]ichael [B] [B]iggins =- (DCU)
+    \item Author: Jim
+    \item Overview
+    \item Given are a number of notes in a tune and the length of each of those notes.
+    \item Find the length of the tune, in seconds.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/music-s23-1.png}\end{center}
+\end{frame}
+\begin{frame}{Just a Minim - Solution}
+  \begin{itemize}
+    \item Floating point
+    \item Powers
+    \item Techniques
+    \item Algorithm
+    \item Write a function to convert numbers to notes.
+    \begin{itemize}
+        \item Hardcode it, or
+        \item Special-case 0 and use f(x) = 1.0 ÷ (double) x for the rest
+    \end{itemize}
+    \item Iterate through the array calling the function. Accumulate all the answers together at the end.
+  \end{itemize}
+\end{frame}

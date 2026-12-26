@@ -1,0 +1,41 @@
+\begin{frame}{C - Conversation}
+  \begin{itemize}
+    \item 58 correct • solved at: 00:18 by
+    \item DoCThors (Imperial College London)
+    \item Author: Jim
+    \item Overview
+    \item Given a set of specifications like:
+    \begin{itemize}
+        \item key1 value1 value2 value3
+        \item key2 value4 value5 value6
+    \end{itemize}
+    \item Find the values that belong to every single key.
+    \item Among these values, sort them:
+    \begin{itemize}
+        \item By frequency descending.
+        \item Break ties lexicographically.
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/conversation-s10-1.png}\end{center}
+\end{frame}
+\begin{frame}{Conversation Log - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item String chopping
+    \item Hash maps
+    \item Sort by key
+    \item Schwartzian transform
+    \item Algorithm
+    \item We need two pieces of information about each word:
+    \begin{itemize}
+        \item Which users it was associated with (for filtering)
+        \item How many times it appeared (for sorting)
+    \end{itemize}
+    \item Map each username to an integer
+    \begin{itemize}
+        \item Every time we encounter a new word, initialise a structure:struct Word \{    string text;    int freq = 0;    set<UserId> users;    bool operator < (Word const \&other) const \{        return freq != other.freq ? freq > other.freq :                                    text < other.text;    \}\}
+    \end{itemize}
+    \item Update each word on a line by adding the userId to its set
+    \item Filter for users.count() == MAX\_USER\_ID, sort, and print!
+  \end{itemize}
+\end{frame}

@@ -1,0 +1,58 @@
+\problemname{Call a Cab}
+
+Tourists in the numerous Welsh valleys are in need of an IT solution to their
+transportation troubles. They want to see all the local Points of interest
+(POIs) in a specific order already set out by their trusty tour guides.
+
+Visitors have to rely on various types of transportation: car, rickshaw, donkey
+cart, etc. These are only available on call, which is unfortunate as the poor
+mobile reception in the depths of the idyllic valleys means transportation type
+can only change at a POI.
+
+Further, a driver will only offer tourists transportation between points $p_i$,
+$p_{i+1}$, \ldots, $p_{j-1}$, $p_j$ under the following conditions:
+
+\begin{itemize}
+  \item \textbf{Minimum distance:}
+    If the distance is less than a given threshold $d_{min}$, the itinerary
+    wouldn't be worth the time of the driver. That is, the total distance of
+    the itinerary: $d_i + d_{i+1} + \ldots + d_{j-1}$, with $d_m$ the distance
+    between $p_m$ and $p_{m+1}$, has to be at least $d_{min}$.
+
+  \item \textbf{Maximum heading range:}
+    Not going straight is perceived as annoying by the cabbies, so the
+    directions traveled can only vary within at most a certain integer amount
+    of $r_{max}$ degrees.
+\end{itemize}
+
+What the tourists want is a transportation switching scheme, which is a list of
+increasing indices $s_0$ \ldots $s_{k}$ where points $p_{s_i}$ are the
+locations to switch the type of transportation (the same transportation type
+can be used more than once, but another instance of the same type will need to
+be hailed once the original driver has had enough).
+
+\section*{Input}
+
+\begin{itemize}
+
+\item One line containing the number of modes of transportation $t$ ($1 \le t
+\leq 200$) followed by the number $n$ ($1 \le n \leq 5 \times 10^4$) of points we
+visit.
+
+\item The next $t$ lines each describe the $i^{\text{th}}$ transportation type
+with two non-negative integers. The first integer $d_{min}$ ($0 \leq d_{min} \le
+10^6$) is the minimal distance of each itinerary of this type.  The second
+integer $a$ ($0 \leq a \leq 3.6 \times 10^5$) is the maximal heading range in
+thousandths of a degree.
+
+\item The next $n-1$ lines each contain two integers $d_i$ and $h_i$ ($0 \leq
+d_i \leq 10^6; -1.8 \times 10^5 < h_i < +1.8 \times 10^5$), relative distance
+and angle from the ${i-1}^{th}$ point in thousandths of a degree respectively.
+
+\end{itemize}
+
+\section*{Output}
+
+Write one line containing one number $k$: the minimal number of times we have
+to call for a new type of transportation to visit all $n$ points in the given
+order, if this is possible. If not, output \textbf{IMPOSSIBLE}.

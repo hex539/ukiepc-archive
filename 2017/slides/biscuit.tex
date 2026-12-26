@@ -1,0 +1,22 @@
+\begin{frame}{B - Break Biscuits}
+  \begin{itemize}
+    \item 23 correct • solved at: 00:36 by
+    \item AibohphobiA (Edinburgh)
+    \item Author: Robin
+    \item Overview
+    \item A given irregularly-shaped biscuit will be dunked into an infinitely deep, straight-sided mug.
+    \item How wide does this infinite mug need to be to accommodate the biscuit?
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/biscuit-s6-1.png}\end{center}
+\end{frame}
+\begin{frame}{Break Biscuits - Solution}
+  \begin{itemize}
+    \item Convex hull
+    \item Rotating calipers
+    \item Techniques
+    \item Algorithm
+    \item If the mug is just large enough to contain the biscuit, the biscuit can't rotate once it's inside. At least 3 of its vertices must touch the side of the mug.
+    \item Find the convex hull of the biscuit using, for example, Andrew's monotone chain algorithm.
+    \item Iterate over the edges of the biscuit. Keep track of the ``farthest vertex'' from the current edge. The answer is the smallest such distance among all edges.
+  \end{itemize}
+\end{frame}

@@ -1,0 +1,33 @@
+\begin{frame}{Crooked Dealing}
+  \begin{itemize}
+    \item 81 correct • solved at: 00:20 by
+    \item Treeniceratops
+    \item University of Cambridge
+    \item Author: Robin Lee
+    \item Overview
+    \item Partition some numbers into as many groups of K as possible,
+    \item But make sure the name number never shows up in the same partition twice.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/crookeddealing-s7-1.png}\end{center}
+\end{frame}
+\begin{frame}{Crooked Dealing- Solution}
+  \begin{itemize}
+    \item Greedy algorithms
+    \item Priority queues
+    \item Techniques
+    \item Algorithm
+    \item Use a hashmap (or Python's Counter class) to get the frequency of all the cards. It's always best to try and get rid of the most frequent card as fast as possible.
+    \item Put the cards into a priority queue ordered by frequency.
+    \item While the queue has enough elements to make a hand:
+    \begin{itemize}
+        \item Pop the largest K items from the queue
+        \item Add the values to the answer
+        \item Reduce the frequencies by one
+        \item Reinsert the items and new frequencies into the queue
+        \begin{itemize}
+            \item They may not have the same ordering in the queue afterwards.
+        \end{itemize}
+    \end{itemize}
+    \item Or, binary search on the answer X, lay the numbers out into a grid with X columns, and the answer is the columns of the grid.
+  \end{itemize}
+\end{frame}

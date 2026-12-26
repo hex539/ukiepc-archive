@@ -1,0 +1,9 @@
+INT(3, 1000000, n) NEWLINE
+
+SET(x = -1)
+REP(n, SPACE)
+  INT(x+1, 10^9, y)
+  ASSERT(x < y)
+  SET(x = y)
+END
+NEWLINE

@@ -1,0 +1,38 @@
+\begin{frame}{Inconsistent}
+  \begin{itemize}
+    \item 0 correct • not solved
+    \item Overview
+    \item We want to demonstrate Simpson's Paradox.
+    \item Two teams have been training equally hard across N categories of problem
+    \begin{itemize}
+        \item Team1 solved a[i]/b[i] of category i
+        \item Team2 solved c[i]/d[i] of category i
+    \end{itemize}
+    \item Both teams attempted M problems in total.
+    \item Generate a table of results where team1 has done better than team2 on each individual category, but team2 has solved more tasks overall.
+  \end{itemize}
+\end{frame}
+\begin{frame}{Inconsistent Patterns}
+  \begin{itemize}
+    \item Construction
+    \item Techniques
+    \item Algorithm
+    \item Given the M >= 4N one construction that works is as follows:
+    \begin{itemize}
+        \item - (M-3*(N-1)-1) / (M-3*(N-1)) < 1/1
+        \item - 1/3 < 1/2:   repeated (N-2) times
+        \item - 1/3 < x / (M-1-2*(N-2))
+        \begin{itemize}
+            \item where x is the smallest integer such that this inequality holds, ie floor(M-1-2*(N-2))
+        \end{itemize}
+    \end{itemize}
+    \item The intuition behind this construction is looking at (a\_i, b\_i) and (c\_i, d\_i) as two-dimensional vectors.
+    \item We need pairs of vectors such that:
+    \begin{itemize}
+        \item the slope of vector1 is greater than the slope of vector2
+        \item while this order reverses when we add up all first elements is pairs and all second
+    \end{itemize}
+    \item (sum(a\_i) / sum(b\_i) correspond to the vector sum of (a\_i, b\_i)).
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/inconsistent-s20-1.png}\end{center}
+\end{frame}

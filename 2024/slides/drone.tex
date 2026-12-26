@@ -1,0 +1,35 @@
+\begin{frame}{Drone Operator}
+  \begin{itemize}
+    \item 0 correct • solved at: ??:?? by
+    \item ??
+    \item ??
+    \item Overview
+    \item Given is a system of 3 equations in 4 variables ``n'', ``e'', ``s'', ``w''
+    \begin{itemize}
+        \item This system is underspecified, but relates all of the variables to each other.
+    \end{itemize}
+    \item The objective is to make the maximum of |n|, |e|, |s|, |w| as small as possible under the constraints.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/drone-s9-1.png}\end{center}
+\end{frame}
+\begin{frame}{Drone Operator}
+  \begin{itemize}
+    \item Greedy algorithms
+    \item Sorting
+    \item Techniques
+    \item Algorithm
+    \item Our equations have one spare degree of freedom:
+    \begin{itemize}
+        \item p = e - w            :::  w = e - p
+        \item r = n - s            :::  s = n - r
+        \item y = n + e + s + w    :::  y = 2n + 2e - r - p
+    \end{itemize}
+    \item In a solution where max(|n|,|e|,|s|,|w|)=T, two variables have |v|=T.
+    \begin{itemize}
+        \item Otherwise, max(|v|) could be decreased without increasing T.
+        \item The options are: (|n|=|e|, |n|=|s|, |n|=|w|, |e|=|s|, |e|=|w|)
+    \end{itemize}
+    \item So either 1. Add each possibl equation into the system and solve algebraically, taking the minimum solution as the answer.
+    \item Or 2. Binary search on the value of T, and for every pair in (n,e,s,w) set both elements to T then check if this gives a valid set of equations.
+  \end{itemize}
+\end{frame}

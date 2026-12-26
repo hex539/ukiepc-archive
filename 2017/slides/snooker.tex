@@ -1,0 +1,26 @@
+\begin{frame}{C - Cued In}
+  \begin{itemize}
+    \item 162 correct • solved at: 00:07 by
+    \item AKSLOP-7991 (Cambridge)
+    \item Author: Jim
+    \item Overview
+    \item Various coloured balls are on the snooker table. The value of each ball is given.
+    \item Balls must be potted in alternating red:colour:red:colour order until no reds are left.
+    \item Work out the maximum remaining score if all balls are potted.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/snooker-s8-1.png}\end{center}
+\end{frame}
+\begin{frame}{Cued In - Solution}
+  \begin{itemize}
+    \item Greedy
+    \item String matching
+    \item Techniques
+    \item Algorithm
+    \item We must pot reds with colours.
+    \item Read in the colour of each ball, determine its value.
+    \item To gain the maximum score, pot each red with the highest value colour (Cmax). We then pot the remaining colours.
+    \item As each red has a value of 1, if the number of reds is R and the sum of the colours is S the maximum is:
+    \item R(1+Cmax) + S
+    \item Special case: 100\% of the balls are red
+  \end{itemize}
+\end{frame}

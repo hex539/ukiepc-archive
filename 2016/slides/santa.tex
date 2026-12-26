@@ -1,0 +1,54 @@
+\begin{frame}{L - Secret Santa}
+  \begin{itemize}
+    \item 61 correct • solved at: 00:11 by
+    \item IRL(Cambridge)
+    \item Author: James
+    \item Overview
+    \item We have N people in a town.
+    \begin{itemize}
+        \item Each person picks up a unique name from the set, on a piece of paper
+    \end{itemize}
+    \item What are the chances that someone (maybe several people) picked up their own name?
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/santa-s28-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Secret Santa - Solution}
+  \begin{itemize}
+    \item Dynamic programming
+    \item Permutations
+    \item Infinite series
+    \item Techniques
+    \item Algorithm
+    \item Count the number of permutations with no fixed points
+    \begin{itemize}
+        \item (also known as derangements)
+    \end{itemize}
+    \item With N people, whoever person 1 gives a gift to may:
+    \begin{itemize}
+        \item Give a gift in return
+        \begin{itemize}
+            \item In which case answer[N] += answer[N-2] * (N-1)
+        \end{itemize}
+        \item Give a gift to someone else
+        \begin{itemize}
+            \item In which case answer[N] += answer[N-1] * (N-1)
+        \end{itemize}
+    \end{itemize}
+    \item Dynamic programming gives a fast solution for small N
+    \item But N <= 10\textasciicircum{}12
+    \begin{itemize}
+        \item Handily, the answer quickly converges to 1-(1/e)
+        \item After 8 in fact---so brute force works too
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+\begin{frame}{Secret Santa}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/santa-s30-1.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/santa-s30-2.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/santa-s30-3.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/santa-s30-4.jpg}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/santa-s30-5.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/santa-s30-6.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/santa-s30-7.png}\end{center}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/santa-s30-8.png}\end{center}
+\end{frame}

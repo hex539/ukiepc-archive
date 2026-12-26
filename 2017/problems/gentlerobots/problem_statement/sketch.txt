@@ -1,0 +1,36 @@
+====================
+Gentlemen Robots
+====================
+You are a software developer for the largest shipment company in the UK. The company has a huge depot run by robots, who distribute items to designated locations before they are shipped out. The entire depot is a massive three-dimensional grid. Robots can only operate along this grid, carrying 1 item at a time. Unfortunately, the grid is far from perfect -- it is clocked at a constant rate, each clock cycle allowing all robots to carry an item exactly 1 point further along the grid, in one of the 6 directions (left/right/up/down/front/back). If your software ever forces 2 robots to step into the same position or to try to exchange positions, they will crash into each other and the expenses for replacing them will be deduced from your salary. You suspect an elaborate routing algorithm could be developed, but you favor a more "gentlemanly" solution.
+
+You decide to turn all robots into "gentlemen". You instruct all robots to move along X, then Y, then Z axis, carrying an item from its source to its target location using the shortest route. When they reach the target destination, they normally stay there. You can assume you have as many robots as items to carry, all of them starting out at the source location of its item. The robots are very keen to follow the initial schedule, but if conflicts occur, they turn into polite gentlemen:
+1. If two robots are next to each other and wish to exchange positions, you choose the robot with lower ID to be a gentleman. It steps aside in any of the 4 side directions, and then step back where they were when the position is available -- so it can stubbornly continue exactly on its initial schedule. You can assume at least 1 of the 4 side directions will be available (that is, no deadlock occurs through overcrowded grid).
+2. If two robots wish to step into the same position, you choose the robot with lower ID to be a gentleman. It freezes for one cycle. If the two robots then wish to exchange positions, proceed as in step 1.
+3. If a robot has delivered its item and is blocking anyone on their way, it moves in the direction where the approaching robot is moving, being indirectly "pushed on" by it. You can assume the grid is sufficiently large, so that a robot may be pushed on forever without "falling off" the grid. You can also assume no deadlock happens through overcrowded grid.
+
+Your supervisor, not impressed with the polite robots, wants you to write a program which returns the total wasted robot moves for any item delivery plan, compared to an imaginary schedule where the robots would never collide. If a robot freezes, it wastes 1 move. If it moves aside and back (point 1), it wastes 2 moves.
+
+Input:
+<N> number of items to transport (equal to the robots involved)
+N lines of the form
+<X1 Y1 Z1 X2 Y2 Z2>, where <X1 Y1 Z1> is source location of an item, and <X2 Y2 Z2> is the target location of an item. The line number denotes the ID of the robot carrying out a task.
+
+Output:
+<M>, the total number of wasted robot moves for the given item delivery plan
+
+
+Sample Input 1:
+2
+2 2 2 1 2 6
+1 1 2 1 2 5
+Sample Output 1:
+3
+Details: 1x wait (point 2), 2x push away (point 3)
+Sample Input 2:
+2
+1 1 3 1 1 1 
+1 1 1 1 1 5
+Sample Output 2:
+3
+Details: 1x wait (point 2), 2x for step aside and back (point 1)
+

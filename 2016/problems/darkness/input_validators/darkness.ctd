@@ -1,0 +1,20 @@
+# The minimum required light level.
+INT(1,9,b) NEWLINE
+
+# The height of the ceiling in the club.
+INT(1,5,h) NEWLINE
+
+# The width and length of the club.
+INT(1,30,r) SPACE
+INT(1,30,c) NEWLINE
+
+# R lines each containing a string of C digits,
+# representing the strength of lights at each cell of the club.
+REP(r)
+  REP(c)
+    REGEX("[0-9]")
+  END
+  NEWLINE
+END
+
+EOF

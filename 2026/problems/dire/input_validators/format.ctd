@@ -1,0 +1,22 @@
+INT(3,10^5,n) SPACE
+INT(1,n,a) SPACE
+INT(1,n,b)
+ASSERT(a != b)
+NEWLINE
+
+REP(n)
+  INT(-10^9, 10^9) SPACE
+  INT(-10^9, 10^9) NEWLINE
+END
+
+REP(n-2)
+  INT(1,n,a) SPACE
+  INT(1,n,b) SPACE
+  INT(1,n,c)
+  ASSERT(a != b)
+  ASSERT(a != c)
+  ASSERT(b != c)
+  NEWLINE
+END
+
+EOF

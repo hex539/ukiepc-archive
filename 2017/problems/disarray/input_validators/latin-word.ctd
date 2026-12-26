@@ -1,0 +1,6 @@
+REGEX("[a-z]+", word) NEWLINE
+
+ASSERT(0 < STRLEN(word))
+ASSERT(    STRLEN(word) <= 1000)
+
+EOF

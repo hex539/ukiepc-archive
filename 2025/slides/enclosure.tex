@@ -1,0 +1,25 @@
+\begin{frame}{Enclosure}
+Find the n-polygon with the largest area, given its perimeter 
+as $d-n*m$. Too many vertices leads to a small polygon, and too few leads to 
+inefficient coverage. A minimum of $3$ vertices is required to enclose a non-zero 
+area.
+
+We have processes to convert $x$ of item $a$ into $y$ of item $b$ for various $(x, a, y, b)$.
+There is limited storage space in between. What is the maximum amount of the final item we
+can end up with?
+\end{frame}
+\begin{frame}{Solution}
+  \begin{itemize}
+\item Observation 1: the polygon must be convex, since any 2 consecutive edges can 
+be 'flipped' outwards to increase area without affecting the perimeter.
+\pause
+\item Observation 2: the polygon must be regular. Suppose 2 neighbouring edges are 
+unequal, we can move the shared vertex to maximize the area of the triangle 
+formed by the 3 relevant vertices (the shared vertex traces out an ellipse). This 
+occurs when the 2 edges are equal.
+\pause
+\item The problem reduces to finding the best number of vertices, n, which can be 
+achieved via a tertiary search. The complexity should be $O(t \log(d/m))$.
+    \item Keywords: \emph{Trigonometry}
+  \end{itemize}
+\end{frame}

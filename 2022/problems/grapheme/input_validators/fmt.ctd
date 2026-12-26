@@ -1,0 +1,20 @@
+REGEX("[a-z]+", q) NEWLINE
+ASSERT(STRLEN(q)<=10^5)
+
+REP(26, SPACE)
+  INT(1, 10^4)
+END
+NEWLINE
+
+SET(total=0)
+
+INT(1, 10^5, n) NEWLINE
+REP(n)
+  REGEX("[a-z]+", w) NEWLINE
+
+  SET(l=STRLEN(w))
+  ASSERT(l<=10^5)
+  SET(total=total+l)
+END
+
+ASSERT(total<=10^6)

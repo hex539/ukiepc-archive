@@ -1,0 +1,11 @@
+name: Enchanted Fortress
+author: Maxim Buzdalov
+source: UKIEPC 2023
+source_url: ukiepc.info/2023
+license: cc by-sa
+rights_owner: author
+validation: custom
+limits:
+  time_multiplier: 2.2
+type: pass-fail
+uuid: 859777c5-97ff-5335-914b-844c2ed33835

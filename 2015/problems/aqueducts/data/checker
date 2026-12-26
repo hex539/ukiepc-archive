@@ -1,0 +1,50 @@
+#!/usr/bin/env perl
+
+use strict;
+use warnings;
+
+use File::Slurp qw(read_file);
+use List::MoreUtils qw(zip);
+
+sub JUDGE_ERROR {print "JUDGE-ERROR\n"; exit;}
+sub WRONG_ANSWER {print "WRONG-ANSWER\n"; exit;}
+sub CORRECT {print "OK\n"; exit;}
+
+unless (@ARGV >= 2 and -e $ARGV[0] and -e $ARGV[1]) {
+  JUDGE_ERROR;
+}
+
+sub read_neat {
+  @_ == 1 or die;
+  my $str = read_file(shift);
+  $str =~ s/\s+/ /g;
+  $str =~ s/^\s+|\s+$//g;
+  return $str;
+}
+
+sub tokenise {
+  my @arr = split /\s/, read_neat @_;
+  return @arr;
+}
+
+my @got = tokenise($ARGV[0]);
+my @exp = tokenise($ARGV[1]);
+
+WRONG_ANSWER unless (scalar @got) == (scalar @exp);
+
+sub fltcmp {
+  die unless @_ == 2;
+  my ($a, $b) = @_;
+  return 1 if $a eq $b;
+  return 1 if abs($a - $b) <= 1e-6;
+  return 1 if abs($a) > 0 && abs($b) > 0 && $a * (1+1e-6) >= $b && $b * (1+1e-6) >= $a;
+  return 0;
+}
+
+for my $i (0 .. $#got) {
+  my $a = $got[$i];
+  my $b = $exp[$i];
+  WRONG_ANSWER unless fltcmp($a, $b);
+}
+
+CORRECT;

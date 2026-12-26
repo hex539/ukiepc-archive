@@ -1,0 +1,9 @@
+INT(2,10^3,m) SPACE INT(m,10^3,n) NEWLINE
+REPI(i,m,SPACE)
+	INT(0,10^15,t[i])
+	IF( i>0 ) ASSERT( t[i]>t[i-1] ) END
+END NEWLINE
+REPI(i,n,SPACE)
+	INT(0,10^15,x[i])
+	IF( i>0 ) ASSERT( x[i]>x[i-1] ) END
+END NEWLINE

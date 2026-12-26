@@ -1,0 +1,36 @@
+\begin{frame}{Garden Variety Vampire}
+  \begin{itemize}
+    \item 3 correct • solved at: 03:17 by
+    \item Triniceratops (Cambridge)
+    \item Author: Jim Grimmett
+    \item Overview
+    \item A number of trees with different shadow sizes
+    \item Three locations to make a shadow-covered path between.
+    \item Calculate if it can be done and output possible or impossible.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/gardenvampire-s15-1.png}\end{center}
+\end{frame}
+\begin{frame}{Garden Variety Vampire - Solution}
+  \begin{itemize}
+    \item Subset enumeration
+    \item Steiner trees
+    \item Geometry
+    \item Power centres
+    \item Techniques
+    \item Algorithm
+    \item It's always best to put the biggest circle radius T in the middle.
+    \item We must find coordinates (x,y) for the middle, and a partition (A,B,C) of the other circles st.
+    \begin{itemize}
+        \item 2× sum(radii in A) + T <= length((x,y) - v1)
+        \item 2× sum(radii in B) + T <= length((x,y) - v2)
+        \item 2× sum(radii in C) + T <= length((x,y) - v3)
+    \end{itemize}
+    \item If we know the partition we can check if (x,y) exists by finding one point at which the 3 circles intersect.
+    \begin{itemize}
+        \item Ex. 1: find the power centre (always inside an intersection).
+        \item Ex. 2: take the mean of all pairwise intersection points.
+    \end{itemize}
+    \item The number of circles is small, so just try every partition
+    \item Complexity: O(3N)
+  \end{itemize}
+\end{frame}

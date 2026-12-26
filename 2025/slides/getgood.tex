@@ -1,0 +1,16 @@
+\begin{frame}{Get Good}
+Problem summary: find maximum skill points through a combinations of work and rest.
+\end{frame}
+\begin{frame}{Solution}
+  \begin{itemize}
+    \item Observation 1: at the start, Charlie should simply work till tired, because a>=b.
+    \pause
+    \item Observation 2: from the tired state, Charlie has 2 options, rest y days and work 
+    \pause
+    x fresh days, or power through in a tired state. 
+    \item For integer multiples of x+y days, we need to compare x*a and (x+y)*b. For 
+    number of days less than x+y, we need to check as a special case. 
+    \pause
+    \item Keywords: \emph{Greedy},
+  \end{itemize}
+\end{frame}

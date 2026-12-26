@@ -1,0 +1,34 @@
+\problemname{Knitting}
+
+You are knitting a scarf in a striped pattern, having made strong progress
+on the first few stripes. You have multiple colours available to continue creating the
+pattern and would very much like that no colour appears too often -- more specifically,
+that the colour appearing most often still appears as few times as possible.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.8\textwidth]{sample1.pdf}
+\caption{A knitted solution to sample input 1. No colour is used more than
+twice, nor is any colour repeated within 3 consecutive stripes.}
+\end{figure}
+
+Please extend the given design to fashion a nice scarf.
+
+\section*{Input}
+	\begin{itemize}
+    \item One line containing the number of stripes to create, $n$,
+          the number of colours available, $k$, and the minimum
+          spacing between stripes of the same colour, $p$ ($1 \le n, k, p \le 10^5$).
+    \item One line containing the number of stripes already knitted, $m$ ($1 \le m \le n$).
+    \item One line containing $m$ integers, the colours of the stripes $s_i$
+         ($1 \le s \le k$).
+	\end{itemize}
+
+  The colours of the stripes are represented as integers in $[1{\ldots}k]$.
+
+\section*{Output}
+  Output any stripe pattern starting with $s_{1 \ldots m}$ that does not repeat any of
+  the colours too soon and uses the most-frequent colour as few times as possible.
+
+  If it is not possible to create a scarf from the parameters, output \texttt{impossible}
+  instead.

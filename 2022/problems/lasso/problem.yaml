@@ -1,0 +1,10 @@
+name: Lasso Tool
+author: Robin Lee
+source: UKIEPC 2022
+source_url: ukiepc.info/2022
+license: cc by-sa
+rights_owner: author
+validation: default
+validator_flags: "float_tolerance 1e-6"
+type: pass-fail
+uuid: 2076d28e-5c8c-5916-960f-5e82a866fa40

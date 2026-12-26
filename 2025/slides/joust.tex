@@ -1,0 +1,20 @@
+\begin{frame}{Joust Sort}
+Sort a string according to a (possibly inconsistent or underspecified) list of
+ad-hoc comparisons between letters.
+\end{frame}
+\begin{frame}{Solution}
+  \begin{itemize}
+    \item If $a < b$ and $b < c$, then clearly $a < c$.
+    \pause
+    \item We can find the matrix of all of these implied conditions using the
+          \textbf{Floyd-Warshall} all-pairs shortest path algorithm.
+    \pause
+    \item If, for any two letters from the original string, we find that $a < b$ \emph{and} $b < a$
+          (including the same letter), the answer is \texttt{IMPOSSIBLE}.
+    \pause
+    \item Otherwise, sort the string either using the comparison matrix, or a standard
+          topological sort algorithm, and print it.
+    \pause
+    \item Keywords: \emph{Topological sort}, \emph{Floyd-Warshall}
+  \end{itemize}
+\end{frame}

@@ -1,0 +1,35 @@
+\begin{frame}{D - Darkness}
+  \begin{itemize}
+    \item Not solved
+    \item Author: Jim
+    \item Overview
+    \item Wall off badly lit areas of a nightclub
+    \item You may also wall off well-lit areas, but this comes at a hefty price
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/darkness-s12-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Darkness - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Algorithm
+    \item Find the cheapest way of cutting off the ``inside'' from the ``outside''
+    \begin{itemize}
+        \item £11 to remove an edge between adjacent cells
+        \item £43 if the cells were both lit
+    \end{itemize}
+    \item First, find which cells are above the threshold
+    \begin{itemize}
+        \item One big loop is fine
+    \end{itemize}
+    \item Next, add edges between cells for fence costs
+    \begin{itemize}
+        \item And infinite edges from Source for boundary cells
+        \item And infinite edges to Sink for unlit cells
+    \end{itemize}
+    \item Solve with your favourite maxflow algorithm
+    \item Minimum cut
+    \item Maximum flow
+    \item Fractions
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/darkness-s13-1.png}\end{center}
+\end{frame}

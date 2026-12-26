@@ -1,0 +1,31 @@
+\begin{frame}{B - Build a Boat}
+  \begin{itemize}
+    \item 1 correct • solved at: 04:34 by
+    \item Catz CS Society (Oxford)
+    \item Author: Robin
+    \item Overview
+    \item Given a polygon with edges going strictly left-right (a monotone polygon)
+    \item Partition the polygon into as many equal slices as possible, above a minimum size
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/boat-s8-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Build a Boat - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Polygon area
+    \item Integration
+    \item Binary search
+    \item Algorithm
+    \item Create a function that takes a width, crops the polygon vertices to that width, and calculates its area, eg. with cross-products:
+    \begin{itemize}
+        \item total\_area = sum(vertex[i] x vertex[i+1]) / 2
+    \end{itemize}
+    \item Precompute the function for every ``interesting'' width (X coordinates of vertices) and interpolate in between
+    \item Work out segment sizes from total area:
+    \begin{itemize}
+        \item segment\_area = total\_area / floor(total\_area / min\_area)
+    \end{itemize}
+    \item Run binary search repeatedly to find the segment positions, given the areas they need to occupy
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/boat-s9-1.png}\end{center}
+\end{frame}

@@ -1,0 +1,15 @@
+INT(2, 5000, n) SPACE
+INT(1, 25000, m) NEWLINE
+
+REP(n, SPACE)
+  INT(0, 10^6)
+END
+NEWLINE
+
+REPI(i,m)
+  INT(1, n, a[i]) SPACE
+  INT(1, n, b[i]) NEWLINE
+  ASSERT(a[i] != b[i])
+END
+
+ASSERT(UNIQUE(a,b))

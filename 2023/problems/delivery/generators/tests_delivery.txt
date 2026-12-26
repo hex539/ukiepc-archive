@@ -1,0 +1,16 @@
+Tests_delivery sample1 1 > $
+Tests_delivery sample2 2 > $
+Tests_delivery random 10 5 3 > $
+Tests_delivery random 10 10 4 > $
+Tests_delivery random 10 20 5 > $
+Tests_delivery random 1000 5 6 > $
+Tests_delivery random 1000 50 7 > $
+Tests_delivery random 1000 1000000 8 > $
+Tests_delivery random 1000000 10 9 > $
+Tests_delivery random 1000000 100 10 > $
+Tests_delivery random 1000000 10000 11 > $
+Tests_delivery random 1000000 1000000 12 > $
+Tests_delivery random 1000000 1000000 13 > $
+Tests_delivery random 1000000 1000000 14 > $
+Tests_delivery max 15 > $
+Tests_delivery max2 16 > $

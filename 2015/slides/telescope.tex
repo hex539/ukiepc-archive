@@ -1,0 +1,38 @@
+\begin{frame}{L - Telescope}
+  \begin{itemize}
+    \item 2 correct • solved at: 03:41 by
+    \item Me[N]tallica (University of Cambridge)
+    \item Author: Robin
+    \item Overview
+    \item A grid of boolean values has had a mean filter applied.
+    \item This means that where previously a value was cell[i][j]. it will become:
+    \begin{itemize}
+        \item sum(cell[a][b]) ÷ n2 for a,b where    max(abs(a-i), abs(b-j)) < ½ n
+    \end{itemize}
+    \item We need to reverse this filter to count the number of connected components.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/telescope-s28-1.png}\end{center}
+\end{frame}
+\begin{frame}{Telescope - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Cumulative sums
+    \item Inclusion-exclusion
+    \item Flood fill
+    \item Algorithm
+    \item Multiply any blurred pixel by N2 to get the number of white pixels in an NxN square around that pixel
+    \begin{itemize}
+        \item 0xFFFF / (1002) ≈ 6.5 so no precision has been lost
+    \end{itemize}
+    \item What if we subtract two squares?
+    \begin{itemize}
+        \item pixels(a..b,c..d) - pixels(a-1..b-1,c..d) = pixels(b,c..d) - pixels(a-1,c..d)
+    \end{itemize}
+    \item How about four squares?
+    \begin{itemize}
+        \item pixels(a..b,c..d) - pixels(a-1..b-1,c..d)                  - pixels(a..b,c-1..b-1)                  + pixels(a-1..b-1,c-1..d-1) = pixel(b,d) - pixel(a-1,d) - pixel(b,c-1) + pixel(a-1,c-1)
+    \end{itemize}
+    \item We know that all pixels outside the boundaries are completely black, so let's work in from the edges restoring cells.
+    \item Complexity: O(RC)
+  \end{itemize}
+\end{frame}

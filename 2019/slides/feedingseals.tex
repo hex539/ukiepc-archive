@@ -1,0 +1,33 @@
+\begin{frame}{Feeding Seals}
+  \begin{itemize}
+    \item 99 correct • solved at: 00:07 by
+    \item Treevial
+    \item University of Cambridge
+    \item Author: Ian Pratt-Hartmann
+    \item Overview
+    \item We can give a person 2 buckets if their combined weight is less than or equal to some constant C.
+    \begin{itemize}
+        \item But if we can't do that, or don't want to, we can give them just one bucket.
+    \end{itemize}
+    \item To carry N buckets of various weights, how many people do we need?
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/feedingseals-s13-1.png}\end{center}
+\end{frame}
+\begin{frame}{Feeding Seals - Solution}
+  \begin{itemize}
+    \item Sorting
+    \item Two pointers
+    \item Techniques
+    \item Algorithm
+    \item This is a class of problem called ``two pointers''. If we sort all of the weights, we can solve it with a kind of recursive argument:
+    \begin{itemize}
+        \item If anything is going to be paired up, it makes sense to use the smallest item as part of a pair.
+        \item We should also use as big an item as possible with the smallest item.
+        \begin{itemize}
+            \item If this can be the largest item, that's the best option. We throw both the start and end of the array away.
+            \item Otherwise, we can never pair the largest item, so we throw it away.
+        \end{itemize}
+        \item Use two pointers into the ends of the array (or a deque) to implement this efficiently.
+    \end{itemize}
+  \end{itemize}
+\end{frame}

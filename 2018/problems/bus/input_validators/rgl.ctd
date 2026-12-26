@@ -1,0 +1,12 @@
+INT(1,50,me) SPACE
+INT(1,50,n) SPACE
+INT(1,50,m) NEWLINE
+
+REP(n)
+  REP(m)
+    REGEX("0|1")
+  END
+  NEWLINE
+END
+
+EOF

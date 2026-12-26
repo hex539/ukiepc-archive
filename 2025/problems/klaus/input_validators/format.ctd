@@ -1,0 +1,28 @@
+SET(maxn=100)
+SET(maxy=10^7)
+
+INT(1,maxy,spacing) NEWLINE
+
+INT(1,maxn,na) SPACE
+INT(1,spacing,wa) NEWLINE
+REPI(i,na,SPACE)
+  INT(0,maxy,ya[i])
+END
+NEWLINE
+ASSERT(UNIQUE(ya))
+
+INT(1,maxn,nb) SPACE
+INT(1,spacing,wb) NEWLINE
+REPI(i,nb,SPACE)
+  INT(0,maxy,yb[i])
+END
+NEWLINE
+ASSERT(UNIQUE(yb))
+
+INT(1,maxn,nc) SPACE
+INT(1,spacing,wc) NEWLINE
+REPI(i,nc,SPACE)
+  INT(0,maxy,yc[i])
+END
+NEWLINE
+ASSERT(UNIQUE(yc))

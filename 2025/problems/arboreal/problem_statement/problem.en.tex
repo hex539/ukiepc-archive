@@ -1,0 +1,42 @@
+\problemname{Arboreal Challenge}
+
+Our local council discovered that its forest is overrun by invasive pests, and
+is considering its options for how to restore natural balance... By fire if
+necessary.
+
+Experts insist that the correct plan of action is to set the forest alight,
+supposed `prescribed burning', but you're not quite convinced that the plan is sound without
+a clear end. You should calculate the exact time the burn will finish and where, so that we can
+verify the blaze is out as soon as possible.
+
+Given that the flames will be lit simultaneously along every edge of the forest
+and travel at a rate of $v$ ms$^{-1}$ through its interior, how long will it
+take for the entire forest to be set alight?
+
+The forest has grown in the convenient shape of a simple polygon, with no holes, although
+it may or may not be convex and may have any winding order.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[height=0.15\textwidth]{sample1.pdf}
+\includegraphics[height=0.15\textwidth]{sample2.pdf}
+\includegraphics[height=0.15\textwidth]{sample3.pdf}
+\includegraphics[height=0.15\textwidth]{sample4.pdf}
+\caption{Diagrams illustrating sample fires 1, 2, 3, and 4 respectively.}
+\end{figure}
+
+\section*{Input}
+    The first line of input contains two integers $v$, and $n$, where
+        $v$ ($1 \leq v \leq 10^5$) is the speed in ms$^{-1}$ of the fire, and
+        $n$ ($3 \leq n \leq 500$) is the number of vertices in the polygon describing the forest.
+
+    The next $n$ lines each contain two integers, $x_i$ and $y_i$ ($0 \leq x_i, y_i \leq 10^5$),
+    the coordinates of the $i^{th}$ vertex.
+
+\section*{Output}
+    Output the time taken for the entire forest to be set on fire.
+
+    On the next line, output the coordinates of the last point inside the forest to be set alight,
+    or any one of them if there are multiple.
+
+    Your answers should have an absolute or relative error of at most $10^{-6}$.

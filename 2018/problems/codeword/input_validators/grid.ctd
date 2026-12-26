@@ -1,0 +1,6 @@
+INT(1, 100, x) SPACE
+INT(1, 100, y) NEWLINE
+
+INT(1, 200, l) NEWLINE
+
+EOF

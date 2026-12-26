@@ -1,0 +1,11 @@
+INT(1,10^5,n) NEWLINE
+SET(npoints=0)
+REPI(i,n)
+	INT(0,10^6,h0) SPACE INT(0,10^6,h1) SPACE INT(3,10^5,m[i]) SPACE
+	REPI(j,m[i],SPACE)
+		INT(-10^6,10^6,x[i,j]) SPACE INT(-10^6,10^6,y[i,j])
+	END
+	NEWLINE
+	SET(npoints=npoints+m[i])
+END
+ASSERT( UNIQUE(x,y) && npoints<=10^5 )

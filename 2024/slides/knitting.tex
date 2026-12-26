@@ -1,0 +1,32 @@
+\begin{frame}{Knitting}
+  \begin{itemize}
+    \item 0 correct • solved at: ??:?? by
+    \item ??
+    \item ??
+    \item Overview
+    \item Complete the design of a scarf made out of patchwork stripes
+    \begin{itemize}
+        \item Within a range of K stripes, the same colour shouldn't occur more than once
+        \item Otherwise, make sure that no colour appears too often (minimise the frequency of the most-frequent colour)
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/knitting-s24-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Knitting}
+  \begin{itemize}
+    \item Greedy algorithms
+    \item Priority queues
+    \item Techniques
+    \item Algorithm
+    \item If a scarf can be constructed, we can build it with a greedy algorithm
+    \begin{itemize}
+        \item Go from left-to-right filling in spaces.
+        \item Scan the last K-1 items of the existing scarf, looking for colours that we can't use for now.
+        \begin{itemize}
+            \item Put the remaining colours in a priority queue where the least-used colour is on top (it's always best to use this if available)
+        \end{itemize}
+        \item Every time we add a colour from the priority queue, remove it from the queue and add scarf[i-k+1] to the queue instead.
+    \end{itemize}
+    \item Make sure to check the resulting scarf is valid! (And that the priority queue never ran out of items)
+  \end{itemize}
+\end{frame}

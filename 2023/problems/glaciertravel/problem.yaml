@@ -1,0 +1,10 @@
+name: Glacier Travel
+author: Robin Lee
+source: UKIEPC 2023
+source_url: ukiepc.info/2023
+license: cc by-sa
+rights_owner: author
+validation: default
+validator_flags: "float_tolerance 1e-4"
+type: pass-fail
+uuid: 0d851e87-3ed7-5d56-8d00-71a27876fa79

@@ -1,0 +1,43 @@
+\begin{frame}{}
+Verify whether the union of a given set of rectangles itself forms a "wall" in
+the shape of a rectangle, with no overlaps (no point covered by two rectangles,
+except on borders).
+\end{frame}
+
+\begin{frame}{Solution} 
+We need to define the set of rows and columns we're
+going to paint, the order in which we're going to paint them, and the exact
+colours which we're going to paint them.
+
+To get there, you can follow this chain of ideas:
+
+\begin{itemize}
+\item
+  A solution \emph{must} paint either all of the rows or all of the columns,
+  or there will be an unpainted cell. Assume we paint all the rows.
+
+\item
+  If we paint every row, not every column will be painted. Call
+  this the ``clean'' column. This column contains the exact
+  colours used in each of the rows.
+
+\item
+  If we fix the ``clean'' column, this reveals the colours of the rows, and
+  also allows inferring column colours via cells that
+  don't match the row colour scheme. Their columns must have been painted in
+  that other colour later than the row (\texttt{row[i] < col[j]}).
+
+\item
+  On the other hand, in any column that shows evidence of being painted,
+  a cell matching the row colour instead must have been painted over later
+  (\texttt{col[j] < row[i]}).
+\end{itemize}
+
+This creates a dependency graph between necessary brush strokes. Run a
+topological sort to confirm whether it really works for any given ``clean''
+column.
+
+The model solution involves iterating over all potential ``clean'' rows and
+columns and trying them out one-by-one, which runs in $O(N^3)$ time. With a
+careful implementation you can reduce this to $O(N^2)$.
+\end{frame}

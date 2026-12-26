@@ -1,0 +1,7 @@
+name: Rainfall
+validator_flags: "float_tolerance 1e-6"
+type: pass-fail
+uuid: 3ce55779-e6ca-50e1-8fc0-c381d2a7667a
+source: UKIEPC 2015
+source_url: ukiepc.info/2015
+license: cc by-sa

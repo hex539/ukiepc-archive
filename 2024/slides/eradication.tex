@@ -1,0 +1,38 @@
+\begin{frame}{Eradication Sort}
+  \begin{itemize}
+    \item 0 correct • solved at: ??:?? by
+    \item ??
+    \item ??
+    \item Overview
+    \item Remove some items from an unsorted list, to make it sorted
+    \item For each gap of width W you leave in the resulting list, you pay a cost of W²
+    \begin{itemize}
+        \item What is the minimum total cost you can achieve?
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/eradication-s11-1.jpg}\end{center}
+\end{frame}
+\begin{frame}{Eradication Sort}
+  \begin{itemize}
+    \item Dynamic programming
+    \item Binary indexed trees
+    \item Convex line functions
+    \item Techniques
+    \item Straightforward dynamic programming gives a (too slow) solution:
+    \begin{itemize}
+        \item cost[x] = the cost in case the last item kept so far is y[x]
+        \item cost[x] = min(cost[i] + (x-i)² for-all [i < x] st. y[i] <= y[x])
+        \begin{itemize}
+            \item Complexity of implementation is O(N²)
+        \end{itemize}
+    \end{itemize}
+    \item We need ways to find the candidate values, and to get the minimum among them, quickly.
+    \begin{itemize}
+        \item cost[x] = cost[i]+(x-i)² can be rearranged as a line equation:
+        \item cost[x]-x² = cost[i]+i² - (2i)x
+        \item If we ignore (y[i] <= y[x]), we can store the lines in a list sorted by gradient, and use binary/two-pointers search to find the best line for a given x.
+    \end{itemize}
+    \item To address the (y[i] <= y[x]) constraint, we'll create a binary-indexed tree of these lists. After calculating cost[x], update lines[y[x]...inf].
+    \item Algorithm
+  \end{itemize}
+\end{frame}

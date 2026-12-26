@@ -1,0 +1,39 @@
+\begin{frame}{Bus Logic}
+  \begin{itemize}
+    \item 93 correct • solved at: 00:09 by
+    \item Spartans (Cambridge)
+    \item Author: Robin Lee
+    \item Overview
+    \item We have a set number of stops and a list of bus routes showing which stop each bus visits.
+    \item When a bus finishes a route, it drives back to the first stop in the route and starts again.
+    \item Given a starting stop, find which busses visit it, and then count the number of distinct stops that set of busses visits.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/bus-s5-1.png}\end{center}
+\end{frame}
+\begin{frame}{Bus Logic - Solution}
+  \begin{itemize}
+    \item Bitmasks
+    \item Logic
+    \item Techniques
+    \item Algorithm
+    \item Represent the bus routes as integer bitmasks
+    \begin{itemize}
+        \item 0 = bus does not visit this stop
+        \item 1 = bus does visit this stop
+    \end{itemize}
+    \item We can change to any bus b if it overlaps with our starting bus a
+    \begin{itemize}
+        \item (a AND b) != 0
+    \end{itemize}
+    \item We can reach any stop on a bus route b that is changeable-to
+    \begin{itemize}
+        \item answer = (answer OR b) IF (a AND b) != 0
+    \end{itemize}
+    \item Count the number of bits and print!
+    \begin{itemize}
+        \item bits(x) ← if bits(x) == 0 then 0 else bits(x\%2) + bits(x/2)
+        \item bits(x) ← \_\_builtin\_popcount(x) in c++
+        \item bits(x) ← bin(x).count('1') in python
+    \end{itemize}
+  \end{itemize}
+\end{frame}

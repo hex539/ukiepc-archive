@@ -1,0 +1,35 @@
+\problemname{Boulder Wall}
+
+You are opening a combined bouldering gym and bar with your business partner
+Cliff. As with any business venture, the key to success is having a strong
+product so you will be responsible for identifying the best routes.
+
+Cliff already installed climbing holds of various colours on the flat vertical
+wall. In your gym, each route will consist of a sequence of holds no more than
+$100$cm apart that go strictly up and then strictly down again
+($y_1 < y_2 < ... < y_{m-1} < y_m > y_{m+1} > ... y_{n-1} > y_n$ for some $m$)
+while never touching the same hold more than once. Every route must start and
+end at or below the $100$cm starting line.
+
+Routes of the same colour can coexist on the same wall, however they must not
+overlap at all on the $x$ axis. That is to say, if there are two routes of the
+same colour it must be possible to draw an infinite vertical line separating them.
+
+Each hold on the wall has a quantifiable interestingness. Identify a set of
+routes that makes the sum of the interestingness of all holds used on routes as
+high as possible.
+
+\section*{Input}
+	\begin{itemize}
+    \item One line containing the number of holds, $n$ ($1 \le n \le 100$), and
+          the minimum height of the top of a route, $h$ ($100 < h \le 10000$).
+    \item $n$ further lines each containing the integer $x$ and $y$ coordinates
+          of a hold ($0 \le x, y \le 10000$), its colour $c$ as a lowercase
+          Latin string ($1 \le |c| \le 10$), and its integer interestingness $i$
+          ($1 \le i \le 1000$).
+	\end{itemize}
+
+  No two holds share the same ($x, y$) coordinates.
+
+\section*{Output}
+  Output the maximum interesting-ness you can create for the wall.

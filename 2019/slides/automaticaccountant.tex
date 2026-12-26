@@ -1,0 +1,32 @@
+\begin{frame}{Auto Accountant}
+  \begin{itemize}
+    \item 24 correct • solved at: 01:02 by
+    \item AmaTRINciana
+    \item University of Cambridge
+    \item Author: Robin Lee
+    \item Overview
+    \item We represent a  coin with coords (X,Y) pair. A coin falls into a slot (U,V) if X<=U and Y>=V.
+    \item For each coin, find the first slot in the list that matches and add its index to the answer.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/automaticaccountant-s3-1.png}\end{center}
+\end{frame}
+\begin{frame}{Automatic Accountant - Solution}
+  \begin{itemize}
+    \item Segment trees
+    \item KD trees
+    \item Techniques
+    \item Algorithm
+    \item Keep a segment tree mapping for one axis:
+    \begin{itemize}
+        \item For all slots with thickness >= T,
+        \item Which one has the lowest index? (min-segment-tree)
+        \item Initially this tree is empty
+    \end{itemize}
+    \item Sort the coins and slots along the other axis
+    \begin{itemize}
+        \item Iterate through both in parallel, inserting slots as their trigger masses become eligible for the current coin.
+        \item Use the tree to find the slot with the smallest index, out of those with the right mass range.
+    \end{itemize}
+    \item Alternatively, use a KD / quad tree
+  \end{itemize}
+\end{frame}

@@ -1,0 +1,12 @@
+INT(1, 1000, n) SPACE
+INT(1, 10^6, e) NEWLINE
+
+REP(n,SPACE)
+  INT(1,10^6)
+END
+NEWLINE
+
+REP(e)
+  INT(1,n-1,a) SPACE
+  INT(a+1,n,b) NEWLINE
+END

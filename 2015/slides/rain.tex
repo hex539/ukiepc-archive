@@ -1,0 +1,40 @@
+\begin{frame}{E - Rainfall}
+  \begin{itemize}
+    \item 1 correct • solved at: 04:40 by
+    \item EE Dragons (University of Cambridge)
+    \item Author: Jaap
+    \item Overview
+    \item Balance two cost functions for the same situation:
+    \begin{itemize}
+        \item The rate of sweating, proportional to speed2
+        \item The amount of rain across the journey, a function of start time and speed, decreasing as speed increases
+    \end{itemize}
+    \item Choose a start time and speed to minimise the total cost.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/rain-s14-1.png}\end{center}
+\end{frame}
+\begin{frame}{Rainfall - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Calculus
+    \item Cumulative sums
+    \item Ternary search
+    \item Dynamic programming
+    \item Algorithm
+    \item Algebra shows it's always best to keep a constant speed
+    \item Try every possible starting and ending minute
+    \begin{itemize}
+        \item O(N) × O(N) = O(N2)
+    \end{itemize}
+    \item If we are going to chop off some fractional time x to decrease rain (at the expense of cycling faster), we'll chop off part of the rainier of the start and end minutes.
+    \begin{itemize}
+        \item Reducing time by more than 1 falls within another [start, end] pair so we can ignore that case.
+    \end{itemize}
+    \item cost = sum(rain[S:T]) - x × rain[edge] + constant/(T-S-x)
+    \item Differentiate cost and solve for dCost/dX = 0
+    \begin{itemize}
+        \item 0 <= x <= 1
+        \item Don't forget x = 0 and x=1
+    \end{itemize}
+  \end{itemize}
+\end{frame}

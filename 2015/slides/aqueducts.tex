@@ -1,0 +1,51 @@
+\begin{frame}{A - Aqueducts}
+  \begin{itemize}
+    \item 2 correct • solved at: 04:26 by
+    \item EE Dragons (University of Cambridge)
+    \item Author: Jim
+    \item Overview
+    \item Given a graph which is:
+    \begin{itemize}
+        \item weighted (by distances)
+        \item directed (downhill)
+        \item acyclic
+    \end{itemize}
+    \item And has:
+    \begin{itemize}
+        \item up to 40 source points, S
+        \item up to 40 sink points, T
+    \end{itemize}
+    \item Find a way to pair up elements from S and T so that:
+    \begin{itemize}
+        \item every item from T has an item from S.
+        \item there is a downhill route between each S and T pair.
+    \end{itemize}
+    \item Minimise the cost of this matching.
+  \end{itemize}
+  \begin{center}\includegraphics[width=0.7\linewidth,height=0.55\textheight,keepaspectratio]{slides/aqueducts-s6-1.png}\end{center}
+\end{frame}
+\begin{frame}{Aqueducts - Solution}
+  \begin{itemize}
+    \item Techniques
+    \item Dijkstra's algorithm
+    \item Breadth-first search
+    \item Minimum cost flow
+    \item Algorithm
+    \item We are only interested in hills from S and T.
+    \item Make a new graph of vertices from \{S,T\} where edge cost is their distance in the original graph (according to Dijkstra's algorithm)
+    \item This will be a bipartite graph.
+    \item Look for a minimum-cost matching.
+    \begin{itemize}
+        \item Hungarian algorithm (classical weighted matching method)
+        \begin{itemize}
+            \item O(S3) on 40 vertices is very fast.
+            \item Overall complexity will be O(S3+S*N2*logN)
+        \end{itemize}
+        \item Minimum cost maximum flow
+        \begin{itemize}
+            \item Can work directly on the original graph, as long as it's well-optimised.
+            \item O(S*N2*logN)
+        \end{itemize}
+    \end{itemize}
+  \end{itemize}
+\end{frame}
